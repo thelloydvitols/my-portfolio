@@ -62,6 +62,7 @@ html.intro-on{overflow:hidden}
   mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 62%,transparent 100%)}
 .dull .doc-title{font-weight:700;color:#2A231A;margin-bottom:1.2em;column-span:all;text-align:left}
 .dull b{color:var(--accent)}
+.dull .redact{background:#14110E;color:transparent;padding:0 .1em}
 .vivid > :not(.dull){position:relative;z-index:1}
 .dull p{margin-bottom:.9em}
 .vivid{position:absolute;inset:0;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:center;padding:5rem 5vw 4rem}
@@ -368,22 +369,33 @@ let mouseX = -9999, mouseY = -9999;
 addEventListener('pointermove', e => { mouseX = e.clientX; mouseY = e.clientY; }, { passive: true });
 document.getElementById('year').textContent = new Date().getFullYear();
 
-/* ---- the boring document ---- */
-const clauses = [
-  ["1. Definitions", "In this Agreement, “Content” means any material the Reader is reasonably expected to read, and “Reader” means any person who will, in all likelihood, not read it."],
-  ["2. Scope", "The Marketer shall take information of a dry, technical or regulatory nature and render it, so far as is reasonably practicable, interesting."],
-  ["3. Owls", "Nothing in this Agreement shall prevent the use of an owl, whether animated or otherwise, for explanatory purposes."],
-  ["4. Comic strips", "Where a paragraph exceeds four hundred words, the Marketer may, at their sole discretion, replace it with three panels and a punchline."],
-  ["5. Songs", "The Client acknowledges that a jingle may become lodged in the heads of Readers for a period not exceeding the remainder of their natural lives."],
-  ["6. Leadership", "The Marketer shall lead teams, agencies, budgets and boards with the same care, and noticeably fewer puns."],
-  ["7. Experience", "The Marketer warrants approximately twenty (20) years of experience across graphic design, video production, social media and marketing management."],
-  ["8. Less bad", "Each party shall use reasonable endeavours to make it less bad."],
-  ["9. Hidden clauses", "Readers who have got this far are advised that the suspect is still at large."],
-  ["10. Governing law", "This Agreement is governed by the laws of England and Wales and by the general principle that nobody enjoys small print."]
+/* ---- the witness statements (the small print under the spotlight) ----
+   Add, remove or reword freely. Wrap a word in [[double brackets]] to redact it. */
+const statements = [
+  "I only meant to skim it. Next thing I knew it was forty minutes later and I was reading the footnotes.",
+  "It was a compliance update. I don't read compliance updates. I read this one twice.",
+  "I've never forwarded an email voluntarily. I forwarded this one to my [[mum]].",
+  "I was scrolling like always. Then I stopped. I don't remember deciding to stop.",
+  "My team asked what it was about. I told them the whole thing, word for word. Nobody asked me to stop.",
+  "There was a video. I watched it with the sound on. In the office.",
+  "They told me it was about [[regulatory frameworks]]. Nobody tells you it's going to be good.",
+  "I went looking for the unsubscribe link. I stayed for the ending.",
+  "It was the dullest subject in the building. That's what makes it so hard to explain.",
+  "I laughed at a policy document. Out loud. On a train.",
+  "I remember the headline. I remember the second line. After that it's a blur until the last full stop.",
+  "Our numbers did something they've never done. The [[board]] wants to know who's responsible.",
+  "I read the small print. On purpose. I'd like that on the record.",
+  "No comment. [[No comment.]] Fine, one comment: it was brilliant.",
+  "I shared it before I'd finished it. Then I went back and finished it.",
+  "Witness declined to give a statement, as they were still reading."
 ];
 const dull = document.getElementById('dull');
-let doc = '<p class="doc-title">Standard terms of engagement: Lloyd Vitols, marketing (rev. 20)</p>';
-for (let i = 0; i < 4; i++) clauses.forEach(([h, t]) => { doc += `<p><b>${h}.</b> ${t}</p>`; });
+let doc = '<p class="doc-title">Case no. 0017 · Witness statements · Handle with care</p>';
+let n = 0;
+for (let i = 0; i < 3; i++) statements.forEach(t => {
+  n++;
+  doc += `<p><b>Witness ${String(n).padStart(2, '0')}.</b> ${t.replace(/\[\[(.+?)\]\]/g, '<span class="redact">$1</span>')}</p>`;
+});
 dull.innerHTML = doc;
 
 /* ---- hero spotlight ----
