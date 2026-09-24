@@ -152,7 +152,25 @@ dialog p{max-width:60ch}
 /* ---------- career: known whereabouts ---------- */
 .career{background:var(--paper);padding:8rem 5vw}
 .career .work-note{margin-top:1.2rem}
-.track{list-style:none;position:relative;margin-top:3.5rem;padding-left:2.6rem;max-width:52rem}
+.career-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(18rem,27rem);gap:clamp(2rem,5vw,5rem);align-items:start;margin-top:3.5rem}
+.track{list-style:none;position:relative;padding-left:2.6rem;max-width:52rem}
+.track .loc{display:block;margin-top:.3rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);opacity:1}
+.case-map{position:sticky;top:6.5rem;background:var(--memo);border:1px solid var(--ink);padding:.8rem;box-shadow:6px 6px 0 var(--ink)}
+.case-map svg{display:block;width:100%;height:auto;background:#EADCB8}
+.case-map figcaption{padding:.7rem .2rem .1rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.map-grid line{stroke:rgba(20,17,14,.08);stroke-width:1}
+.map-label{font-family:'Courier Prime',ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;fill:var(--ink);opacity:.35;transition:opacity .4s}
+.map-yr{font-family:'Courier Prime',ui-monospace,monospace;font-size:10px;letter-spacing:.1em;fill:var(--accent);opacity:0;transition:opacity .4s}
+.map-pin{fill:#EADCB8;stroke:var(--ink);stroke-width:2;opacity:.45;transition:fill .4s,opacity .4s,r .4s}
+.map-stop.on .map-pin{fill:var(--accent);opacity:1;r:7}
+.map-stop.on .map-label{opacity:1}
+.map-stop.on .map-yr{opacity:1}
+.map-route{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:.1 9}
+.map-plane{fill:var(--accent);opacity:0;transition:opacity .3s}
+.map-plane.on{opacity:1}
+.map-remote{font-family:'Caveat',cursive;font-size:24px;fill:var(--accent);opacity:0;transition:opacity .4s}
+.map-remote.on{opacity:1}
+
 .track::before{content:"";position:absolute;left:.5rem;top:0;bottom:0;width:3px;background:var(--accent-grad);transform-origin:top;transform:scaleY(var(--p,0))}
 .track li{display:grid;grid-template-columns:10rem 1fr;gap:1.5rem;padding:1.4rem 0;border-bottom:1px dashed rgba(20,17,14,.25);position:relative}
 .track li::before{content:"";position:absolute;left:-2.35rem;top:1.8rem;width:12px;height:12px;background:var(--paper);border:2px solid var(--accent);transition:background .3s,transform .3s}
@@ -250,6 +268,8 @@ dialog p{max-width:60ch}
 
 /* ---------- small screens ---------- */
 @media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}
+  .career-body{grid-template-columns:1fr}
+  .case-map{position:static;max-width:27rem}
   .affidavits{grid-template-columns:1fr;max-width:40rem}
   .sheet{columns:1}}
 @media (max-width:760px){
@@ -344,7 +364,13 @@ dialog p{max-width:60ch}
     <p class="eyebrow">Case no. 0017 · Movements of the suspect</p>
     <h2 class="section-title">Known whereabouts</h2>
     <p class="work-note">Thirteen years, give or take.</p>
-    <ol class="track" id="track"></ol>
+    <div class="career-body">
+      <ol class="track" id="track"></ol>
+      <figure class="case-map" aria-label="Map of the suspect's known movements">
+        <svg id="map" viewBox="0 0 400 500" role="img"></svg>
+        <figcaption>Fig. 1 · Known movements of the suspect</figcaption>
+      </figure>
+    </div>
     <div class="next-wrap"><a class="next-btn light" href="#witnesses">Hear the witnesses <span aria-hidden="true">↓</span></a></div>
   </section>
 
@@ -472,22 +498,14 @@ const WORK = [
 /* EDIT YOUR SKILLS HERE
    charge: the crime (have fun). skill: what it actually means, in plain words. */
 const CHARGES = [
-  { charge: "Aggravated rebranding", skill: "Brand identity and graphic design, from the logo to every last template." },
-  { charge: "Forgery in the first degree", skill: "Print: brochures, reports, signage, anything that goes through a press." },
-  { charge: "Operating a front", skill: "Web design: sites that look legitimate and make people stay." },
-  { charge: "Possession of a camera with intent", skill: "Video and animation, including an AI-assisted animation pipeline." },
-  { charge: "Inciting people to read", skill: "Copywriting: dense subjects turned into things people finish." },
+  { charge: "Aggravated rebranding", skill: "Brand identity, graphic design and print, from the logo to anything that goes through a press." },
+  { charge: "Operating a front", skill: "Web design and SEO: sites that look legitimate, get found first, and make people stay." },
+  { charge: "Possession of a camera with intent", skill: "Video and animation, plus the odd song, comic strip or mascot when a paragraph won't do." },
+  { charge: "Inciting people to read", skill: "Copywriting and email: dense subjects turned into things people open and finish." },
   { charge: "Disturbing the scroll", skill: "Social media strategy, content and community." },
-  { charge: "Search and seizure", skill: "SEO: getting found first, and staying there." },
-  { charge: "Bribery", skill: "Paid social and search that earns its budget back." },
-  { charge: "Mail fraud (the legal kind)", skill: "Email campaigns people open on purpose." },
-  { charge: "Surveillance", skill: "Analytics: tracking what works, and proving it." },
-  { charge: "Conspiracy to launch", skill: "Campaigns, product launches and annual events." },
-  { charge: "Loitering at trade shows", skill: "Exhibition stands people actually walk over to." },
-  { charge: "Handling branded goods", skill: "Merch people keep, wear and quietly take from the stand." },
-  { charge: "Defacing a van (with permission)", skill: "Vehicle livery, built to be spotted across the road." },
-  { charge: "Running an organised crew", skill: "Teams, agencies and budgets, plus six years running my own agency." },
-  { charge: "Unlicensed use of a jingle", skill: "Songs, comics and mascots, when a paragraph won't do." }
+  { charge: "Bribery and surveillance", skill: "Paid social and search that earns its budget back, with the analytics to prove it." },
+  { charge: "Loitering at the scene", skill: "Campaigns, events and expo stands, plus merch and one very branded van." },
+  { charge: "Running an organised crew", skill: "Teams, agencies and budgets, plus six years running my own agency." }
 ];
 
 /* EDIT YOUR POLAROIDS HERE (the photo albums beside the charges)
@@ -495,11 +513,11 @@ const CHARGES = [
            Put the files next to this one. Leave it empty for "photo pending".
    count: which charge number the album backs up. */
 const POLAROIDS = [
-  { caption: "The van", count: 14, images: [] },
-  { caption: "The expo stand", count: 12, images: [] },
-  { caption: "The merch", count: 13, images: [] },
+  { caption: "The van", count: 7, images: [] },
+  { caption: "The expo stand", count: 7, images: [] },
+  { caption: "The merch", count: 7, images: [] },
   { caption: "The rebrand", count: 1, images: [] },
-  { caption: "On set", count: 4, images: [] }
+  { caption: "On set", count: 3, images: [] }
 ];
 
 /* EDIT YOUR TESTIMONIALS HERE
@@ -515,13 +533,22 @@ const TESTIMONIALS = [
 
 /* EDIT YOUR CAREER HERE (oldest first) */
 const CAREER = [
-  { yr: "2013", role: "Social Media Manager", org: "eGreen Studios" },
-  { yr: "2014", role: "Marketing Manager", org: "The Manor, Quorn" },
-  { yr: "2016", role: "Founder and owner", org: "Pink Frog Digital. Ran my own agency for six years." },
-  { yr: "2020", role: "Head of Digital Marketing", org: "Salt Technologies, Reading" },
-  { yr: "2022", role: "Digital Marketing Manager", org: "FCSA. Led a full visual overhaul on arrival." },
-  { yr: "2024–now", role: "Marketing Manager", org: "FCSA. Sole marketing lead with full sign-off, budget and campaign ownership." }
+  { yr: "2013", role: "Social Media Manager", org: "eGreen Studios", place: "Warwick" },
+  { yr: "2014", role: "Marketing Manager", org: "The Manor, Quorn", place: "Loughborough" },
+  { yr: "2016", role: "Founder and owner", org: "Pink Frog Digital. Ran my own agency for six years.", place: "Quorn" },
+  { yr: "2020", role: "Head of Digital Marketing", org: "Salt Technologies", place: "Reading" },
+  { yr: "2022", role: "Digital Marketing Manager", org: "FCSA. Led a full visual overhaul on arrival.", place: "Remote" },
+  { yr: "2024–now", role: "Marketing Manager", org: "FCSA. Sole marketing lead with full sign-off, budget and campaign ownership.", place: "Remote" }
 ];
+
+/* Where each place sits on the map (roughly to scale), and the label side. */
+const PLACES = {
+  Warwick:      { x: 106, y: 214, side: 'left' },
+  Loughborough: { x: 240, y: 80,  side: 'left' },
+  Quorn:        { x: 268, y: 100, side: 'right' },
+  Reading:      { x: 330, y: 440, side: 'left' },
+  Remote:       { x: 378, y: 292, side: 'plane' }
+};
 
 /* ===================== Nothing below needs editing ===================== */
 
@@ -659,15 +686,71 @@ document.getElementById('close').addEventListener('click', () => dialog.close())
 dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
 dialog.addEventListener('close', () => { const v = dialog.querySelector('video'); if (v) v.pause(); });
 
-/* ---- career timeline ---- */
+/* ---- career timeline + the map of known movements ---- */
 const track = document.getElementById('track');
-track.innerHTML = CAREER.map((c, i) => `<li><span class="yr">${c.yr}</span><div><h3>${c.role}${i === CAREER.length - 1 ? '<span class="seen">Last seen</span>' : ''}</h3><p>${c.org}</p></div></li>`).join('');
+track.innerHTML = CAREER.map((c, i) => `<li><span class="yr">${c.yr}</span><div><h3>${c.role}${i === CAREER.length - 1 ? '<span class="seen">Last seen</span>' : ''}</h3><p>${c.org}<span class="loc">Last known location: ${c.place}</span></p></div></li>`).join('');
 const stops = [...track.children];
+
+// the route visits each place once, in order; remember which job first arrives there
+const route = [];
+CAREER.forEach((c, i) => { if (!route.length || route[route.length - 1].name !== c.place) route.push({ name: c.place, at: i }); });
+const firstYear = name => CAREER.find(c => c.place === name).yr.replace(/^20/, "'");
+const svgNS = 'http://www.w3.org/2000/svg';
+const map = document.getElementById('map');
+let mapHTML = '<g class="map-grid">';
+for (let x = 40; x < 400; x += 40) mapHTML += `<line x1="${x}" y1="0" x2="${x}" y2="500"/>`;
+for (let y = 40; y < 500; y += 40) mapHTML += `<line x1="0" y1="${y}" x2="400" y2="${y}"/>`;
+mapHTML += '</g><g font-family="Courier Prime, monospace" font-size="11" font-weight="700" fill="#14110E" opacity=".55"><path d="M30 44 L36 26 L42 44 L36 39Z"/><text x="31" y="58">N</text></g>';
+// one dotted segment per leg of the journey, revealed through a mask as you scroll
+route.slice(1).forEach((to, k) => {
+  const a = PLACES[route[k].name], b = PLACES[to.name];
+  const cx = (a.x + b.x) / 2 + (b.y - a.y) * .25, cy = (a.y + b.y) / 2 - (b.x - a.x) * .25;
+  const d = `M${a.x} ${a.y} Q${cx} ${cy} ${b.x} ${b.y}`;
+  mapHTML += `<mask id="leg${k}" maskUnits="userSpaceOnUse"><path d="${d}" fill="none" stroke="#fff" stroke-width="10" class="leg-mask"/></mask>`
+    + `<path class="map-route" d="${d}" mask="url(#leg${k})"/>`;
+});
+route.forEach(r => {
+  const pl = PLACES[r.name];
+  if (pl.side === 'plane') {
+    mapHTML += `<text class="map-remote" x="${pl.x - 14}" y="${pl.y - 26}" text-anchor="end">Remote ${firstYear(r.name)}–now</text>`;
+    return;
+  }
+  const left = pl.side === 'left', tx = pl.x + (left ? -12 : 12), anchor = left ? 'end' : 'start';
+  mapHTML += `<g class="map-stop"><circle class="map-pin" cx="${pl.x}" cy="${pl.y}" r="6"/>`
+    + `<text class="map-label" x="${tx}" y="${pl.y + 4}" text-anchor="${anchor}">${r.name}</text>`
+    + `<text class="map-yr" x="${tx}" y="${pl.y + 17}" text-anchor="${anchor}">${firstYear(r.name)}</text></g>`;
+});
+mapHTML += '<path class="map-plane" d="M-15 0 L13 -2.2 Q18 0 13 2.2 Z M-1 -1.5 L-8 -13 L-3.5 -13 L7 -1.5 Z M-1 1.5 L-8 13 L-3.5 13 L7 1.5 Z M-12 -1 L-16 -7 L-13 -7 L-8 -1 Z M-12 1 L-16 7 L-13 7 L-8 1 Z"/>';
+map.innerHTML = mapHTML;
+
+const legs = [...map.querySelectorAll('.map-route')].map((path, k) => {
+  const mask = map.querySelectorAll('.leg-mask')[k], len = path.getTotalLength();
+  mask.style.strokeDasharray = len; mask.style.strokeDashoffset = len;
+  return { path, mask, len, from: route[k].at, to: route[k + 1].at };
+});
+const mapStops = [...map.querySelectorAll('.map-stop')];
+const plane = map.querySelector('.map-plane'), remote = map.querySelector('.map-remote');
+
 function careerFrame() {
+  const line = innerHeight * .7;
   const b = track.getBoundingClientRect();
-  const p = Math.min(Math.max((innerHeight * .7 - b.top) / b.height, 0), 1);
-  track.style.setProperty('--p', p.toFixed(3));
-  stops.forEach(li => li.classList.toggle('on', li.getBoundingClientRect().top < innerHeight * .7));
+  track.style.setProperty('--p', clamp((line - b.top) / b.height, 0, 1).toFixed(3));
+  stops.forEach(li => li.classList.toggle('on', li.getBoundingClientRect().top < line));
+  // each leg draws itself between the job that leaves a place and the job that arrives at the next
+  legs.forEach((leg, k) => {
+    const t0 = stops[leg.from].getBoundingClientRect().top, t1 = stops[leg.to].getBoundingClientRect().top;
+    const f = clamp((line - t0) / (t1 - t0), 0, 1);
+    leg.mask.style.strokeDashoffset = leg.len * (1 - f);
+    if (route[k + 1].name === 'Remote') {
+      // the last leg is a flight: the plane flies along it
+      const at = Math.max(f, .001) * leg.len, pt = leg.path.getPointAtLength(at), ahead = leg.path.getPointAtLength(Math.min(at + 1, leg.len));
+      const ang = Math.atan2(ahead.y - pt.y, ahead.x - pt.x) * 180 / Math.PI;
+      plane.setAttribute('transform', `translate(${pt.x} ${pt.y}) rotate(${ang})`);
+      plane.classList.toggle('on', f > 0);
+      remote.classList.toggle('on', f > .95);
+    }
+  });
+  route.forEach((r, j) => { if (mapStops[j]) mapStops[j].classList.toggle('on', stops[r.at].classList.contains('on')); });
 }
 
 /* ---- character witnesses ---- */
@@ -794,6 +877,7 @@ function loop(t) {
 }
 if (reduceMotion) {
   stops.forEach(li => li.classList.add('on'));
+  scrollTo(scrollX, scrollY); careerFrame = careerFrame; legs.forEach(l => l.mask.style.strokeDashoffset = 0); mapStops.forEach(m => m.classList.add('on')); plane.classList.add('on'); remote.classList.add('on');
 } else {
   requestAnimationFrame(loop);
 }
