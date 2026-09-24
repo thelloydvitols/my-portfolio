@@ -60,7 +60,7 @@ html.intro-on{overflow:hidden}
   background:radial-gradient(circle var(--r) at var(--x) var(--y),#F6EDD6 0%,#E2D3AC 55%,#B9A57A 100%);
   -webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 62%,transparent 100%);
   mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 62%,transparent 100%)}
-.dull .col{position:absolute;left:74%;top:0;transform:translateX(-50%);width:min(27rem,46vw);padding-top:4.5rem}
+.dull .col{position:absolute;left:74%;top:0;transform:translateX(-50%);width:min(27rem,46vw);padding:1rem 0}
 .dull .doc-title{font-weight:700;color:#2A231A;margin-bottom:1.4em;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
 .dull .stmt{display:grid;grid-template-columns:64px 1fr;gap:1rem;align-items:start;padding:.9rem 0;border-top:1px dashed rgba(58,49,36,.35)}
 .dull .stmt p{margin:0}
@@ -423,15 +423,30 @@ const SPOTLIGHT = true;
 const hero = document.getElementById('hero');
 document.getElementById('hint').hidden = true;
 if (!SPOTLIGHT) dull.hidden = true;
+// The mouse steers the beam up and down; the statements scroll so every one is reachable.
+let beamY = null, beamP = .35, targetY = 0, lastMove = -1e9;
+hero.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  targetY = e.clientY - hero.getBoundingClientRect().top;
+  lastMove = performance.now();
+});
+const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 function heroFrame(t) {
   if (!SPOTLIGHT) return;
   const w = hero.clientWidth, h = hero.clientHeight, narrow = w < 760;
+  const lo = h * .18, hi = h * .85;
+  const steering = performance.now() - lastMove < 2500;
+  const wantY = steering ? clamp(targetY, lo, hi) : h * (narrow ? .87 : .5) + Math.sin(t / 1700) * h * .035;
+  const wantP = steering ? (clamp(targetY, lo, hi) - lo) / (hi - lo) : .35;
+  beamY = beamY === null ? wantY : beamY + (wantY - beamY) * .08;
+  beamP += (wantP - beamP) * .08;
   const x = w * (narrow ? .72 : .74) + Math.sin(t / 2600) * w * .015;
-  const y = h * (narrow ? .87 : .5) + Math.sin(t / 1700) * h * .035;
   const r = Math.max(Math.min(w, h) * (narrow ? .26 : .3), 120) * (1 + Math.sin(t / 2100) * .03);
   dull.style.setProperty('--x', x + 'px');
-  dull.style.setProperty('--y', y + 'px');
+  dull.style.setProperty('--y', beamY + 'px');
   dull.style.setProperty('--r', r + 'px');
+  const col = dull.firstElementChild;
+  col.style.transform = `translate(-50%, ${beamY - beamP * col.offsetHeight}px)`;
 }
 
 /* ---- manifesto words ---- */
