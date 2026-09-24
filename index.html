@@ -58,7 +58,7 @@ html.intro-on{overflow:hidden}
 .nav ul a:hover,.nav ul a.active{opacity:1}
 .nav ul a:hover::after,.nav ul a.active::after{transform:scaleX(1)}
 .nav-toggle{display:none;background:none;border:1px solid rgba(241,231,205,.45);color:var(--paper);font-family:'Courier Prime',ui-monospace,monospace;font-size:.85rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:.6rem 1rem}
-@media (max-width:860px){
+@media (max-width:1100px){
   .vivid .tagline{white-space:normal}
   .nav-toggle{display:block}
   .nav .home{font-size:1.5rem;gap:.4rem;white-space:nowrap}
@@ -176,8 +176,11 @@ dialog p{max-width:60ch}
 .sheet p{margin-top:.35rem;max-width:44ch;font-family:'Courier Prime',ui-monospace,monospace;font-size:.9rem;line-height:1.5;color:var(--memo);opacity:.8}
 .plea{font-family:'Courier Prime',ui-monospace,monospace;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;background:var(--accent-grad);color:var(--paper);padding:.3rem .6rem}
 
-.polaroids{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem clamp(1.2rem,2.2vw,2.2rem);margin-top:4.5rem;padding-top:1rem}
-.polaroid{position:relative;width:min(13rem,40vw);transform:translate(var(--dx,0px),var(--dy,0px)) rotate(calc(var(--tilt) + var(--dr,0deg)));transition:transform .45s cubic-bezier(.2,.8,.3,1)}
+.scene{background:var(--ink);color:var(--paper);padding:8rem 5vw}
+.scene .eyebrow{color:var(--memo);opacity:.8}
+.scene .work-note{margin-top:1.2rem;color:var(--memo);opacity:.8}
+.polaroids{display:flex;flex-wrap:wrap;justify-content:center;gap:2rem clamp(1.5rem,3vw,3rem);margin-top:4rem;padding-top:1rem}
+.polaroid{position:relative;width:min(16rem,40vw);transform:translate(var(--dx,0px),var(--dy,0px)) rotate(calc(var(--tilt) + var(--dr,0deg)));transition:transform .45s cubic-bezier(.2,.8,.3,1)}
 .polaroid:nth-child(even){margin-top:2rem}
 .polaroid:hover,.polaroid:focus-within{z-index:2}
 /* the rest of the album, peeking out behind */
@@ -282,6 +285,7 @@ dialog p{max-width:60ch}
   <ul id="nav-links">
     <li><a href="#charges">Charges</a></li>
     <li><a href="#work">Evidence</a></li>
+    <li><a href="#photos">Photos</a></li>
     <li><a href="#career">Record</a></li>
     <li><a href="#witnesses">Witnesses</a></li>
     <li><a href="#about">Statement</a></li>
@@ -310,7 +314,6 @@ dialog p{max-width:60ch}
     <p class="work-note">The suspect is charged with the following offences.</p>
     <div class="charges-body">
       <ol class="sheet" id="sheet"></ol>
-      <aside class="polaroids" id="polaroids" aria-label="Supporting evidence"></aside>
     </div>
     <div class="next-wrap"><a class="next-btn dark" href="#work">See the evidence <span aria-hidden="true">↓</span></a></div>
   </section>
@@ -325,7 +328,16 @@ dialog p{max-width:60ch}
       <p class="work-note">Recovered from the scene. Open any exhibit for the full report.</p>
     </header>
     <div class="grid" id="grid"></div>
-    <div class="next-wrap"><a class="next-btn light" href="#career">Check the record <span aria-hidden="true">↓</span></a></div>
+    <div class="next-wrap"><a class="next-btn light" href="#photos">View the crime scene <span aria-hidden="true">↓</span></a></div>
+  </section>
+
+  <!-- PHOTOS: edit the albums in the POLAROIDS list in the script -->
+  <section class="scene" id="photos">
+    <p class="eyebrow">Case no. 0017 · Exhibits, photographed</p>
+    <h2 class="section-title">Crime scene photos</h2>
+    <p class="work-note">Taken at the scene. Flick through each album, or click a photo to enlarge it.</p>
+    <div class="polaroids" id="polaroids"></div>
+    <div class="next-wrap"><a class="next-btn dark" href="#career">Check the record <span aria-hidden="true">↓</span></a></div>
   </section>
 
   <!-- CAREER -->
