@@ -536,6 +536,21 @@ const statements = [
   "I read the small print. On purpose. I'd like that on the record.",
   "Witness declined to give a statement, as they were still reading."
 ];
+/* Witness photos: silhouettes in period hats, cycled through the statements. */
+const SIL = '#1A1510';
+const body = (hr = 0) => `<path d="M8 100 Q12 74 50 71 Q88 74 92 100Z"/><path d="M50 71 L38 100 M50 71 L62 100" stroke="#3A3228" stroke-width="2.5" fill="none"/><rect x="43" y="58" width="14" height="16"/><ellipse cx="50" cy="47" rx="${15 + hr}" ry="18"/>`;
+const HATS = [
+  /* fedora */  body() + '<ellipse cx="50" cy="33" rx="29" ry="5"/><path d="M35 34 Q35 16 50 15 Q65 16 65 34Z"/><path d="M42 19 Q50 23 58 19" stroke="#3A3228" stroke-width="2" fill="none"/>',
+  /* cloche */  '<ellipse cx="50" cy="56" rx="19" ry="12"/>' + body(1) + '<path d="M30 46 Q29 20 50 19 Q71 20 70 46 Q61 40 50 40 Q39 40 30 46Z"/>',
+  /* bowler */  body() + '<ellipse cx="50" cy="34" rx="23" ry="4"/><path d="M36 35 A14 16 0 0 1 64 35Z"/>',
+  /* flat cap */body() + '<path d="M34 37 Q34 23 50 23 Q67 23 70 32 L80 37 Q60 40 34 37Z"/>',
+  /* pillbox */ '<ellipse cx="50" cy="50" rx="21" ry="23"/>' + body(1) + '<rect x="46" y="23" width="22" height="9" rx="2" transform="rotate(-10 57 27)"/>',
+  /* trilby */  body() + '<g transform="rotate(-9 50 30)"><ellipse cx="50" cy="33" rx="24" ry="4.5"/><path d="M36 34 Q37 17 50 17 Q63 17 64 34Z"/></g>',
+  /* wide brim */'<ellipse cx="50" cy="54" rx="20" ry="14"/>' + body(1) + '<ellipse cx="50" cy="32" rx="36" ry="6"/><path d="M38 33 Q39 21 50 21 Q61 21 62 33Z"/>',
+  /* bare, slicked */ body() + '<path d="M35 44 Q34 27 50 27 Q66 27 65 44 Q60 33 50 33 Q40 33 35 44Z"/>'
+];
+const photo = i => `<svg class="mug" viewBox="0 0 100 100" aria-hidden="true"><g fill="${SIL}"${i % 3 === 1 ? ' transform="translate(100 0) scale(-1 1)"' : ''}>${HATS[i % HATS.length]}</g></svg>`;
+
 const dull = document.getElementById('dull');
 let doc = '<div class="col"><p class="doc-title">Case no. 0017 · Witness statements · Handle with care</p>';
 statements.forEach((t, i) => {
