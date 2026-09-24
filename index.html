@@ -263,6 +263,9 @@ dialog p{max-width:60ch}
 .affidavit .tag-row b{color:var(--accent)}
 .affidavit .tag-row span{opacity:.6}
 .stamp{flex:none;align-self:center;display:grid;place-items:center;width:10.5rem;height:10.5rem;margin:auto;border:4px double #A11D1D;border-radius:50%;padding:1.1rem;rotate:var(--tilt);opacity:.88;mix-blend-mode:multiply;filter:url(#stamp-ink)}
+/* hovering a sealed statement straightens its stamp, turning back against its tilt */
+.stamp{transition:rotate .5s cubic-bezier(.3,1.4,.5,1)}
+.affidavit:hover .stamp,.affidavit:focus-visible .stamp{rotate:0deg}
 .stamp img{width:100%;height:100%;object-fit:contain}
 .stamp-text{font-size:2.6rem;line-height:1;color:#A11D1D;text-transform:uppercase;font-variation-settings:'wdth' 62,'wght' 900;letter-spacing:.04em}
 .aff-hint{margin-top:1.5rem;text-align:center;font-family:'Courier Prime',ui-monospace,monospace;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
