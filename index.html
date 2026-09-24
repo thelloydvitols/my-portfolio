@@ -264,11 +264,14 @@ dialog p{max-width:60ch}
 .repel .l{display:inline-block;will-change:transform}
 .charge{margin-top:1.8rem;max-width:26ch;font-size:clamp(1.3rem,2.4vw,2.1rem);line-height:1.1;text-transform:uppercase;font-variation-settings:'wdth' 75,'wght' 700}
 .contact .charge.found{max-width:none;margin-top:.5rem;color:#221D18;font-variation-settings:'wdth' 75,'wght' 900}
-.contact .arrest{margin-top:2.6rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.85rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.contact .arrest{margin-top:0;font-family:'Courier Prime',ui-monospace,monospace;font-size:.85rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
 .mail{display:inline-block;margin-top:.4rem;font-family:'Courier Prime',ui-monospace,monospace;font-weight:700;font-size:clamp(1.1rem,2.6vw,2rem);color:var(--paper);overflow-wrap:anywhere}
 .contact p{margin-top:1rem;color:var(--paper)}
 .contact p.alt{font-family:'Courier Prime',ui-monospace,monospace}
-.contact footer{margin-top:5rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);opacity:.75}
+.verdict-body{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:3rem}
+.arrest-box{text-align:right;padding-bottom:.3rem}
+.arrest-box .arrest{margin-top:0}
+.contact footer{margin-top:6rem;text-align:center;font-family:'Courier Prime',ui-monospace,monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);opacity:.75}
 
 /* ---------- small screens ---------- */
 @media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}
@@ -277,6 +280,7 @@ dialog p{max-width:60ch}
   .affidavits{grid-template-columns:1fr;max-width:40rem}
   .sheet{columns:1}}
 @media (max-width:760px){
+  .arrest-box{text-align:left}
   .grid{grid-template-columns:1fr}
   .polaroid{width:min(18rem,74vw)}
   .dull{font-size:12.5px}
@@ -397,14 +401,20 @@ dialog p{max-width:60ch}
 
   <!-- CONTACT -->
   <section class="contact" id="contact">
-    <p class="eyebrow">Case no. 0017 · The verdict</p>
-    <h2 class="repel" id="repel">Guilty.</h2>
-    <p class="charge">On all counts.</p>
-    <p class="charge found">You've found your killer marketer.</p>
-    <p class="arrest">Make the arrest</p>
-    <!-- EDIT: your real email address, in both places on the next line -->
-    <a class="mail" href="mailto:hello@lloydcreatedit.co.uk">hello@lloydcreatedit.co.uk</a>
-    <p class="alt">Or track the suspect down on <a href="https://www.linkedin.com/in/lloydvitols/">LinkedIn</a>.</p>
+    <div class="verdict-body">
+      <div class="verdict">
+        <p class="eyebrow">Case no. 0017 · The verdict</p>
+        <h2 class="repel" id="repel">Guilty.</h2>
+        <p class="charge">On all counts.</p>
+        <p class="charge found">You've found your killer marketer.</p>
+      </div>
+      <div class="arrest-box">
+        <p class="arrest">Make the arrest</p>
+        <!-- EDIT: your real email address, in both places on the next line -->
+        <a class="mail" href="mailto:hello@lloydcreatedit.co.uk">hello@lloydcreatedit.co.uk</a>
+        <p class="alt">Or track the suspect down on <a href="https://www.linkedin.com/in/lloydvitols/">LinkedIn</a>.</p>
+      </div>
+    </div>
     <footer>© <span id="year"></span> Lloyd Vitols · Case closed.</footer>
   </section>
 
