@@ -55,11 +55,16 @@ html.intro-on{overflow:hidden}
 
 /* ---------- hero: boring on top, brilliant underneath ---------- */
 .hero{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;touch-action:pan-y}
-.dull{position:absolute;inset:0;padding:5.5rem 5vw 2rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:12.5px;line-height:1.55;color:#8B8C86;columns:17rem;column-gap:2.5rem;text-align:justify;hyphens:auto;overflow:hidden;user-select:none}
-.dull .doc-title{font-weight:700;color:#5E5F5A;margin-bottom:1.2em;column-span:all;text-align:left}
-.dull b{color:#6A6B66}
+.dull{position:absolute;inset:0;z-index:0;padding:5.5rem 5vw 2rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:12.5px;line-height:1.55;color:#4A3F2E;columns:17rem;column-gap:2.5rem;text-align:justify;hyphens:auto;overflow:hidden;user-select:none;pointer-events:none;
+  --x:74%;--y:50%;--r:15rem;
+  background:radial-gradient(circle var(--r) at var(--x) var(--y),#F6EDD6 0%,#E2D3AC 55%,#B9A57A 100%);
+  -webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 62%,transparent 100%);
+  mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 62%,transparent 100%)}
+.dull .doc-title{font-weight:700;color:#2A231A;margin-bottom:1.2em;column-span:all;text-align:left}
+.dull b{color:var(--accent)}
+.vivid > :not(.dull){position:relative;z-index:1}
 .dull p{margin-bottom:.9em}
-.vivid{position:absolute;inset:0;background:var(--ink);color:var(--paper);clip-path:circle(var(--r,0px) at var(--x,30%) var(--y,50%));display:flex;flex-direction:column;justify-content:center;padding:5rem 5vw 4rem;will-change:clip-path}
+.vivid{position:absolute;inset:0;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:center;padding:5rem 5vw 4rem}
 .case-label{font-family:'Courier Prime',ui-monospace,monospace;font-size:clamp(.8rem,1vw,.95rem);letter-spacing:.18em;text-transform:uppercase;color:var(--memo);opacity:.8;margin-bottom:1.6rem;display:flex;align-items:center;gap:.9rem}
 .case-label::before{content:"";width:2.5rem;height:3px;background:var(--accent-grad)}
 .name{font-size:clamp(3.8rem,15vw,14rem);line-height:.84;text-transform:uppercase;font-variation-settings:'wdth' var(--wd,62),'wght' var(--wg,880);color:var(--paper)}
@@ -180,8 +185,7 @@ dialog p{max-width:60ch}
 /* ---------- people who prefer less motion ---------- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .vivid{clip-path:none}
-  .dull,.hint{display:none}
+  .hint{display:none}
   .manifesto{height:auto}
   .manifesto .sticky{position:static;height:auto;padding:8rem 7vw}
   .lede .w{color:var(--memo)}
@@ -215,8 +219,8 @@ dialog p{max-width:60ch}
 
   <!-- HERO -->
   <section class="hero" id="hero">
-    <div class="dull" id="dull" aria-hidden="true"></div>
     <div class="vivid" id="vivid">
+      <div class="dull" id="dull" aria-hidden="true"></div>
       <p class="case-label">Case file no. 0017 · Suspect at large</p>
       <h1 class="name"><span>Lloyd</span><span class="nick">‘Bee’</span><span>Vitols</span></h1>
       <p class="tagline">Wanted for killer marketing.</p>
@@ -374,7 +378,7 @@ const clauses = [
   ["6. Leadership", "The Marketer shall lead teams, agencies, budgets and boards with the same care, and noticeably fewer puns."],
   ["7. Experience", "The Marketer warrants approximately twenty (20) years of experience across graphic design, video production, social media and marketing management."],
   ["8. Less bad", "Each party shall use reasonable endeavours to make it less bad."],
-  ["9. Hidden clauses", "Readers who have got this far are advised to move their cursor, as the rest of this page is considerably more interesting."],
+  ["9. Hidden clauses", "Readers who have got this far are advised that the suspect is still at large."],
   ["10. Governing law", "This Agreement is governed by the laws of England and Wales and by the general principle that nobody enjoys small print."]
 ];
 const dull = document.getElementById('dull');
@@ -382,42 +386,22 @@ let doc = '<p class="doc-title">Standard terms of engagement: Lloyd Vitols, mark
 for (let i = 0; i < 4; i++) clauses.forEach(([h, t]) => { doc += `<p><b>${h}.</b> ${t}</p>`; });
 dull.innerHTML = doc;
 
-/* ---- hero spotlight ---- */
-const SPOTLIGHT = false; // set to true to bring the roaming spotlight back
+/* ---- hero spotlight ----
+   A torch beam parked on the right of the hero, bobbing gently to show the
+   small print underneath. Set SPOTLIGHT to false to switch it off. */
+const SPOTLIGHT = true;
 const hero = document.getElementById('hero');
-const vivid = document.getElementById('vivid');
-if (!SPOTLIGHT) { vivid.style.clipPath = 'none'; document.getElementById('hint').hidden = true; }
-if (!finePointer) document.getElementById('hint').textContent = 'Drag across the small print, or tap to flood it.';
-let hx = 0, hy = 0, tx = 0, ty = 0, r = 0, lastMove = 0, flooded = false;
-function heroSize() { return { w: hero.clientWidth, h: hero.clientHeight }; }
-(function initHero() { const { w, h } = heroSize(); hx = tx = w * .3; hy = ty = h * .5; })();
-hero.addEventListener('pointermove', e => {
-  const b = hero.getBoundingClientRect();
-  tx = e.clientX - b.left; ty = e.clientY - b.top; lastMove = performance.now();
-});
-hero.addEventListener('click', () => {
-  flooded = !flooded;
-  document.getElementById('hint').textContent = flooded ? 'Click again to put the small print back.' : (finePointer ? 'Move your mouse over the small print. Click to flood it.' : 'Drag across the small print, or tap to flood it.');
-});
-
+document.getElementById('hint').hidden = true;
+if (!SPOTLIGHT) dull.hidden = true;
 function heroFrame(t) {
   if (!SPOTLIGHT) return;
-  const { w, h } = heroSize();
-  if (!flooded && performance.now() - lastMove > 2500) {
-    tx = w * .45 + Math.sin(t / 1900) * w * .3;
-    ty = h * .5 + Math.sin(t / 1300) * h * .22;
-  }
-  const dx = tx - hx, dy = ty - hy;
-  hx += dx * .12; hy += dy * .12;
-  const speed = Math.min(Math.hypot(dx, dy), 300);
-  const base = Math.max(Math.min(w, h) * .24, 110);
-  const target = flooded ? Math.hypot(w, h) : base + speed * .3;
-  r += (target - r) * (flooded ? .06 : .1);
-  vivid.style.setProperty('--x', hx + 'px');
-  vivid.style.setProperty('--y', hy + 'px');
-  vivid.style.setProperty('--r', r + 'px');
-  vivid.style.setProperty('--wd', (55 + (hx / w) * 95).toFixed(1));
-  vivid.style.setProperty('--wg', (350 + (hy / h) * 550).toFixed(0));
+  const w = hero.clientWidth, h = hero.clientHeight, narrow = w < 760;
+  const x = w * (narrow ? .72 : .74) + Math.sin(t / 2600) * w * .015;
+  const y = h * (narrow ? .8 : .5) + Math.sin(t / 1700) * h * .035;
+  const r = Math.max(Math.min(w, h) * (narrow ? .3 : .3), 120) * (1 + Math.sin(t / 2100) * .03);
+  dull.style.setProperty('--x', x + 'px');
+  dull.style.setProperty('--y', y + 'px');
+  dull.style.setProperty('--r', r + 'px');
 }
 
 /* ---- manifesto words ---- */
