@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<mask id="m"><rect width="200" height="200" fill="#fff"/>
+<circle cx="100" cy="100" r="62" fill="none" stroke="#000" stroke-width="9"/>
+<circle cx="100" cy="100" r="40" fill="#000"/><circle cx="100.0" cy="53.0" r="21" fill="#fff"/><circle cx="59.3" cy="76.5" r="21" fill="#fff"/><circle cx="59.3" cy="123.5" r="21" fill="#fff"/><circle cx="100.0" cy="147.0" r="21" fill="#fff"/><circle cx="140.7" cy="123.5" r="21" fill="#fff"/><circle cx="140.7" cy="76.5" r="21" fill="#fff"/></mask>
+<g fill="#A11D1D" mask="url(#m)"><circle cx="100.0" cy="24.0" r="27"/><circle cx="34.2" cy="62.0" r="27"/><circle cx="34.2" cy="138.0" r="27"/><circle cx="100.0" cy="176.0" r="27"/><circle cx="165.8" cy="138.0" r="27"/><circle cx="165.8" cy="62.0" r="27"/><circle cx="100" cy="100" r="58"/></g>
+</svg>
