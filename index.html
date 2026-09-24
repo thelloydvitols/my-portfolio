@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐝</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&family=Courier+Prime:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{
   /* Noir case file: manila, black, and one dark red doing the shouting.
@@ -147,12 +147,24 @@ dialog p{max-width:60ch}
 .charges{background:var(--ink);color:var(--paper);padding:8rem 5vw}
 .charges .eyebrow{color:var(--memo);opacity:.8}
 .charges .work-note{margin-top:1.2rem;color:var(--memo);opacity:.8}
-.sheet{list-style:none;margin-top:3.5rem;max-width:62rem;border-bottom:1px dashed rgba(241,231,205,.25)}
+.charges-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,21rem);gap:clamp(2rem,5vw,5rem);align-items:start;margin-top:3.5rem}
+.sheet{list-style:none;border-bottom:1px dashed rgba(241,231,205,.25)}
 .sheet li{display:grid;grid-template-columns:7rem 1fr auto;gap:1.5rem;align-items:baseline;padding:1.5rem 0;border-top:1px dashed rgba(241,231,205,.25)}
 .count{font-family:'Courier Prime',ui-monospace,monospace;font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);filter:brightness(1.5)}
 .sheet h3{font-size:clamp(1.4rem,2.4vw,2.1rem);line-height:.95;text-transform:uppercase;font-variation-settings:'wdth' 62,'wght' 880}
 .sheet p{margin-top:.45rem;max-width:48ch;font-family:'Courier Prime',ui-monospace,monospace;font-size:.95rem;line-height:1.5;color:var(--memo);opacity:.8}
 .plea{font-family:'Courier Prime',ui-monospace,monospace;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;background:var(--accent-grad);color:var(--paper);padding:.3rem .6rem}
+
+.polaroids{display:flex;flex-direction:column;align-items:center;padding-top:1rem}
+.polaroid{width:100%;max-width:19rem;background:#F5F1E6;padding:.8rem .8rem 0;box-shadow:0 14px 30px rgba(0,0,0,.45);transform:rotate(var(--tilt));margin-bottom:-1.5rem;transition:transform .3s}
+.polaroid:nth-child(even){align-self:flex-end}
+.polaroid:nth-child(odd){align-self:flex-start}
+.polaroid:hover{transform:rotate(0) scale(1.03);position:relative;z-index:2}
+.snap{aspect-ratio:1;background:#221D17;display:grid;place-items:center;overflow:hidden}
+.snap img{width:100%;height:100%;object-fit:cover;filter:sepia(.25) contrast(1.05)}
+.snap span{font-family:'Courier Prime',ui-monospace,monospace;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--memo);opacity:.55}
+.polaroid figcaption{font-family:'Caveat',cursive;font-size:1.7rem;line-height:1;color:#1E1A15;padding:.7rem .2rem 1rem;display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+.polaroid figcaption small{font-family:'Courier Prime',ui-monospace,monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 
 /* ---------- contact: the verdict ---------- */
 .contact{background:var(--accent-grad);color:var(--paper);padding:9rem 5vw calc(env(safe-area-inset-bottom,0px) + 3rem);min-height:90vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
@@ -168,7 +180,11 @@ dialog p{max-width:60ch}
 .contact footer{margin-top:5rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);opacity:.75}
 
 /* ---------- small screens ---------- */
-@media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}
+  .charges-body{grid-template-columns:1fr}
+  .polaroids{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:1.5rem}
+  .polaroid{width:min(15rem,42vw);margin-bottom:0}
+  .polaroid:nth-child(n){align-self:auto}}
 @media (max-width:760px){
   .grid{grid-template-columns:1fr}
   .dull{font-size:12.5px}
@@ -262,7 +278,10 @@ dialog p{max-width:60ch}
     <p class="eyebrow">Case no. 0017 · Charge sheet</p>
     <h2 class="section-title">The charges</h2>
     <p class="work-note">The suspect is charged with the following offences.</p>
-    <ol class="sheet" id="sheet"></ol>
+    <div class="charges-body">
+      <ol class="sheet" id="sheet"></ol>
+      <aside class="polaroids" id="polaroids" aria-label="Supporting evidence"></aside>
+    </div>
   </section>
 
   <!-- CONTACT -->
@@ -363,12 +382,32 @@ const WORK = [
    charge: the crime (have fun). skill: what it actually means, in plain words. */
 const CHARGES = [
   { charge: "Aggravated rebranding", skill: "Brand identity and graphic design. Full visual overhauls, from the logo to every last template." },
+  { charge: "Forgery in the first degree", skill: "Print. Brochures, reports, signage and anything else that goes through a press." },
+  { charge: "Operating a front", skill: "Web design. Sites that look legitimate and make people want to stay." },
   { charge: "Possession of a camera with intent", skill: "Video production and animation. Shooting, editing and motion, including an AI-assisted animation pipeline." },
   { charge: "Inciting people to read", skill: "Copywriting and content. Dense, technical subjects turned into things people actually finish." },
   { charge: "Disturbing the scroll", skill: "Social media. Strategy, content and community, from the first post to the full calendar." },
+  { charge: "Search and seizure", skill: "SEO. Getting found first, and staying there." },
+  { charge: "Bribery", skill: "Paid ads. Paid social and search campaigns that earn their budget back." },
+  { charge: "Mail fraud (the legal kind)", skill: "Email marketing. Campaigns people open on purpose." },
+  { charge: "Surveillance", skill: "Analytics. Tracking what works, cutting what doesn't, and proving it." },
   { charge: "Conspiracy to launch", skill: "Campaigns and events. Product launches and annual events built as one joined-up world." },
+  { charge: "Loitering at trade shows", skill: "Expo stands. Exhibition stands people actually walk over to." },
+  { charge: "Handling branded goods", skill: "Merch. The stuff people keep, wear and quietly take from the stand." },
+  { charge: "Defacing a van (with permission)", skill: "Vehicle livery. One very branded van, built to be spotted from the other side of the road." },
   { charge: "Running an organised crew", skill: "Marketing leadership. Teams, agencies, budgets and sign-off, plus six years running my own agency." },
   { charge: "Unlicensed use of a jingle", skill: "Unusual formats. Songs, comic strips and mascots, when a paragraph just won't do." }
+];
+
+/* EDIT YOUR POLAROIDS HERE (the photos beside the charges)
+   image: a picture's file name, e.g. "van.jpg", put next to this file.
+   count: which charge number it backs up. */
+const POLAROIDS = [
+  { caption: "The van", count: 14, image: "" },
+  { caption: "The expo stand", count: 12, image: "" },
+  { caption: "The merch", count: 13, image: "" },
+  { caption: "The rebrand", count: 1, image: "" },
+  { caption: "On set", count: 4, image: "" }
 ];
 
 /* EDIT YOUR CAREER HERE (oldest first) */
@@ -544,6 +583,9 @@ function careerFrame() {
 }
 
 /* ---- charge sheet ---- */
+document.getElementById('polaroids').innerHTML = POLAROIDS.map((p, i) =>
+  `<figure class="polaroid" style="--tilt:${[-3, 2.5, -1.5, 3, -2][i % 5]}deg"><div class="snap">${p.image ? `<img src="${p.image}" alt="${p.caption}">` : '<span>Photo pending</span>'}</div>`
+  + `<figcaption>${p.caption}<small>Re: count ${String(p.count).padStart(2, '0')}</small></figcaption></figure>`).join('');
 document.getElementById('sheet').innerHTML = CHARGES.map((c, i) =>
   `<li><span class="count">Count ${String(i + 1).padStart(2, '0')}</span><div><h3>${c.charge}</h3><p>${c.skill}</p></div><span class="plea">Plea: guilty</span></li>`).join('');
 
