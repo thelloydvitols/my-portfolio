@@ -42,6 +42,7 @@ html.intro-on{overflow:hidden}
 .intro-line .key{font-family:'Anybody',system-ui,sans-serif;font-variation-settings:'wdth' 60,'wght' 900;text-transform:uppercase;font-size:1.5em;line-height:1;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .intro-line .dot{display:inline-block;opacity:0;animation:wordin .15s forwards}
 .intro-line .br{display:block}
+.intro-line .br.para{height:.9em}
 @keyframes wordin{to{opacity:1;transform:none;filter:none}}
 .intro-skip{position:absolute;right:5vw;bottom:calc(env(safe-area-inset-bottom,0px) + 1.4rem);background:none;border:1px solid rgba(247,247,242,.35);color:var(--paper);font:inherit;font-size:.85rem;padding:.4rem .95rem;border-radius:999px;opacity:.7}
 .intro-skip:hover{opacity:1}
@@ -892,18 +893,18 @@ if (reduceMotion) {
 
 /* ---- INTRO WORDS ----
    Each line is: [the words, when they appear in milliseconds (1000 = 1 second)].
-   "key" gives the words the highlighter treatment. Put "BREAK" to start a new line. */
+   "key" gives the words the highlighter treatment. "BREAK" starts a new line, "PARA" a new paragraph. */
 const INTRO = [
-  ["Case", 0], ["0017.", 110],
+  ["Case", 0], ["0017.", 170],
+  ["PARA"],
+  ["A", 1340], ["marketer", 1510], ["is", 1680], ["on", 1850], ["the", 2020], ["loose,", 2190], ["making", 2360], ["boring", 2530], ["subjects", 2700], ["impossible", 2870], ["to", 3040], ["ignore.", 3210],
+  ["PARA"],
+  ["Your", 4380], ["job:", 4550], ["find", 4720], ["the", 4890],
   ["BREAK"],
-  ["A", 720], ["marketer", 830], ["is", 940], ["on", 1050], ["the", 1160], ["loose,", 1270], ["making", 1380], ["boring", 1490], ["subjects", 1600], ["impossible", 1710], ["to", 1820], ["ignore.", 1930],
-  ["BREAK"],
-  ["Your", 2540], ["job:", 2650], ["find", 2760], ["the", 2870],
-  ["BREAK"],
-  ["killer", 3480, "key"], ["marketer", 3730, "key"]
+  ["killer", 5510, "key"], ["marketer", 5890, "key"]
 ];
-const DOTS_AT = [4080];               /* the full stop after the last word */
-const OPEN_AT = 5380;                 /* when the page is revealed */
+const DOTS_AT = [6420];               /* the full stop after the last word */
+const OPEN_AT = 8270;                 /* when the page is revealed */
 
 const SHOW_INTRO = true;               /* set to true to bring the intro screen back */
 
@@ -912,7 +913,7 @@ const SHOW_INTRO = true;               /* set to true to bring the intro screen 
   const box = document.getElementById('intro');
   const line = document.getElementById('intro-line');
   document.documentElement.classList.add('intro-on');
-  line.innerHTML = INTRO.map(([w, t, k]) => w === 'BREAK' ? '<span class="br"></span>'
+  line.innerHTML = INTRO.map(([w, t, k]) => w === 'BREAK' || w === 'PARA' ? `<span class="br${w === 'PARA' ? ' para' : ''}"></span>`
       : `<span class="iw${k ? ' ' + k : ''}" style="animation-delay:${t}ms">${w}</span>`).join('')
     .replace(/<\/span>$/, DOTS_AT.map(t => `<span class="dot" style="animation-delay:${t}ms">.</span>`).join('') + '</span>');
   let done = false;
