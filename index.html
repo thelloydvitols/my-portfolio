@@ -140,6 +140,10 @@ dialog p{max-width:60ch}
 .case-num{display:inline-block;margin-top:.4rem;background:var(--accent-grad);color:var(--paper);padding:.3rem .7rem;font-family:'Courier Prime',ui-monospace,monospace;font-weight:700;font-size:.9rem}
 .case-media img,.case-media video{margin:1rem 0;width:100%}
 .close{position:absolute;top:1rem;right:1rem;width:3.2rem;height:3.2rem;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(20,17,14,.3);background:var(--paper);font:inherit;font-size:2.2rem;line-height:1;color:var(--ink);transition:background .2s,color .2s,border-color .2s,scale .2s}
+/* the × is drawn as two lines so it's big and crisp in any font */
+.close{font-size:0}
+.close::before,.close::after{content:"";position:absolute;left:26%;right:26%;top:calc(50% - 1.5px);height:3px;border-radius:2px;background:currentColor;transform:rotate(45deg)}
+.close::after{transform:rotate(-45deg)}
 /* pop-up controls light up red under the cursor */
 .close:hover,.close:focus-visible,.lb-arrow:hover,.lb-arrow:focus-visible,.flip button:hover,.flip button:focus-visible{background:var(--accent-grad);color:var(--paper);border-color:transparent;scale:1.1}
 .close:active,.lb-arrow:active,.flip button:active{scale:.95}
