@@ -80,6 +80,8 @@ html.intro-on{overflow:hidden}
 .tile .label .num{display:block;margin-top:.45rem;font-size:.9rem;font-variation-settings:'wdth' 120,'wght' 750;color:var(--accent)}
 .case-line{font-size:1.15rem;line-height:1.4;margin-bottom:.5rem}
 .case-num{display:inline-block;margin-top:.4rem;background:var(--accent);color:var(--paper);padding:.25rem .6rem;font-variation-settings:'wdth' 120,'wght' 800}
+.to-evidence{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 2rem);transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:.7rem;font-family:'Courier Prime',ui-monospace,monospace;font-weight:700;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--paper);background:var(--ink);border:1px solid rgba(241,231,205,.45);padding:.85rem 1.5rem;white-space:nowrap;transition:border-color .25s,background .25s}
+.to-evidence:hover,.to-evidence:focus-visible{background:var(--accent-grad);border-color:transparent}
 .hint{position:absolute;left:5vw;bottom:calc(env(safe-area-inset-bottom,0px) + 1.4rem);z-index:2;background:var(--ink);color:var(--memo);padding:.5rem .95rem;font-size:.9rem;border-radius:999px;font-variation-settings:'wdth' 110;pointer-events:none}
 
 /* ---------- manifesto: words wake up as you scroll ---------- */
@@ -232,14 +234,8 @@ dialog p{max-width:60ch}
       <p class="tagline">Wanted for killer marketing.</p>
       <p class="subline">Twenty years of making the mundane worth a second look.</p>
     </div>
+    <a class="to-evidence" href="#work">To the evidence <span aria-hidden="true">↓</span></a>
     <p class="hint" id="hint">Move your mouse over the small print. Click to flood it.</p>
-  </section>
-
-  <!-- MANIFESTO -->
-  <section class="manifesto" id="about">
-    <div class="sticky">
-      <p class="lede" id="lede">Some subjects are just boring. Regulation. Accreditation. Terms and conditions. I make them the thing people stop scrolling for, with *animation, *comic *strips, *songs and one very patient *owl. Give me the dullest brief in the building. It's usually the best one.</p>
-    </div>
   </section>
 
   <!-- WORK -->
@@ -249,6 +245,13 @@ dialog p{max-width:60ch}
       <p>Campaigns and ideas first. Hover to poke them, click for the story.</p>
     </header>
     <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto" id="about">
+    <div class="sticky">
+      <p class="lede" id="lede">Some subjects are just boring. Regulation. Accreditation. Terms and conditions. I make them the thing people stop scrolling for, with *animation, *comic *strips, *songs and one very patient *owl. Give me the dullest brief in the building. It's usually the best one.</p>
+    </div>
   </section>
 
   <!-- CAREER -->
