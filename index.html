@@ -360,7 +360,7 @@ dialog p{max-width:60ch}
 <!-- INTRO: edit the opening line in the "INTRO WORDS" section of the script -->
 <div class="intro" id="intro">
   <div class="intro-inner">
-    <p class="intro-case">Case 0017</p>
+    <p class="intro-case">Case 0013</p>
     <p class="intro-line" id="intro-line"></p>
   </div>
   <button class="intro-skip" id="intro-skip">Skip intro</button>
@@ -386,7 +386,7 @@ dialog p{max-width:60ch}
   <section class="hero" id="hero">
     <div class="vivid" id="vivid">
       <div class="dull" id="dull" aria-hidden="true"></div>
-      <p class="case-label">Case file no. 0017 · Suspect at large</p>
+      <p class="case-label">Case file no. 0013 · Suspect at large</p>
       <h1 class="name"><span>Lloyd</span><span class="nick">‘Bee’</span><span>Vitols</span></h1>
       <p class="tagline">Wanted for killer marketing.</p>
     </div>
@@ -396,7 +396,7 @@ dialog p{max-width:60ch}
 
   <!-- SKILLS: edit them in the CHARGES list in the script -->
   <section class="charges" id="charges">
-    <p class="eyebrow">Case no. 0017 · Charge sheet</p>
+    <p class="eyebrow">Case no. 0013 · Charge sheet</p>
     <h2 class="section-title">The charges</h2>
     <p class="work-note">The suspect is charged with the following offences.</p>
     <div class="charges-body">
@@ -409,7 +409,7 @@ dialog p{max-width:60ch}
   <section class="work" id="work">
     <header class="work-head">
       <div>
-        <p class="eyebrow">Case no. 0017 · Exhibits</p>
+        <p class="eyebrow">Case no. 0013 · Exhibits</p>
         <h2 class="section-title">The evidence</h2>
       </div>
       <p class="work-note">Recovered from the scene. Open any exhibit for the full report.</p>
@@ -420,7 +420,7 @@ dialog p{max-width:60ch}
 
   <!-- PHOTOS: edit the albums in the POLAROIDS list in the script -->
   <section class="scene" id="photos">
-    <p class="eyebrow">Case no. 0017 · Exhibits, photographed</p>
+    <p class="eyebrow">Case no. 0013 · Exhibits, photographed</p>
     <h2 class="section-title">Crime scene photos</h2>
     <p class="work-note">Taken at the scene. Flick through each album, or click a photo to enlarge it.</p>
     <div class="polaroids" id="polaroids"></div>
@@ -429,7 +429,7 @@ dialog p{max-width:60ch}
 
   <!-- CAREER -->
   <section class="career" id="career">
-    <p class="eyebrow">Case no. 0017 · Movements of the suspect</p>
+    <p class="eyebrow">Case no. 0013 · Movements of the suspect</p>
     <h2 class="section-title">Known whereabouts</h2>
     <p class="work-note">Thirteen years, give or take.</p>
     <div class="career-body">
@@ -444,7 +444,7 @@ dialog p{max-width:60ch}
 
   <!-- TESTIMONIALS: edit them in the TESTIMONIALS list in the script -->
   <section class="witnesses" id="witnesses">
-    <p class="eyebrow">Case no. 0017 · Eyewitness accounts</p>
+    <p class="eyebrow">Case no. 0013 · Eyewitness accounts</p>
     <h2 class="section-title">The witnesses</h2>
     <p class="work-note">Signed statements from people who've seen the suspect at work. Turn one over to read it.</p>
     <div class="affidavits" id="affidavits"></div>
@@ -453,7 +453,7 @@ dialog p{max-width:60ch}
 
   <!-- STATEMENT: the accused's closing words. Put * in front of a word to give it the red highlight. -->
   <section class="statement" id="about">
-    <p class="eyebrow">Case no. 0017 · Statement of the accused</p>
+    <p class="eyebrow">Case no. 0013 · Statement of the accused</p>
     <p class="lede" id="lede">Your honour, I plead guilty. For thirteen years I've taken subjects like regulation, accreditation and terms and conditions, and made people want to read about them. I've used *animation, *comics, *songs and an *owl to do it, and I'd do it all again. Give me your dullest brief and I'll make it *killer.</p>
     <p class="signed"><span class="sig">Lloyd Vitols</span>Lloyd ‘Bee’ Vitols · The accused</p>
     <div class="next-wrap"><a class="next-btn dark" href="#contact">To the verdict <span aria-hidden="true">↓</span></a></div>
@@ -463,7 +463,7 @@ dialog p{max-width:60ch}
   <section class="contact" id="contact">
     <div class="verdict-body">
       <div class="verdict">
-        <p class="eyebrow">Case no. 0017 · The verdict</p>
+        <p class="eyebrow">Case no. 0013 · The verdict</p>
         <h2 class="repel" id="repel">Guilty.</h2>
         <p class="charge">On all counts. <span class="found">You've found your killer marketer.</span></p>
       </div>
@@ -495,7 +495,7 @@ dialog p{max-width:60ch}
 <button class="arrest-tab" id="arrest-tab" aria-controls="arrest-panel">Seen enough? <b>Make an arrest</b></button>
 <dialog class="offcanvas" id="arrest-panel" aria-labelledby="arrest-title">
   <button class="close" id="arrest-close" aria-label="Close">×</button>
-  <p class="eyebrow">Case no. 0017 · Early arrest</p>
+  <p class="eyebrow">Case no. 0013 · Early arrest</p>
   <h3 id="arrest-title">Seen enough?</h3>
   <p>You don't need the whole file to make an arrest. If you've already got a brief in mind, get in touch and we'll talk it through.</p>
   <a class="arrest-btn" href="mailto:hello@lloydcreatedit.co.uk">Email the suspect</a>
@@ -680,7 +680,7 @@ const HATS = [
 const photo = i => `<svg class="mug" viewBox="0 0 100 100" aria-hidden="true"><g fill="${SIL}"${i % 3 === 1 ? ' transform="translate(100 0) scale(-1 1)"' : ''}>${HATS[i % HATS.length]}</g></svg>`;
 
 const dull = document.getElementById('dull');
-let doc = '<div class="col"><p class="doc-title">Case no. 0017 · Reports from the public</p>';
+let doc = '<div class="col"><p class="doc-title">Case no. 0013 · Reports from the public</p>';
 statements.forEach((t, i) => {
   doc += `<div class="stmt">${photo(i)}<p><b>Report ${String(i + 1).padStart(2, '0')} · Name withheld</b>${t.replace(/\[\[(.+?)\]\]/g, '<span class="redact">$1</span>')}</p></div>`;
 });
@@ -751,7 +751,7 @@ WORK.forEach((item, i) => {
   tile.setAttribute('aria-label', `Exhibit ${letter}: ${item.title}. ${item.tag}. Open the report.`);
   const photo = item.image ? `<img class="img" src="${item.image}" alt="">`
     : `<span class="pending">Photo pending<span>Evidence not yet logged</span></span>`;
-  tile.innerHTML = `<span class="tag-row"><span class="exhibit">Exhibit ${letter}</span><span class="ref">Ref. 0017-${letter}</span></span>`
+  tile.innerHTML = `<span class="tag-row"><span class="exhibit">Exhibit ${letter}</span><span class="ref">Ref. 0013-${letter}</span></span>`
     + `<span class="photo">${photo}${item.video ? `<video muted loop playsinline preload="none" src="${item.video}"></video>` : ''}</span>`
     + `<span class="label"><small>${item.tag}</small><h3>${item.title}</h3>${item.numbers ? `<span class="num">${item.numbers}</span>` : ''}</span>`;
   grid.appendChild(tile);
