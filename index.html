@@ -270,8 +270,8 @@ dialog p{max-width:60ch}
 .profile{background:var(--paper);color:var(--ink);padding:1rem 1rem 1.3rem;rotate:1.5deg;box-shadow:0 18px 40px rgba(0,0,0,.5)}
 .mugshot{position:relative;aspect-ratio:4/5;overflow:hidden;background:#2A241C}
 .mugshot img{width:100%;height:100%;object-fit:cover;display:block}
-.ruler{position:absolute;left:0;top:0;bottom:0;width:2.4rem;display:flex;flex-direction:column;justify-content:space-around;padding:.4rem 0;background:repeating-linear-gradient(0deg,rgba(20,17,14,.55) 0 1px,transparent 1px 12px);border-right:1px solid rgba(20,17,14,.5)}
-.ruler i{font-style:normal;font-family:'Courier Prime',ui-monospace,monospace;font-size:.62rem;font-weight:700;color:#14110E;background:rgba(242,234,214,.85);padding:0 .15rem;width:fit-content}
+.ruler{position:absolute;left:0;top:0;bottom:0;width:2.4rem;background:repeating-linear-gradient(0deg,rgba(20,17,14,.55) 0 1px,transparent 1px 12px);border-right:1px solid rgba(20,17,14,.5)}
+.ruler i{position:absolute;left:0;translate:0 -50%;font-style:normal;font-family:'Courier Prime',ui-monospace,monospace;font-size:.62rem;font-weight:700;color:#14110E;background:rgba(242,234,214,.85);padding:0 .15rem;width:fit-content}
 .placard{position:absolute;left:18%;right:18%;bottom:3%;background:#14110E;color:#F2EAD6;border:2px solid #F2EAD6;padding:.45rem .5rem .5rem;text-align:center;font-family:'Courier Prime',ui-monospace,monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;line-height:1.4;box-shadow:0 4px 10px rgba(0,0,0,.5)}
 .placard b{display:block;font-family:'Anybody',system-ui,sans-serif;font-size:1.5rem;line-height:1.05;letter-spacing:.04em;font-variation-settings:'wdth' 62,'wght' 900}
 .placard span{display:block;opacity:.8}
@@ -483,7 +483,7 @@ dialog p{max-width:60ch}
     <aside class="profile" aria-label="Suspect profile">
       <figure class="mugshot">
         <img src="images/lloyd-mugshot.jpg" alt="Lloyd Vitols, photographed mugshot-style for Case 0013">
-        <span class="ruler" aria-hidden="true"><i>6'</i><i>5'6"</i><i>5'</i><i>4'6"</i></span>
+        <span class="ruler" aria-hidden="true"><i style="top:8%">5'6"</i><i style="top:23.5%">5'3"</i><i style="top:39%">5'</i><i style="top:54.5%">4'9"</i><i style="top:70%">4'6"</i></span>
         <figcaption class="placard">Loughborough C.I.D.<b>Case 0013</b><span>L. Vitols · 24.09.26</span></figcaption>
       </figure>
       <p class="profile-title">Suspect profile</p>
@@ -491,6 +491,7 @@ dialog p{max-width:60ch}
         <dt>Name</dt><dd>Lloyd Vitols</dd>
         <dt>Alias</dt><dd>‘Bee’</dd>
         <dt>Occupation</dt><dd>Marketing Manager, FCSA</dd>
+        <dt>Height</dt><dd>5′6″</dd>
         <dt>Active</dt><dd>13 years</dd>
         <dt>Operates from</dt><dd>Loughborough, and remote</dd>
         <dt>Known for</dt><dd>Making dull, regulated subjects readable</dd>
