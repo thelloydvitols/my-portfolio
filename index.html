@@ -268,7 +268,9 @@ dialog p{max-width:60ch}
 .mail{display:inline-block;margin-top:.4rem;font-family:'Courier Prime',ui-monospace,monospace;font-weight:700;font-size:clamp(1.1rem,2.6vw,2rem);color:var(--paper);overflow-wrap:anywhere}
 .contact p{margin-top:1rem;color:var(--paper)}
 .contact p.alt{font-family:'Courier Prime',ui-monospace,monospace}
-.verdict-body{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:3rem}
+.verdict-body{display:flex;justify-content:space-between;align-items:flex-end;gap:3rem}
+.verdict{min-width:0}
+.arrest-box{flex-shrink:0}
 .arrest-box{text-align:right;padding-bottom:.3rem}
 .arrest-box .arrest{margin-top:0}
 .contact footer{margin-top:6rem;text-align:center;font-family:'Courier Prime',ui-monospace,monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);opacity:.75}
@@ -280,6 +282,7 @@ dialog p{max-width:60ch}
   .affidavits{grid-template-columns:1fr;max-width:40rem}
   .sheet{columns:1}}
 @media (max-width:760px){
+  .verdict-body{flex-direction:column;align-items:flex-start}
   .arrest-box{text-align:left}
   .grid{grid-template-columns:1fr}
   .polaroid{width:min(18rem,74vw)}
