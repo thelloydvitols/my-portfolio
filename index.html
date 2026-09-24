@@ -612,7 +612,10 @@ const WORK = [
     title: "Small print, three panels", tag: "Comic strip series",
     line: "Regulatory updates turned into three-panel comic strips.",
     numbers: "[Before] → [after]",
-    image: "", video: "",
+    image: "images/comics/daily-recruiter.jpg", coverPosition: "center 12%", video: "",
+    gallery: [
+      { src: "images/comics/daily-recruiter.jpg", caption: "The Daily Recruiter: a new tax rule, explained as one bad morning at an agency" }
+    ],
     brief: "Regulatory updates that were accurate and important, but rarely read.",
     idea: "Replace the paragraph with a comic strip: three panels, one rule.",
     result: "[Add a result here.]"
@@ -818,7 +821,7 @@ WORK.forEach((item, i) => {
   const tile = document.createElement('button');
   tile.className = 'tile';
   tile.setAttribute('aria-label', `Exhibit ${letter}: ${item.title}. ${item.tag}. Open the report.`);
-  const photo = item.image ? `<img class="img" src="${item.image}" alt="">`
+  const photo = item.image ? `<img class="img" src="${item.image}" alt=""${item.coverPosition ? ` style="object-position:${item.coverPosition}"` : ''}>`
     : `<span class="pending">Photo pending<span>Evidence not yet logged</span></span>`;
   tile.innerHTML = `<span class="tag-row"><span class="exhibit">Exhibit ${letter}</span><span class="ref">Ref. 0013-${letter}</span></span>`
     + `<span class="photo">${photo}${item.video ? `<video muted loop playsinline preload="none" src="${item.video}"></video>` : ''}</span>`
