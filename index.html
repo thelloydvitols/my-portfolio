@@ -423,28 +423,43 @@ const SPOTLIGHT = true;
 const hero = document.getElementById('hero');
 document.getElementById('hint').hidden = true;
 if (!SPOTLIGHT) dull.hidden = true;
-// The mouse steers the beam up and down; the statements scroll so every one is reachable.
-let beamY = null, beamP = .35, targetY = 0, lastMove = -1e9;
+// Hold the mouse over the beam to drag it up and down; the statements glide past so
+// every one is reachable. Let go and it stays put, then drifts back after a while.
+let beamX = 0, beamY = null, beamR = 0, beamP = .35, holdP = .35;
+let mx = -1e4, my = -1e4, lastHeld = -1e9;
 hero.addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse') return;
-  targetY = e.clientY - hero.getBoundingClientRect().top;
-  lastMove = performance.now();
+  const b = hero.getBoundingClientRect();
+  mx = e.clientX - b.left; my = e.clientY - b.top;
 });
+hero.addEventListener('pointerleave', () => { mx = my = -1e4; });
 const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 function heroFrame(t) {
   if (!SPOTLIGHT) return;
   const w = hero.clientWidth, h = hero.clientHeight, narrow = w < 760;
-  const lo = h * .18, hi = h * .85;
-  const steering = performance.now() - lastMove < 2500;
-  const wantY = steering ? clamp(targetY, lo, hi) : h * (narrow ? .87 : .5) + Math.sin(t / 1700) * h * .035;
-  const wantP = steering ? (clamp(targetY, lo, hi) - lo) / (hi - lo) : .35;
-  beamY = beamY === null ? wantY : beamY + (wantY - beamY) * .08;
-  beamP += (wantP - beamP) * .08;
-  const x = w * (narrow ? .72 : .74) + Math.sin(t / 2600) * w * .015;
-  const r = Math.max(Math.min(w, h) * (narrow ? .26 : .3), 120) * (1 + Math.sin(t / 2100) * .03);
-  dull.style.setProperty('--x', x + 'px');
+  const lo = h * .22, hi = h * .82;
+  const restY = h * (narrow ? .87 : .5) + Math.sin(t / 1700) * h * .035;
+  if (beamY === null) beamY = restY;
+  const held = !narrow && Math.hypot(mx - beamX, my - beamY) < beamR * .85;
+  const now = performance.now();
+  let wantY, wantP;
+  if (held) {
+    lastHeld = now;
+    wantY = clamp(my, lo, hi);
+    wantP = holdP = (wantY - lo) / (hi - lo);
+  } else if (now - lastHeld < 4000) {
+    wantY = beamY; wantP = holdP;           // let go: stay where it was left
+  } else {
+    wantY = restY; wantP = .35;             // then drift home and bob again
+  }
+  const ease = held ? .035 : .015;
+  beamY += (wantY - beamY) * ease;
+  beamP += (wantP - beamP) * .02;
+  beamX = w * (narrow ? .72 : .74) + Math.sin(t / 2600) * w * .015;
+  beamR = Math.max(Math.min(w, h) * (narrow ? .26 : .3), 120) * (1 + Math.sin(t / 2100) * .03);
+  dull.style.setProperty('--x', beamX + 'px');
   dull.style.setProperty('--y', beamY + 'px');
-  dull.style.setProperty('--r', r + 'px');
+  dull.style.setProperty('--r', beamR + 'px');
   const col = dull.firstElementChild;
   col.style.transform = `translate(-50%, ${beamY - beamP * col.offsetHeight}px)`;
 }
