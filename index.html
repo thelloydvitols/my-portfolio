@@ -81,13 +81,16 @@ html.intro-on{overflow:hidden}
 .to-evidence:hover,.to-evidence:focus-visible{background:var(--accent-grad);border-color:transparent}
 .hint{position:absolute;left:5vw;bottom:calc(env(safe-area-inset-bottom,0px) + 1.4rem);z-index:2;background:var(--ink);color:var(--memo);padding:.5rem .95rem;font-size:.9rem;border-radius:999px;font-variation-settings:'wdth' 110;pointer-events:none}
 
-/* ---------- manifesto: words wake up as you scroll ---------- */
+/* ---------- about: the detective's statement, lit word by word as you scroll ---------- */
 .manifesto{height:280vh;background:var(--ink);position:relative}
-.manifesto .sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:0 7vw}
-.lede{font-size:clamp(1.9rem,4.8vw,4.6rem);line-height:1.08;max-width:15em}
-.lede .w{display:inline-block;margin-right:.22em;color:#7A7368;font-variation-settings:'wdth' 55,'wght' 250;transition:color .4s,font-variation-settings .6s,transform .6s}
-.lede .w.lit{color:var(--memo);font-variation-settings:'wdth' 100,'wght' 700}
-.lede .w.hot.lit{color:var(--paper);background:var(--accent);padding:0 .12em;font-variation-settings:'wdth' 145,'wght' 900;transform:rotate(-3deg)}
+.manifesto .sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 7vw}
+.manifesto .eyebrow{color:var(--memo);opacity:.8}
+.lede{font-size:clamp(1.8rem,4.4vw,4.2rem);line-height:1.08;max-width:16em}
+.lede .w{display:inline-block;margin-right:.22em;color:#7A7368;font-variation-settings:'wdth' 55,'wght' 250;transition:color .4s,font-variation-settings .6s}
+.lede .w.lit{color:var(--memo);font-variation-settings:'wdth' 75,'wght' 700}
+.lede .w.hot.lit{color:var(--paper);background:var(--accent-grad);padding:0 .12em;text-transform:uppercase;font-variation-settings:'wdth' 62,'wght' 900}
+.signed{margin-top:2.2rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.9rem;letter-spacing:.12em;text-transform:uppercase;color:#7A7368}
+.signed .redact{background:#7A7368;color:transparent;padding:0 .2em}
 
 /* ---------- work: the evidence ---------- */
 .work{padding:8rem 5vw 7rem;background:var(--memo)}
@@ -127,25 +130,31 @@ dialog p{max-width:60ch}
 .case-media img,.case-media video{margin:1rem 0;width:100%}
 .close{position:absolute;top:.8rem;right:1rem;background:none;border:0;font:inherit;font-size:2rem;line-height:1;color:var(--ink)}
 
-/* ---------- career ---------- */
+/* ---------- career: known whereabouts ---------- */
 .career{background:var(--paper);padding:8rem 5vw}
-.track{list-style:none;position:relative;margin-top:3rem;padding-left:2.6rem;max-width:48rem}
-.track::before{content:"";position:absolute;left:.55rem;top:0;bottom:0;width:4px;background:var(--accent);transform-origin:top;transform:scaleY(var(--p,0))}
-.track li{display:grid;grid-template-columns:10rem 1fr;gap:1.5rem;padding:1.3rem 0;border-bottom:1px solid #DFDFD8;position:relative}
-.track li::before{content:"";position:absolute;left:-2.4rem;top:1.75rem;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--accent);transition:background .3s,transform .3s}
-.track li.on::before{background:var(--accent);transform:scale(1.3)}
-.yr{white-space:nowrap;font-variation-settings:'wdth' 140,'wght' 800;color:var(--accent);font-size:1.3rem}
-.track h3{font-size:1.25rem;font-variation-settings:'wdth' 105,'wght' 750;line-height:1.15}
-.track p{opacity:.8}
+.career .work-note{margin-top:1.2rem}
+.track{list-style:none;position:relative;margin-top:3.5rem;padding-left:2.6rem;max-width:52rem}
+.track::before{content:"";position:absolute;left:.5rem;top:0;bottom:0;width:3px;background:var(--accent-grad);transform-origin:top;transform:scaleY(var(--p,0))}
+.track li{display:grid;grid-template-columns:10rem 1fr;gap:1.5rem;padding:1.4rem 0;border-bottom:1px dashed rgba(20,17,14,.25);position:relative}
+.track li::before{content:"";position:absolute;left:-2.35rem;top:1.8rem;width:12px;height:12px;background:var(--paper);border:2px solid var(--accent);transition:background .3s,transform .3s}
+.track li.on::before{background:var(--accent);transform:rotate(45deg)}
+.yr{white-space:nowrap;font-family:'Courier Prime',ui-monospace,monospace;font-weight:700;color:var(--accent);font-size:1.15rem;letter-spacing:.04em}
+.track h3{font-size:clamp(1.3rem,2vw,1.7rem);line-height:1;text-transform:uppercase;font-variation-settings:'wdth' 68,'wght' 850}
+.track p{margin-top:.35rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.95rem;opacity:.8}
+.seen{display:inline-block;margin-left:.7rem;vertical-align:middle;background:var(--accent-grad);color:var(--paper);font-family:'Courier Prime',ui-monospace,monospace;font-size:.7rem;font-weight:700;letter-spacing:.14em;padding:.2rem .5rem;text-transform:uppercase;font-variation-settings:normal}
 
-/* ---------- contact ---------- */
-.contact{background:var(--accent);color:var(--paper);padding:9rem 5vw calc(env(safe-area-inset-bottom,0px) + 3rem);min-height:90vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.repel{font-size:clamp(4rem,17vw,16rem);line-height:.85;font-variation-settings:'wdth' 150,'wght' 900}
+/* ---------- contact: the verdict ---------- */
+.contact{background:var(--accent-grad);color:var(--paper);padding:9rem 5vw calc(env(safe-area-inset-bottom,0px) + 3rem);min-height:90vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.contact .eyebrow{color:var(--paper);opacity:.85}
+.contact .eyebrow::before{background:var(--paper)}
+.repel{font-size:clamp(5rem,22vw,20rem);line-height:.82;text-transform:uppercase;font-variation-settings:'wdth' 62,'wght' 900}
 .repel .word{display:inline-block;white-space:nowrap;margin-right:.25em}
 .repel .l{display:inline-block;will-change:transform}
-.mail{display:inline-block;margin-top:2.5rem;font-size:clamp(1.2rem,3vw,2.4rem);color:var(--paper);font-variation-settings:'wdth' 110,'wght' 600;overflow-wrap:anywhere}
+.charge{margin-top:1.8rem;max-width:26ch;font-size:clamp(1.3rem,2.4vw,2.1rem);line-height:1.1;text-transform:uppercase;font-variation-settings:'wdth' 75,'wght' 700}
+.mail{display:inline-block;margin-top:2.5rem;font-family:'Courier Prime',ui-monospace,monospace;font-weight:700;font-size:clamp(1.1rem,2.6vw,2rem);color:var(--paper);overflow-wrap:anywhere}
 .contact p{margin-top:1rem;color:var(--paper)}
-.contact footer{margin-top:5rem;font-size:.85rem;color:var(--paper);opacity:.7}
+.contact p.alt{font-family:'Courier Prime',ui-monospace,monospace}
+.contact footer{margin-top:5rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);opacity:.75}
 
 /* ---------- small screens ---------- */
 @media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
@@ -219,24 +228,31 @@ dialog p{max-width:60ch}
   <!-- MANIFESTO -->
   <section class="manifesto" id="about">
     <div class="sticky">
-      <p class="lede" id="lede">Some subjects are just boring. Regulation. Accreditation. Terms and conditions. I make them the thing people stop scrolling for, with *animation, *comic *strips, *songs and one very patient *owl. Give me the dullest brief in the building. It's usually the best one.</p>
+      <p class="eyebrow">Case no. 0017 · Detective's statement</p>
+      <!-- EDIT: the statement. Put * in front of a word to give it the red highlight. -->
+      <p class="lede" id="lede">Every brief in this city starts the same way. Regulation. Accreditation. Terms and conditions. Most die quietly in an inbox. Then the suspect turns up, and people start stopping to read them. *Animation. *Comics. *Songs. One very patient *owl. Hand the suspect the dullest brief in the building. It comes back *killer.</p>
+      <p class="signed">Statement signed: <span class="redact">Detective Inspector</span> · Investigating officer</p>
     </div>
   </section>
 
   <!-- CAREER -->
   <section class="career" id="career">
-    <h2 class="section-title">Thirteen years, give or take</h2>
+    <p class="eyebrow">Case no. 0017 · Movements of the suspect</p>
+    <h2 class="section-title">Known whereabouts</h2>
+    <p class="work-note">Thirteen years, give or take.</p>
     <ol class="track" id="track"></ol>
   </section>
 
   <!-- CONTACT -->
   <section class="contact" id="contact">
-    <h2 class="repel" id="repel">Say hello</h2>
+    <p class="eyebrow">Case no. 0017 · The verdict</p>
+    <h2 class="repel" id="repel">Guilty.</h2>
+    <p class="charge">Of killer marketing, on all counts. Sentence: your next brief.</p>
     <!-- EDIT: your real email address, in both places on the next line -->
     <a class="mail" href="mailto:hello@lloydcreatedit.co.uk">hello@lloydcreatedit.co.uk</a>
     <!-- EDIT: paste your LinkedIn address between the quote marks -->
-    <p>Or find me on <a href="https://www.linkedin.com/">LinkedIn</a>.</p>
-    <footer>© <span id="year"></span> Lloyd Vitols. Hand-built, slightly over-engineered.</footer>
+    <p class="alt">Or find the suspect on <a href="https://www.linkedin.com/">LinkedIn</a>.</p>
+    <footer>© <span id="year"></span> Lloyd Vitols · Case closed.</footer>
   </section>
 
 </main>
@@ -485,7 +501,7 @@ dialog.addEventListener('close', () => { const v = dialog.querySelector('video')
 
 /* ---- career timeline ---- */
 const track = document.getElementById('track');
-track.innerHTML = CAREER.map(c => `<li><span class="yr">${c.yr}</span><div><h3>${c.role}</h3><p>${c.org}</p></div></li>`).join('');
+track.innerHTML = CAREER.map((c, i) => `<li><span class="yr">${c.yr}</span><div><h3>${c.role}${i === CAREER.length - 1 ? '<span class="seen">Last seen</span>' : ''}</h3><p>${c.org}</p></div></li>`).join('');
 const stops = [...track.children];
 function careerFrame() {
   const b = track.getBoundingClientRect();
