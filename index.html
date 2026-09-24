@@ -80,17 +80,6 @@ html.intro-on{overflow:hidden}
 .to-evidence:hover,.to-evidence:focus-visible{background:var(--accent-grad);border-color:transparent}
 .hint{position:absolute;left:5vw;bottom:calc(env(safe-area-inset-bottom,0px) + 1.4rem);z-index:2;background:var(--ink);color:var(--memo);padding:.5rem .95rem;font-size:.9rem;border-radius:999px;font-variation-settings:'wdth' 110;pointer-events:none}
 
-/* ---------- about: the detective's statement, lit word by word as you scroll ---------- */
-.manifesto{height:280vh;background:var(--ink);position:relative}
-.manifesto .sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 7vw}
-.manifesto .eyebrow{color:var(--memo);opacity:.8}
-.lede{font-size:clamp(1.8rem,4.4vw,4.2rem);line-height:1.08;max-width:16em}
-.lede .w{display:inline-block;margin-right:.22em;color:#7A7368;font-variation-settings:'wdth' 55,'wght' 250;transition:color .4s,font-variation-settings .6s}
-.lede .w.lit{color:var(--memo);font-variation-settings:'wdth' 75,'wght' 700}
-.lede .w.hot.lit{color:var(--paper);background:var(--accent-grad);padding:0 .12em;text-transform:uppercase;font-variation-settings:'wdth' 62,'wght' 900}
-.signed{margin-top:2.2rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.9rem;letter-spacing:.12em;text-transform:uppercase;color:#7A7368}
-.signed .redact{background:#7A7368;color:transparent;padding:0 .2em}
-
 /* ---------- work: the evidence ---------- */
 .work{padding:8rem 5vw 7rem;background:var(--memo)}
 .section-title{font-size:clamp(2.6rem,7vw,6.5rem);line-height:.88;text-transform:uppercase;font-variation-settings:'wdth' 62,'wght' 880;max-width:12em}
@@ -190,6 +179,29 @@ dialog p{max-width:60ch}
 .lb-arrow.next{right:.6rem}
 .lb-arrow[hidden]{display:none}
 
+/* ---------- testimonials: character witnesses ---------- */
+.witnesses{background:var(--memo);padding:8rem 5vw}
+.witnesses .work-note{margin-top:1.2rem}
+.affidavits{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,2.5vw,2.2rem);margin-top:3.5rem}
+.affidavit{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--ink);padding:1.4rem 1.4rem 1.2rem}
+.affidavit .tag-row{display:flex;justify-content:space-between;gap:1rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;padding-bottom:.8rem;border-bottom:1px dashed rgba(20,17,14,.3)}
+.affidavit .tag-row b{color:var(--accent)}
+.affidavit .tag-row span{opacity:.6}
+.affidavit blockquote{flex:1;margin:1.2rem 0 1.6rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:1rem;line-height:1.6}
+.affidavit blockquote::before{content:"“";display:block;height:2.2rem;font-family:'Anybody',system-ui,sans-serif;font-size:4.5rem;line-height:1;font-variation-settings:'wght' 900;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.affidavit .sig{display:block;font-family:'Caveat',cursive;font-size:2rem;line-height:1;color:#1E1A15;border-bottom:1px solid var(--ink);padding-bottom:.2rem}
+.affidavit .who{display:block;margin-top:.6rem}
+.affidavit .who b{display:block;font-size:1.15rem;line-height:1;text-transform:uppercase;font-variation-settings:'wdth' 68,'wght' 850}
+.affidavit .who small{display:block;margin-top:.3rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.85rem;opacity:.75}
+
+/* ---------- statement of the accused ---------- */
+.statement{background:var(--ink);color:var(--memo);padding:8rem 7vw}
+.statement .eyebrow{color:var(--memo);opacity:.8}
+.lede{font-size:clamp(1.6rem,3.4vw,3.2rem);line-height:1.12;max-width:20em;font-variation-settings:'wdth' 75,'wght' 700}
+.lede .hot{color:var(--paper);background:var(--accent-grad);padding:0 .12em;text-transform:uppercase;font-variation-settings:'wdth' 62,'wght' 900}
+.signed{margin-top:2.5rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:#7A7368}
+.signed .sig{display:block;width:fit-content;min-width:14rem;margin-bottom:.5rem;padding:0 1rem .2rem 0;border-bottom:1px solid #7A7368;font-family:'Caveat',cursive;font-size:2.6rem;line-height:1;letter-spacing:0;text-transform:none;color:var(--paper)}
+
 /* ---------- contact: the verdict ---------- */
 .contact{background:var(--accent-grad);color:var(--paper);padding:9rem 5vw calc(env(safe-area-inset-bottom,0px) + 3rem);min-height:90vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .contact .eyebrow{color:var(--paper);opacity:.85}
@@ -205,6 +217,7 @@ dialog p{max-width:60ch}
 
 /* ---------- small screens ---------- */
 @media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}
+  .affidavits{grid-template-columns:1fr;max-width:40rem}
   .charges-body{grid-template-columns:1fr}
   .polaroids{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:1.5rem}
   .polaroid{width:min(15rem,42vw);margin-bottom:.6rem}
@@ -223,9 +236,6 @@ dialog p{max-width:60ch}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .hint{display:none}
-  .manifesto{height:auto}
-  .manifesto .sticky{position:static;height:auto;padding:8rem 7vw}
-  .lede .w{color:var(--memo)}
   .track::before{transform:none}
   .intro-line .iw,.intro-line .dot{opacity:1;transform:none;filter:none}
 }
@@ -275,13 +285,14 @@ dialog p{max-width:60ch}
     <div class="grid" id="grid"></div>
   </section>
 
-  <!-- MANIFESTO -->
-  <section class="manifesto" id="about">
-    <div class="sticky">
-      <p class="eyebrow">Case no. 0017 · Detective's statement</p>
-      <!-- EDIT: the statement. Put * in front of a word to give it the red highlight. -->
-      <p class="lede" id="lede">Every brief in this city starts the same way. Regulation. Accreditation. Terms and conditions. Most die quietly in an inbox. Then the suspect turns up, and people start stopping to read them. *Animation. *Comics. *Songs. One very patient *owl. Hand the suspect the dullest brief in the building. It comes back *killer.</p>
-      <p class="signed">Statement signed: <span class="redact">Detective Inspector</span> · Investigating officer</p>
+  <!-- SKILLS: edit them in the CHARGES list in the script -->
+  <section class="charges" id="charges">
+    <p class="eyebrow">Case no. 0017 · Charge sheet</p>
+    <h2 class="section-title">The charges</h2>
+    <p class="work-note">The suspect is charged with the following offences.</p>
+    <div class="charges-body">
+      <ol class="sheet" id="sheet"></ol>
+      <aside class="polaroids" id="polaroids" aria-label="Supporting evidence"></aside>
     </div>
   </section>
 
@@ -293,15 +304,19 @@ dialog p{max-width:60ch}
     <ol class="track" id="track"></ol>
   </section>
 
-  <!-- SKILLS: edit them in the CHARGES list in the script -->
-  <section class="charges" id="charges">
-    <p class="eyebrow">Case no. 0017 · Charge sheet</p>
-    <h2 class="section-title">The charges</h2>
-    <p class="work-note">The suspect is charged with the following offences.</p>
-    <div class="charges-body">
-      <ol class="sheet" id="sheet"></ol>
-      <aside class="polaroids" id="polaroids" aria-label="Supporting evidence"></aside>
-    </div>
+  <!-- TESTIMONIALS: edit them in the TESTIMONIALS list in the script -->
+  <section class="witnesses" id="witnesses">
+    <p class="eyebrow">Case no. 0017 · For the defence</p>
+    <h2 class="section-title">Character witnesses</h2>
+    <p class="work-note">Sworn statements from people who've worked with the accused.</p>
+    <div class="affidavits" id="affidavits"></div>
+  </section>
+
+  <!-- STATEMENT: the accused's closing words. Put * in front of a word to give it the red highlight. -->
+  <section class="statement" id="about">
+    <p class="eyebrow">Case no. 0017 · Statement of the accused</p>
+    <p class="lede" id="lede">Your honour, I plead guilty. Every brief in this city starts the same way. Regulation. Accreditation. Terms and conditions. Most die quietly in an inbox. I never could leave them there. So yes, I used *animation, *comics, *songs and one very patient *owl. Give me the dullest brief in the building. I'll make it *killer.</p>
+    <p class="signed"><span class="sig">Lloyd Vitols</span>Lloyd ‘Bee’ Vitols · The accused</p>
   </section>
 
   <!-- CONTACT -->
@@ -441,6 +456,14 @@ const POLAROIDS = [
   { caption: "On set", count: 4, images: [] }
 ];
 
+/* EDIT YOUR TESTIMONIALS HERE
+   quote: what they said. name / role: who said it (role can include the company). */
+const TESTIMONIALS = [
+  { quote: "[Paste a testimonial here: a LinkedIn recommendation, a thank-you email, or something a client said.]", name: "[Their name]", role: "[Their role, Company]" },
+  { quote: "[Paste a second testimonial here.]", name: "[Their name]", role: "[Their role, Company]" },
+  { quote: "[Paste a third testimonial here.]", name: "[Their name]", role: "[Their role, Company]" }
+];
+
 /* EDIT YOUR CAREER HERE (oldest first) */
 const CAREER = [
   { yr: "2013", role: "Social Media Manager", org: "eGreen Studios" },
@@ -549,20 +572,9 @@ function heroFrame(t) {
   col.style.transform = `translate(-50%, ${beamY - beamP * col.offsetHeight}px)`;
 }
 
-/* ---- manifesto words ---- */
+/* ---- statement of the accused: *word gets the red highlight ---- */
 const lede = document.getElementById('lede');
-lede.innerHTML = lede.textContent.trim().split(/\s+/).map(word => {
-  if (word.startsWith('*')) return `<span class="w hot" >${word.slice(1)}</span>`;
-  return `<span class="w">${word}</span>`;
-}).join(' ');
-const words = [...lede.querySelectorAll('.w')];
-const manifesto = document.getElementById('about');
-function manifestoFrame() {
-  const rect = manifesto.getBoundingClientRect();
-  const p = Math.min(Math.max(-rect.top / (rect.height - innerHeight), 0), 1);
-  const lit = Math.ceil(p * 1.15 * words.length);
-  words.forEach((w, i) => w.classList.toggle('lit', i < lit));
-}
+lede.innerHTML = lede.textContent.trim().replace(/\*([^\s]+?)([.,!?]?)(?=\s|$)/g, '<span class="hot">$1</span>$2');
 
 /* ---- work tiles: one exhibit card per project ---- */
 const grid = document.getElementById('grid');
@@ -612,6 +624,12 @@ function careerFrame() {
   track.style.setProperty('--p', p.toFixed(3));
   stops.forEach(li => li.classList.toggle('on', li.getBoundingClientRect().top < innerHeight * .7));
 }
+
+/* ---- character witnesses ---- */
+document.getElementById('affidavits').innerHTML = TESTIMONIALS.map((t, i) =>
+  `<figure class="affidavit"><div class="tag-row"><b>Witness for the defence ${String(i + 1).padStart(2, '0')}</b><span>Sworn</span></div>`
+  + `<blockquote>${t.quote}</blockquote>`
+  + `<figcaption><span class="sig">${t.name}</span><span class="who"><b>${t.name}</b><small>${t.role}</small></span></figcaption></figure>`).join('');
 
 /* ---- charge sheet ---- */
 const polaroidBox = document.getElementById('polaroids');
@@ -705,13 +723,11 @@ function repelFrame() {
 function inView(el) { const b = el.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; }
 function loop(t) {
   if (inView(hero)) heroFrame(t);
-  if (inView(manifesto)) manifestoFrame();
   if (inView(track)) careerFrame();
   if (finePointer && inView(repel)) repelFrame();
   requestAnimationFrame(loop);
 }
 if (reduceMotion) {
-  words.forEach(w => w.classList.add('lit'));
   stops.forEach(li => li.classList.add('on'));
 } else {
   requestAnimationFrame(loop);
