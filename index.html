@@ -255,6 +255,30 @@ dialog p{max-width:60ch}
 .signed{margin-top:2.5rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:#7A7368}
 .signed .sig{display:block;width:fit-content;min-width:14rem;margin-bottom:.5rem;padding:0 1rem .2rem 0;border-bottom:1px solid #7A7368;font-family:'Caveat',cursive;font-size:2.6rem;line-height:1;letter-spacing:0;text-transform:none;color:var(--paper)}
 
+/* ---------- early arrest: sticky tab + slide-out panel ---------- */
+.arrest-tab{position:fixed;right:0;top:50%;z-index:40;transform:translate(100%,-50%) rotate(180deg);writing-mode:vertical-rl;display:flex;gap:.6rem;align-items:center;border:0;padding:1.2rem .7rem;background:var(--accent-grad);color:var(--paper);font-family:'Courier Prime',ui-monospace,monospace;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;box-shadow:-4px 0 18px rgba(0,0,0,.3);transition:transform .35s cubic-bezier(.2,.8,.3,1),padding .2s}
+.arrest-tab b{font-weight:700}
+.arrest-tab.show{transform:translate(0,-50%) rotate(180deg)}
+.arrest-tab:hover,.arrest-tab:focus-visible{padding-right:1rem}
+.offcanvas{margin:0 0 0 auto;width:min(28rem,92vw);height:100%;max-height:100%;border:0;border-left:3px solid var(--accent);background:var(--ink);color:var(--paper);padding:5rem 2.2rem 2.5rem;box-shadow:-20px 0 60px rgba(0,0,0,.5);display:none;flex-direction:column}
+.offcanvas[open]{display:flex;animation:slidein .4s cubic-bezier(.2,.8,.3,1)}
+@keyframes slidein{from{transform:translateX(100%)}}
+.offcanvas .eyebrow{color:var(--memo);opacity:.8}
+.offcanvas h3{color:var(--paper);margin-top:0}
+.offcanvas p{color:var(--memo);font-family:'Courier Prime',ui-monospace,monospace;line-height:1.6}
+.offcanvas .close{background:var(--ink);color:var(--paper);border-color:rgba(241,231,205,.35)}
+.arrest-btn{display:block;margin-top:2rem;padding:1rem 1.4rem;text-align:center;text-decoration:none;background:var(--accent-grad);color:var(--paper);font-family:'Courier Prime',ui-monospace,monospace;font-weight:700;font-size:.95rem;letter-spacing:.16em;text-transform:uppercase;transition:filter .2s,scale .2s}
+.arrest-btn:hover,.arrest-btn:focus-visible{filter:brightness(1.15);scale:1.02}
+.offcanvas .arrest-small{margin-top:1rem;font-size:.85rem;text-align:center;opacity:.75}
+.offcanvas .arrest-small a{color:var(--paper)}
+.keep-reading{margin-top:auto;padding-top:2rem;background:none;border:0;color:var(--memo);opacity:.7;font-family:'Courier Prime',ui-monospace,monospace;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:underline;text-underline-offset:.3em}
+.keep-reading:hover{opacity:1}
+@media (max-width:760px){
+  .arrest-tab{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 1rem);right:1rem;writing-mode:horizontal-tb;transform:translateY(200%);padding:.8rem 1.1rem;border-radius:999px;font-size:.72rem}
+  .arrest-tab.show{transform:none}
+  .arrest-tab:hover{padding-right:1.1rem}
+}
+
 /* ---------- contact: the verdict ---------- */
 .contact{background:linear-gradient(315deg,#C62A22 0%,#8E1616 55%,#5A0B0E 100%);color:var(--paper);padding:9rem 5vw calc(env(safe-area-inset-bottom,0px) + 3rem);min-height:90vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .contact .eyebrow{color:var(--paper);opacity:.85}
@@ -438,6 +462,18 @@ dialog p{max-width:60ch}
   <h4>The brief</h4><p id="case-brief"></p>
   <h4>The method</h4><p id="case-idea"></p>
   <h4>The outcome</h4><p id="case-result"></p>
+</dialog>
+
+<!-- EARLY ARREST: the sticky tab and slide-out panel for people who've seen enough -->
+<button class="arrest-tab" id="arrest-tab" aria-controls="arrest-panel">Seen enough? <b>Make an arrest</b></button>
+<dialog class="offcanvas" id="arrest-panel" aria-labelledby="arrest-title">
+  <button class="close" id="arrest-close" aria-label="Close">×</button>
+  <p class="eyebrow">Case no. 0017 · Early arrest</p>
+  <h3 id="arrest-title">Seen enough?</h3>
+  <p>You don't need the whole file to make an arrest. If you've already got a brief in mind, get in touch and we'll talk it through.</p>
+  <a class="arrest-btn" href="mailto:hello@lloydcreatedit.co.uk">Email the suspect</a>
+  <p class="arrest-small">hello@lloydcreatedit.co.uk<br>or find me on <a href="https://www.linkedin.com/in/lloydvitols/">LinkedIn</a></p>
+  <button class="keep-reading" id="keep-reading">No, keep reading the file</button>
 </dialog>
 
 <dialog class="lightbox" id="lightbox" aria-label="Evidence photo">
@@ -890,6 +926,22 @@ const spy = new IntersectionObserver(entries => entries.forEach(e => {
   navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
 }), { rootMargin: '-45% 0px -50% 0px' });
 document.querySelectorAll('main > section').forEach(sec => spy.observe(sec));
+
+/* ---- early arrest: tab shows after the hero, hides at the verdict ---- */
+const arrestTab = document.getElementById('arrest-tab');
+const arrestPanel = document.getElementById('arrest-panel');
+const inSight = { hero: true, contact: false };
+const tabWatch = new IntersectionObserver(entries => {
+  entries.forEach(e => { inSight[e.target.id] = e.isIntersecting; });
+  arrestTab.classList.toggle('show', !inSight.hero && !inSight.contact);
+}, { threshold: .15 });
+tabWatch.observe(hero);
+tabWatch.observe(document.getElementById('contact'));
+arrestTab.addEventListener('click', () => arrestPanel.showModal());
+document.getElementById('arrest-close').addEventListener('click', () => arrestPanel.close());
+document.getElementById('keep-reading').addEventListener('click', () => arrestPanel.close());
+// clicking the dimmed page to the left of the panel closes it
+arrestPanel.addEventListener('click', e => { if (e.clientX < arrestPanel.getBoundingClientRect().left) arrestPanel.close(); });
 
 /* ---- one loop runs everything ---- */
 function inView(el) { const b = el.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; }
