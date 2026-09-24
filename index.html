@@ -877,7 +877,11 @@ function loop(t) {
 }
 if (reduceMotion) {
   stops.forEach(li => li.classList.add('on'));
-  scrollTo(scrollX, scrollY); careerFrame = careerFrame; legs.forEach(l => l.mask.style.strokeDashoffset = 0); mapStops.forEach(m => m.classList.add('on')); plane.classList.add('on'); remote.classList.add('on');
+  // no animation: show the whole journey
+  legs.forEach(l => l.mask.style.strokeDashoffset = 0);
+  mapStops.forEach(m => m.classList.add('on'));
+  plane.setAttribute('transform', `translate(${PLACES.Remote.x} ${PLACES.Remote.y}) rotate(-60)`);
+  plane.classList.add('on'); remote.classList.add('on');
 } else {
   requestAnimationFrame(loop);
 }
