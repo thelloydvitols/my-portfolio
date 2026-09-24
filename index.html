@@ -26,6 +26,10 @@ img,video{display:block;max-width:100%}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 @media (hover:hover) and (pointer:fine){body,a,button{cursor:none}}
+/* pop-ups sit above everything, including the custom cursor, so use the normal pointer while one is open */
+html.modal-open body{cursor:auto}
+html.modal-open a,html.modal-open button{cursor:pointer}
+html.modal-open .cursor{display:none!important}
 
 
 /* ---------- intro: the opening line of the mystery ---------- */
@@ -602,6 +606,7 @@ function openCase(item, letter) {
   const media = document.getElementById('case-media');
   media.innerHTML = item.video ? `<video src="${item.video}" controls playsinline></video>` : item.image ? `<img src="${item.image}" alt="">` : '';
   dialog.showModal();
+  document.documentElement.classList.add('modal-open');
 }
 document.getElementById('close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
@@ -674,7 +679,7 @@ function showInLightbox(j) {
   document.getElementById('lb-prev').hidden = document.getElementById('lb-next').hidden = pics.length < 2;
 }
 sweep.forEach(({ el }, i) => {
-  el.querySelector('.snap').addEventListener('click', () => { lbAlbum = i; showInLightbox(albumAt[i]); lightbox.showModal(); });
+  el.querySelector('.snap').addEventListener('click', () => { lbAlbum = i; showInLightbox(albumAt[i]); lightbox.showModal(); document.documentElement.classList.add('modal-open'); });
   el.querySelector('.flip .prev')?.addEventListener('click', () => showOnDesk(i, albumAt[i] - 1));
   el.querySelector('.flip .next')?.addEventListener('click', () => showOnDesk(i, albumAt[i] + 1));
 });
@@ -685,6 +690,7 @@ lightbox.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') showInLightbox(albumAt[lbAlbum] + 1);
 });
 document.getElementById('lightbox-close').addEventListener('click', () => lightbox.close());
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', () => document.documentElement.classList.remove('modal-open')));
 lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.close(); });
 document.getElementById('sheet').innerHTML = CHARGES.map((c, i) =>
   `<li><span class="count">Count ${String(i + 1).padStart(2, '0')}</span><div><h3>${c.charge}</h3><p>${c.skill}</p></div><span class="plea">Plea: guilty</span></li>`).join('');
