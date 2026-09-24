@@ -51,6 +51,7 @@ html.intro-on{overflow:hidden}
 .nav.scrolled{background:rgba(20,17,14,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding-top:calc(env(safe-area-inset-top,0px) + .7rem);padding-bottom:.7rem;box-shadow:0 1px 0 rgba(241,231,205,.12)}
 .nav a{text-decoration:none;color:inherit}
 .nav .home{display:flex;align-items:baseline;gap:.8rem;font-size:1.9rem;line-height:1;text-transform:uppercase;font-variation-settings:'wdth' 62,'wght' 900}
+.nav .home b{font-weight:inherit;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:brightness(1.35)}
 .nav .home span{font-family:'Courier Prime',ui-monospace,monospace;font-size:.8rem;font-weight:700;letter-spacing:.16em;color:var(--accent);filter:brightness(1.6)}
 .nav ul{display:flex;gap:clamp(.9rem,2.2vw,1.8rem);list-style:none}
 .nav ul a{position:relative;display:block;padding:.4rem 0;font-family:'Courier Prime',ui-monospace,monospace;font-size:.95rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.75;transition:opacity .2s}
@@ -60,6 +61,8 @@ html.intro-on{overflow:hidden}
 .nav-toggle{display:none;background:none;border:1px solid rgba(241,231,205,.45);color:var(--paper);font-family:'Courier Prime',ui-monospace,monospace;font-size:.85rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:.6rem 1rem}
 @media (max-width:860px){
   .nav-toggle{display:block}
+  .nav .home{font-size:1.5rem;gap:.4rem;white-space:nowrap}
+  .nav .home span{display:none}
   .nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(20,17,14,.97);padding:.5rem 5vw 1.2rem;box-shadow:0 12px 30px rgba(0,0,0,.4)}
   .nav.open ul{display:flex}
   .nav.open{background:rgba(20,17,14,.97)}
@@ -279,7 +282,7 @@ dialog p{max-width:60ch}
 </div>
 
 <nav class="nav" id="nav" aria-label="Main">
-  <a class="home" href="#top">Bee<span>Case 0017</span></a>
+  <a class="home" href="#top" aria-label="Lloyd ‘Bee’ Vitols, back to the top">Lloyd <b>‘Bee’</b> Vitols<span>Case 0017</span></a>
   <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Case index</button>
   <ul id="nav-links">
     <li><a href="#work">Evidence</a></li>
@@ -499,7 +502,10 @@ const POLAROIDS = [
 const TESTIMONIALS = [
   { quote: "[Paste a testimonial here: a LinkedIn recommendation, a thank-you email, or something a client said.]", name: "[Their name]", role: "[Their role, Company]" },
   { quote: "[Paste a second testimonial here.]", name: "[Their name]", role: "[Their role, Company]" },
-  { quote: "[Paste a third testimonial here.]", name: "[Their name]", role: "[Their role, Company]" }
+  { quote: "[Paste a third testimonial here.]", name: "[Their name]", role: "[Their role, Company]" },
+  { quote: "[Paste a fourth testimonial here.]", name: "[Their name]", role: "[Their role, Company]" },
+  { quote: "[Paste a fifth testimonial here.]", name: "[Their name]", role: "[Their role, Company]" },
+  { quote: "[Paste a sixth testimonial here.]", name: "[Their name]", role: "[Their role, Company]" }
 ];
 
 /* EDIT YOUR CAREER HERE (oldest first) */
