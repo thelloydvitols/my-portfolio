@@ -236,12 +236,22 @@ dialog p{max-width:60ch}
 .witnesses{background:var(--memo);padding:8rem 5vw}
 .witnesses .work-note{margin-top:1.2rem}
 .affidavits{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,2.5vw,2.2rem);margin-top:3.5rem}
-.affidavit{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--ink);padding:1.4rem 1.4rem 1.2rem}
+.affidavit{display:block;width:100%;border:0;padding:0;background:none;font:inherit;text-align:left;color:var(--ink);perspective:1400px}
+.aff-inner{display:grid;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.9,.3,1)}
+.affidavit[aria-expanded="true"] .aff-inner{transform:rotateY(180deg)}
+.aff-face{grid-area:1/1;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--ink);padding:1.4rem 1.4rem 1.2rem;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.aff-front{transform:rotateY(180deg)}
+.aff-back{background:#EDE2C6;transition:box-shadow .25s,translate .25s}
+.affidavit:hover .aff-back,.affidavit:focus-visible .aff-back{translate:0 -4px;box-shadow:6px 6px 0 var(--ink)}
 .affidavit .tag-row{display:flex;justify-content:space-between;gap:1rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;padding-bottom:.8rem;border-bottom:1px dashed rgba(20,17,14,.3)}
 .affidavit .tag-row b{color:var(--accent)}
 .affidavit .tag-row span{opacity:.6}
-.affidavit blockquote{flex:1;margin:1.2rem 0 1.6rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:1rem;line-height:1.6}
-.affidavit blockquote::before{content:"“";display:block;height:2.2rem;font-family:'Anybody',system-ui,sans-serif;font-size:4.5rem;line-height:1;font-variation-settings:'wght' 900;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stamp{flex:1;align-self:center;display:grid;place-items:center;width:10.5rem;aspect-ratio:1;margin:2.5rem 0;border:4px double #A11D1D;border-radius:50%;padding:1.1rem;rotate:var(--tilt);opacity:.88;mix-blend-mode:multiply;filter:url(#stamp-ink)}
+.stamp img{width:100%;height:100%;object-fit:contain}
+.stamp-text{font-size:2.6rem;line-height:1;color:#A11D1D;text-transform:uppercase;font-variation-settings:'wdth' 62,'wght' 900;letter-spacing:.04em}
+.aff-hint{text-align:center;font-family:'Courier Prime',ui-monospace,monospace;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+.aff-quote{display:block;flex:1;margin:1.2rem 0 1.6rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.95rem;line-height:1.6}
+.aff-quote::before{content:"“";display:block;height:2.2rem;font-family:'Anybody',system-ui,sans-serif;font-size:4.5rem;line-height:1;font-variation-settings:'wght' 900;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .affidavit .sig{display:block;font-family:'Caveat',cursive;font-size:2rem;line-height:1;color:#1E1A15;border-bottom:1px solid var(--ink);padding-bottom:.2rem}
 .affidavit .who{display:block;margin-top:.6rem}
 .affidavit .who b{display:block;font-size:1.15rem;line-height:1;text-transform:uppercase;font-variation-settings:'wdth' 68,'wght' 850}
@@ -429,7 +439,7 @@ dialog p{max-width:60ch}
   <section class="witnesses" id="witnesses">
     <p class="eyebrow">Case no. 0017 · Eyewitness accounts</p>
     <h2 class="section-title">The witnesses</h2>
-    <p class="work-note">Signed statements from people who've seen the suspect at work.</p>
+    <p class="work-note">Signed statements from people who've seen the suspect at work. Turn one over to read it.</p>
     <div class="affidavits" id="affidavits"></div>
     <div class="next-wrap"><a class="next-btn light" href="#about">Hear from the accused <span aria-hidden="true">↓</span></a></div>
   </section>
@@ -485,6 +495,12 @@ dialog p{max-width:60ch}
   <p class="arrest-small">hello@lloydcreatedit.co.uk<br>or find me on <a href="https://www.linkedin.com/in/lloydvitols/">LinkedIn</a></p>
   <button class="keep-reading" id="keep-reading">No, keep reading the file</button>
 </dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="stamp-ink"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.75" result="speck"/>
+    <feComposite in="SourceGraphic" in2="speck" operator="in"/></filter>
+</svg>
 
 <dialog class="lightbox" id="lightbox" aria-label="Evidence photo">
   <button class="close" id="lightbox-close" aria-label="Close">×</button>
@@ -591,14 +607,15 @@ const POLAROIDS = [
 ];
 
 /* EDIT YOUR TESTIMONIALS HERE
-   quote: what they said. name / role: who said it (role can include the company). */
+   quote: what they said. name / role: who said it (role can include the company).
+   stamp: their logo as a red stamp image (in the stamps folder), or stampText for a lettered stamp. */
 const TESTIMONIALS = [
-  { quote: "Lloyd is consistently diligent and deeply supportive of those around him. He is genuinely focused on making the company the best it can be, and takes the time to listen carefully, understand different perspectives, and acts thoughtfully.", name: "Deb Murphy", role: "Head of Operations, FCSA" },
-  { quote: "Having worked with Pink Frog over the last few months to create a website for my new business, I could not recommend them highly enough! Lloyd was incredibly patient, helpful and genuinely wanted to help to create the best website possible for my business. Nothing seemed like too much trouble. If you are looking to build a website, speak to Pink Frog first, you won't need anyone else.", name: "Will James", role: "William. · Pink Frog Digital client" },
-  { quote: "We would highly recommend Pink Frog Media to any start up business, having worked with Lloyd to set up our website and associated social media strategy since October 2016. Lloyd has been professional, very informative and helpful. He goes the extra mile to help new business establish itself and we have benefited enormously from his creative flair and continued support as we win more varied business and grow the company. We would certainly use him on any projects for which we required media input.", name: "Professor Jean Williams", role: "JJ Heritage · Pink Frog Digital client" },
-  { quote: "Recently my company looked to make some changes to our website and take a step in a new direction. We sought the services and help of Pink Frog Digital. Lloyd was a tremendous help with supporting all of our wants and needs. He made the whole process very straightforward and provided lots of help along the way. He is also very approachable and provides a great ongoing service for whatever we may need or any questions we might have. Since reaching out to Pink Frog we have seen a greater response on our site and more customers contact us for our services.", name: "Patrick Thompson", role: "Evolve IS · Pink Frog Digital client" },
-  { quote: "As a local business, this company understands what it means to be flexible and approachable in an ever changing environment. I can 100% recommend Pink Frog, who not only built us a new website from scratch, but made it more interactive, quicker and further up the search rankings too. They were always available by phone and produced effective solutions quickly when required. Great work guys!", name: "Craig Simms", role: "The Manor House · Pink Frog Digital client" },
-  { quote: "Pink Frog Digital have really been fantastic. They are always happy to help and offer fantastic advice. Great service. Can't recommend these guys enough. Thank you.", name: "Simone Ash", role: "Principals · Pink Frog Digital client" }
+  { quote: "Lloyd is consistently diligent and deeply supportive of those around him. He is genuinely focused on making the company the best it can be, and takes the time to listen carefully, understand different perspectives, and acts thoughtfully.", name: "Deb Murphy", role: "Head of Operations, FCSA", stampText: "FCSA" },
+  { quote: "Having worked with Pink Frog over the last few months to create a website for my new business, I could not recommend them highly enough! Lloyd was incredibly patient, helpful and genuinely wanted to help to create the best website possible for my business. Nothing seemed like too much trouble. If you are looking to build a website, speak to Pink Frog first, you won't need anyone else.", name: "Will James", role: "William. · Pink Frog Digital client", stamp: "stamps/william.png" },
+  { quote: "We would highly recommend Pink Frog Media to any start up business, having worked with Lloyd to set up our website and associated social media strategy since October 2016. Lloyd has been professional, very informative and helpful. He goes the extra mile to help new business establish itself and we have benefited enormously from his creative flair and continued support as we win more varied business and grow the company. We would certainly use him on any projects for which we required media input.", name: "Professor Jean Williams", role: "JJ Heritage · Pink Frog Digital client", stamp: "stamps/jj.png" },
+  { quote: "Recently my company looked to make some changes to our website and take a step in a new direction. We sought the services and help of Pink Frog Digital. Lloyd was a tremendous help with supporting all of our wants and needs. He made the whole process very straightforward and provided lots of help along the way. He is also very approachable and provides a great ongoing service for whatever we may need or any questions we might have. Since reaching out to Pink Frog we have seen a greater response on our site and more customers contact us for our services.", name: "Patrick Thompson", role: "Evolve IS · Pink Frog Digital client", stamp: "stamps/evolve.png" },
+  { quote: "As a local business, this company understands what it means to be flexible and approachable in an ever changing environment. I can 100% recommend Pink Frog, who not only built us a new website from scratch, but made it more interactive, quicker and further up the search rankings too. They were always available by phone and produced effective solutions quickly when required. Great work guys!", name: "Craig Simms", role: "The Manor House · Pink Frog Digital client", stamp: "stamps/manor.png" },
+  { quote: "Pink Frog Digital have really been fantastic. They are always happy to help and offer fantastic advice. Great service. Can't recommend these guys enough. Thank you.", name: "Simone Ash", role: "Principals · Pink Frog Digital client", stamp: "stamps/principals.png" }
 ];
 
 /* EDIT YOUR CAREER HERE (oldest first) */
@@ -824,10 +841,30 @@ function careerFrame() {
 }
 
 /* ---- character witnesses ---- */
-document.getElementById('affidavits').innerHTML = TESTIMONIALS.map((t, i) =>
-  `<figure class="affidavit"><div class="tag-row"><b>Eyewitness ${String(i + 1).padStart(2, '0')}</b><span>Signed</span></div>`
-  + `<blockquote>${t.quote}</blockquote>`
-  + `<figcaption><span class="sig">${t.name}</span><span class="who"><b>${t.name}</b><small>${t.role}</small></span></figcaption></figure>`).join('');
+const affidavits = document.getElementById('affidavits');
+affidavits.innerHTML = TESTIMONIALS.map((t, i) => {
+  const no = String(i + 1).padStart(2, '0');
+  const tilt = [-6, 4, -3, 7, -5, 3][i % 6];
+  const stamp = t.stamp ? `<img src="${t.stamp}" alt="">` : `<span class="stamp-text">${t.stampText || ''}</span>`;
+  return `<button class="affidavit" aria-expanded="false" aria-label="Eyewitness ${no}, ${t.name}. Turn over to read the statement.">`
+    + `<span class="aff-inner">`
+    // face down: just the stamp
+    + `<span class="aff-face aff-back"><span class="tag-row"><b>Eyewitness ${no}</b><span>Sealed</span></span>`
+    + `<span class="stamp" style="--tilt:${tilt}deg">${stamp}</span>`
+    + `<span class="aff-hint">Turn over to read</span></span>`
+    // face up: the statement
+    + `<span class="aff-face aff-front"><span class="tag-row"><b>Eyewitness ${no}</b><span>Signed</span></span>`
+    + `<span class="aff-quote">${t.quote}</span>`
+    + `<span class="sig">${t.name}</span><span class="who"><b>${t.name}</b><small>${t.role}</small></span></span>`
+    + `</span></button>`;
+}).join('');
+// Click a statement to turn it over; click it again, or another one, to turn it back face down.
+const cards = [...affidavits.children];
+cards.forEach(card => card.addEventListener('click', () => {
+  const open = card.getAttribute('aria-expanded') !== 'true';
+  cards.forEach(c => c.setAttribute('aria-expanded', 'false'));
+  card.setAttribute('aria-expanded', String(open));
+}));
 
 /* ---- charge sheet ---- */
 const polaroidBox = document.getElementById('polaroids');
