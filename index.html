@@ -156,15 +156,23 @@ dialog p{max-width:60ch}
 .plea{font-family:'Courier Prime',ui-monospace,monospace;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;background:var(--accent-grad);color:var(--paper);padding:.3rem .6rem}
 
 .polaroids{display:flex;flex-direction:column;align-items:center;padding-top:1rem}
-.polaroid{width:100%;max-width:19rem;background:#F5F1E6;padding:.8rem .8rem 0;box-shadow:0 14px 30px rgba(0,0,0,.45);transform:rotate(var(--tilt));margin-bottom:1.2rem;transition:transform .3s}
+.polaroid{display:block;width:100%;max-width:19rem;border:0;font:inherit;text-align:left;background:#F5F1E6;padding:.8rem .8rem 0;box-shadow:0 14px 30px rgba(0,0,0,.45);transform:translate(var(--dx,0px),var(--dy,0px)) rotate(calc(var(--tilt) + var(--dr,0deg)));margin-bottom:1.2rem;transition:transform .45s cubic-bezier(.2,.8,.3,1)}
 .polaroid:nth-child(even){align-self:flex-end}
 .polaroid:nth-child(odd){align-self:flex-start}
-.polaroid:hover{transform:rotate(0) scale(1.03);position:relative;z-index:2}
-.snap{aspect-ratio:1;background:#221D17;display:grid;place-items:center;overflow:hidden}
-.snap img{width:100%;height:100%;object-fit:cover;filter:sepia(.25) contrast(1.05)}
+.polaroid:hover,.polaroid:focus-visible{position:relative;z-index:2}
+.snap{display:grid;aspect-ratio:1;background:#221D17;display:grid;place-items:center;overflow:hidden}
+.snap img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.12) contrast(1.08)}
 .snap span{font-family:'Courier Prime',ui-monospace,monospace;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--memo);opacity:.55}
-.polaroid figcaption{font-family:'Caveat',cursive;font-size:1.7rem;line-height:1;color:#1E1A15;padding:.7rem .2rem 1rem;display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
-.polaroid figcaption small{font-family:'Courier Prime',ui-monospace,monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.polaroid .cap{font-family:'Caveat',cursive;font-size:1.7rem;line-height:1;color:#1E1A15;padding:.7rem .2rem 1rem;display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+.polaroid .cap small{font-family:'Courier Prime',ui-monospace,monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+
+/* polaroid lightbox: full colour */
+.lightbox{width:auto;max-width:min(92vw,60rem);padding:1rem 1rem 0;background:#F5F1E6;border:0;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lightbox img{display:block;max-width:100%;max-height:75vh;margin:0 auto}
+.lightbox .pending-big{width:min(80vw,32rem);aspect-ratio:1;background:#221D17;display:grid;place-items:center;font-family:'Courier Prime',ui-monospace,monospace;font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;color:var(--memo)}
+.lightbox .cap{font-family:'Caveat',cursive;font-size:2.2rem;line-height:1;color:#1E1A15;padding:.8rem .2rem 1.1rem;display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.lightbox .cap small{font-family:'Courier Prime',ui-monospace,monospace;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.lightbox .close{top:1.4rem;right:1.4rem;z-index:1;width:2.4rem;height:2.4rem;border-radius:50%;background:rgba(245,241,230,.92);color:var(--ink);font-size:1.6rem;display:grid;place-items:center}
 
 /* ---------- contact: the verdict ---------- */
 .contact{background:var(--accent-grad);color:var(--paper);padding:9rem 5vw calc(env(safe-area-inset-bottom,0px) + 3rem);min-height:90vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
@@ -307,6 +315,11 @@ dialog p{max-width:60ch}
   <h4>The brief</h4><p id="case-brief"></p>
   <h4>The method</h4><p id="case-idea"></p>
   <h4>The outcome</h4><p id="case-result"></p>
+</dialog>
+
+<dialog class="lightbox" id="lightbox" aria-label="Evidence photo">
+  <button class="close" id="lightbox-close" aria-label="Close">×</button>
+  <div id="lightbox-body"></div>
 </dialog>
 
 <script>
@@ -583,9 +596,40 @@ function careerFrame() {
 }
 
 /* ---- charge sheet ---- */
-document.getElementById('polaroids').innerHTML = POLAROIDS.map((p, i) =>
-  `<figure class="polaroid" style="--tilt:${[-3, 2.5, -1.5, 3, -2][i % 5]}deg"><div class="snap">${p.image ? `<img src="${p.image}" alt="${p.caption}">` : '<span>Photo pending</span>'}</div>`
-  + `<figcaption>${p.caption}<small>Re: count ${String(p.count).padStart(2, '0')}</small></figcaption></figure>`).join('');
+const polaroidBox = document.getElementById('polaroids');
+const countRef = p => `Re: count ${String(p.count).padStart(2, '0')}`;
+polaroidBox.innerHTML = POLAROIDS.map((p, i) =>
+  `<button class="polaroid" style="--tilt:${[-3, 2.5, -1.5, 3, -2][i % 5]}deg" aria-label="${p.caption}, open photo"><span class="snap">${p.image ? `<img src="${p.image}" alt="">` : '<span>Photo pending</span>'}</span>`
+  + `<span class="cap">${p.caption}<small>${countRef(p)}</small></span></button>`).join('');
+
+// A hand sweeping across the desk: polaroids under the moving mouse get nudged
+// the way it's travelling, a little, and stay where they're pushed.
+const sweep = [...polaroidBox.children].map(el => ({ el, x: 0, y: 0, r: 0 }));
+polaroidBox.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || reduceMotion) return;
+  sweep.forEach(p => {
+    const b = p.el.getBoundingClientRect();
+    if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) return;
+    p.x = clamp(p.x + e.movementX * .12, -22, 22);
+    p.y = clamp(p.y + e.movementY * .12, -16, 16);
+    p.r = clamp(p.r + e.movementX * .025, -4, 4);
+    p.el.style.setProperty('--dx', p.x.toFixed(1) + 'px');
+    p.el.style.setProperty('--dy', p.y.toFixed(1) + 'px');
+    p.el.style.setProperty('--dr', p.r.toFixed(2) + 'deg');
+  });
+});
+
+// Click a polaroid to see it big, in full colour.
+const lightbox = document.getElementById('lightbox');
+sweep.forEach(({ el }, i) => el.addEventListener('click', () => {
+  const p = POLAROIDS[i];
+  document.getElementById('lightbox-body').innerHTML =
+    (p.image ? `<img src="${p.image}" alt="${p.caption}">` : '<div class="pending-big">Photo pending</div>')
+    + `<p class="cap">${p.caption}<small>${countRef(p)}</small></p>`;
+  lightbox.showModal();
+}));
+document.getElementById('lightbox-close').addEventListener('click', () => lightbox.close());
+lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.close(); });
 document.getElementById('sheet').innerHTML = CHARGES.map((c, i) =>
   `<li><span class="count">Count ${String(i + 1).padStart(2, '0')}</span><div><h3>${c.charge}</h3><p>${c.skill}</p></div><span class="plea">Plea: guilty</span></li>`).join('');
 
