@@ -46,11 +46,34 @@ html.intro-on{overflow:hidden}
 .intro-skip{position:absolute;right:5vw;bottom:calc(env(safe-area-inset-bottom,0px) + 1.4rem);background:none;border:1px solid rgba(247,247,242,.35);color:var(--paper);font:inherit;font-size:.85rem;padding:.4rem .95rem;border-radius:999px;opacity:.7}
 .intro-skip:hover{opacity:1}
 
-/* ---------- nav ---------- */
-.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 1.1rem) 5vw 1.1rem;color:#fff;mix-blend-mode:difference;font-variation-settings:'wdth' 120;font-weight:700}
-.nav a{text-decoration:none}
-.nav ul{display:flex;gap:clamp(1rem,3vw,2rem);list-style:none}
-.nav .home{font-size:1.4rem}
+/* ---------- nav: clear at the top of the hero, a dark bar once you scroll ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:calc(env(safe-area-inset-top,0px) + 1.1rem) 5vw 1.1rem;color:var(--paper);transition:background .3s,padding .3s,box-shadow .3s}
+.nav.scrolled{background:rgba(20,17,14,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding-top:calc(env(safe-area-inset-top,0px) + .7rem);padding-bottom:.7rem;box-shadow:0 1px 0 rgba(241,231,205,.12)}
+.nav a{text-decoration:none;color:inherit}
+.nav .home{display:flex;align-items:baseline;gap:.7rem;font-size:1.5rem;line-height:1;text-transform:uppercase;font-variation-settings:'wdth' 62,'wght' 900}
+.nav .home span{font-family:'Courier Prime',ui-monospace,monospace;font-size:.7rem;font-weight:700;letter-spacing:.16em;color:var(--accent);filter:brightness(1.6)}
+.nav ul{display:flex;gap:clamp(.9rem,2.2vw,1.8rem);list-style:none}
+.nav ul a{position:relative;display:block;padding:.35rem 0;font-family:'Courier Prime',ui-monospace,monospace;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.75;transition:opacity .2s}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent-grad);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav ul a:hover,.nav ul a.active{opacity:1}
+.nav ul a:hover::after,.nav ul a.active::after{transform:scaleX(1)}
+.nav-toggle{display:none;background:none;border:1px solid rgba(241,231,205,.45);color:var(--paper);font-family:'Courier Prime',ui-monospace,monospace;font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:.5rem .9rem}
+@media (max-width:860px){
+  .nav-toggle{display:block}
+  .nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(20,17,14,.97);padding:.5rem 5vw 1.2rem;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+  .nav.open ul{display:flex}
+  .nav.open{background:rgba(20,17,14,.97)}
+  .nav ul a{padding:.9rem 0;font-size:.9rem;border-bottom:1px dashed rgba(241,231,205,.15)}
+  .nav ul a::after{display:none}
+  .nav ul a.active{color:#E0514A}
+}
+
+/* ---------- "next" buttons at the bottom of each section ---------- */
+.next-wrap{display:flex;justify-content:center;margin-top:5rem}
+.next-btn{display:inline-flex;align-items:center;gap:.7rem;font-family:'Courier Prime',ui-monospace,monospace;font-weight:700;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;padding:.85rem 1.5rem;white-space:nowrap;border:1px solid;transition:background .25s,border-color .25s,color .25s}
+.next-btn.light{color:var(--ink);border-color:rgba(20,17,14,.5)}
+.next-btn.dark{color:var(--paper);border-color:rgba(241,231,205,.45)}
+.next-btn:hover,.next-btn:focus-visible{background:var(--accent-grad);border-color:transparent;color:var(--paper)}
 
 /* ---------- hero: boring on top, brilliant underneath ---------- */
 .hero{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;touch-action:pan-y}
@@ -249,12 +272,16 @@ dialog p{max-width:60ch}
   <button class="intro-skip" id="intro-skip">Skip intro</button>
 </div>
 
-<nav class="nav" aria-label="Main">
-  <a class="home" href="#top">Bee</a>
-  <ul>
-    <li><a href="#work">Work</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact">Contact</a></li>
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="home" href="#top">Bee<span>Case 0017</span></a>
+  <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Case index</button>
+  <ul id="nav-links">
+    <li><a href="#work">Evidence</a></li>
+    <li><a href="#charges">Charges</a></li>
+    <li><a href="#career">Record</a></li>
+    <li><a href="#witnesses">Witnesses</a></li>
+    <li><a href="#about">Statement</a></li>
+    <li><a href="#contact">Verdict</a></li>
   </ul>
 </nav>
 
@@ -283,6 +310,7 @@ dialog p{max-width:60ch}
       <p class="work-note">Recovered from the scene. Open any exhibit for the full report.</p>
     </header>
     <div class="grid" id="grid"></div>
+    <div class="next-wrap"><a class="next-btn light" href="#charges">Read the charges <span aria-hidden="true">↓</span></a></div>
   </section>
 
   <!-- SKILLS: edit them in the CHARGES list in the script -->
@@ -294,6 +322,7 @@ dialog p{max-width:60ch}
       <ol class="sheet" id="sheet"></ol>
       <aside class="polaroids" id="polaroids" aria-label="Supporting evidence"></aside>
     </div>
+    <div class="next-wrap"><a class="next-btn dark" href="#career">Check the record <span aria-hidden="true">↓</span></a></div>
   </section>
 
   <!-- CAREER -->
@@ -302,6 +331,7 @@ dialog p{max-width:60ch}
     <h2 class="section-title">Known whereabouts</h2>
     <p class="work-note">Thirteen years, give or take.</p>
     <ol class="track" id="track"></ol>
+    <div class="next-wrap"><a class="next-btn light" href="#witnesses">Hear the witnesses <span aria-hidden="true">↓</span></a></div>
   </section>
 
   <!-- TESTIMONIALS: edit them in the TESTIMONIALS list in the script -->
@@ -310,6 +340,7 @@ dialog p{max-width:60ch}
     <h2 class="section-title">Character witnesses</h2>
     <p class="work-note">Sworn statements from people who've worked with the accused.</p>
     <div class="affidavits" id="affidavits"></div>
+    <div class="next-wrap"><a class="next-btn light" href="#about">Hear from the accused <span aria-hidden="true">↓</span></a></div>
   </section>
 
   <!-- STATEMENT: the accused's closing words. Put * in front of a word to give it the red highlight. -->
@@ -317,6 +348,7 @@ dialog p{max-width:60ch}
     <p class="eyebrow">Case no. 0017 · Statement of the accused</p>
     <p class="lede" id="lede">Your honour, I plead guilty. Every brief in this city starts the same way. Regulation. Accreditation. Terms and conditions. Most die quietly in an inbox. I never could leave them there. So yes, I used *animation, *comics, *songs and one very patient *owl. Give me the dullest brief in the building. I'll make it *killer.</p>
     <p class="signed"><span class="sig">Lloyd Vitols</span>Lloyd ‘Bee’ Vitols · The accused</p>
+    <div class="next-wrap"><a class="next-btn dark" href="#contact">To the verdict <span aria-hidden="true">↓</span></a></div>
   </section>
 
   <!-- CONTACT -->
@@ -718,6 +750,26 @@ function repelFrame() {
     L.el.style.transform = `translate(${L.x.toFixed(1)}px,${L.y.toFixed(1)}px) rotate(${(L.x * .3).toFixed(1)}deg)`;
   });
 }
+
+/* ---- menu: dark bar once you scroll, current section underlined, phone toggle ---- */
+const nav = document.getElementById('nav');
+const navToggle = document.getElementById('nav-toggle');
+const setScrolled = () => nav.classList.toggle('scrolled', scrollY > 40);
+addEventListener('scroll', setScrolled, { passive: true });
+setScrolled();
+navToggle.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', open);
+});
+nav.querySelectorAll('ul a').forEach(a => a.addEventListener('click', () => {
+  nav.classList.remove('open'); navToggle.setAttribute('aria-expanded', false);
+}));
+const navLinks = [...nav.querySelectorAll('ul a')];
+const spy = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main > section').forEach(sec => spy.observe(sec));
 
 /* ---- one loop runs everything ---- */
 function inView(el) { const b = el.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; }
