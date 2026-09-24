@@ -155,11 +155,13 @@ dialog p{max-width:60ch}
 /* ---------- career: known whereabouts ---------- */
 .career{background:var(--paper);padding:8rem 5vw}
 .career .work-note{margin-top:1.2rem}
-.career-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(18rem,27rem);gap:clamp(2rem,5vw,5rem);align-items:start;margin-top:3.5rem}
+.career-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:start;margin-top:3.5rem}
 .track{list-style:none;position:relative;padding-left:2.6rem;max-width:52rem}
 .track .loc{display:block;margin-top:.3rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);opacity:1}
-.case-map{position:sticky;top:6.5rem;background:var(--memo);border:1px solid var(--ink);padding:.8rem;box-shadow:6px 6px 0 var(--ink)}
-.case-map svg{display:block;width:100%;height:auto;background:#EADCB8}
+.case-map{position:sticky;top:6.5rem;justify-self:center;width:min(100%,26rem);filter:drop-shadow(0 10px 16px rgba(0,0,0,.28))}
+/* an old, well-handled map: torn edges, fold lines and a few stains */
+.map-paper{padding:1.1rem 1.1rem .6rem;rotate:-1deg;background:linear-gradient(90deg,transparent 49.6%,rgba(90,70,40,.18) 50%,transparent 50.4%),linear-gradient(0deg,transparent 49.7%,rgba(90,70,40,.16) 50%,transparent 50.3%),radial-gradient(ellipse at 18% 22%,rgba(120,85,40,.18),transparent 32%),radial-gradient(ellipse at 82% 78%,rgba(120,85,40,.22),transparent 38%),radial-gradient(ellipse at 70% 12%,rgba(255,250,235,.35),transparent 30%),radial-gradient(ellipse at center,#EDE0BD 55%,#D6C193 100%);clip-path:polygon(0.0% 0.4%,3.6% 1.1%,7.1% 1.1%,10.7% 1.4%,14.3% 0.3%,17.9% 0.4%,21.4% 0.2%,25.0% 0.4%,28.6% 1.2%,32.1% 0.2%,35.7% 0.9%,39.3% 0.3%,42.9% 0.5%,46.4% 0.7%,50.0% 1.3%,53.6% 1.0%,57.1% 0.0%,60.7% 0.4%,64.3% 0.2%,67.9% 1.4%,71.4% 1.3%,75.0% 1.3%,78.6% 1.3%,82.1% 1.2%,85.7% 1.5%,89.3% 1.3%,92.9% 0.4%,96.4% 1.4%,99.2% 0.0%,98.8% 2.9%,99.1% 5.9%,99.3% 8.8%,99.4% 11.8%,99.3% 14.7%,99.5% 17.6%,99.8% 20.6%,98.7% 23.5%,98.7% 26.5%,98.4% 29.4%,98.9% 32.4%,99.1% 35.3%,98.8% 38.2%,99.8% 41.2%,98.9% 44.1%,99.3% 47.1%,99.7% 50.0%,99.7% 52.9%,99.2% 55.9%,99.6% 58.8%,99.3% 61.8%,99.0% 64.7%,99.4% 67.6%,99.8% 70.6%,99.2% 73.5%,99.6% 76.5%,99.6% 79.4%,99.7% 82.4%,99.4% 85.3%,99.9% 88.2%,99.0% 91.2%,98.5% 94.1%,99.4% 97.1%,100.0% 98.8%,96.4% 98.5%,92.9% 99.9%,89.3% 99.8%,85.7% 98.7%,82.1% 98.7%,78.6% 99.0%,75.0% 99.7%,71.4% 99.3%,67.9% 98.6%,64.3% 98.6%,60.7% 98.7%,57.1% 99.7%,53.6% 98.6%,50.0% 99.4%,46.4% 98.9%,42.9% 99.8%,39.3% 98.4%,35.7% 99.0%,32.1% 98.8%,28.6% 99.7%,25.0% 99.0%,21.4% 99.1%,17.9% 99.1%,14.3% 99.4%,10.7% 98.8%,7.1% 99.5%,3.6% 99.5%,0.3% 100.0%,1.1% 97.1%,0.2% 94.1%,0.4% 91.2%,0.1% 88.2%,1.0% 85.3%,0.9% 82.4%,0.9% 79.4%,0.1% 76.5%,0.7% 73.5%,0.5% 70.6%,0.1% 67.6%,0.0% 64.7%,1.6% 61.8%,0.2% 58.8%,0.5% 55.9%,0.4% 52.9%,1.0% 50.0%,0.1% 47.1%,0.8% 44.1%,0.6% 41.2%,1.3% 38.2%,0.0% 35.3%,0.5% 32.4%,0.8% 29.4%,1.6% 26.5%,0.8% 23.5%,0.8% 20.6%,1.1% 17.6%,0.5% 14.7%,0.1% 11.8%,0.8% 8.8%,1.5% 5.9%,1.2% 2.9%)}
+.case-map svg{display:block;width:100%;height:auto}
 .case-map figcaption{padding:.7rem .2rem .1rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
 .map-grid line{stroke:rgba(20,17,14,.08);stroke-width:1}
 .map-label{font-family:'Courier Prime',ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;fill:var(--ink);opacity:.35;transition:opacity .4s}
@@ -435,8 +437,10 @@ dialog p{max-width:60ch}
     <div class="career-body">
       <ol class="track" id="track"></ol>
       <figure class="case-map" aria-label="Map of the suspect's known movements">
-        <svg id="map" viewBox="0 0 400 500" role="img"></svg>
-        <figcaption>Fig. 1 · Known movements of the suspect</figcaption>
+        <div class="map-paper">
+          <svg id="map" viewBox="0 0 400 500" role="img"></svg>
+          <figcaption>Fig. 1 · Known movements of the suspect</figcaption>
+        </div>
       </figure>
     </div>
     <div class="next-wrap"><a class="next-btn light" href="#witnesses">Hear the witnesses <span aria-hidden="true">↓</span></a></div>
