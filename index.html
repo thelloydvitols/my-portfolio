@@ -624,7 +624,7 @@ const WORK = [
     title: "Adverts you can hum", tag: "Print advertising series",
     line: "Nine FCSA adverts, each headlined by a song title that doubles as a compliance warning.",
     numbers: "[Before] → [after]",
-    image: "images/songs/cover.jpg?v=2", video: "",
+    image: "images/songs/cover.jpg?v=3", video: "",
     gallery: [
       { src: "images/songs/all-nine.jpg", caption: "The full series: nine songs, nine warnings, one message" },
       { src: "images/songs/little-less-conversation.jpg", caption: "A Little Less Conversation" },
@@ -863,7 +863,7 @@ function openCase(item, letter) {
   document.getElementById('case-idea').textContent = item.idea;
   document.getElementById('case-result').textContent = item.result;
   const media = document.getElementById('case-media');
-  media.innerHTML = item.gallery ? item.gallery.map(g => `<figure>${g.video ? `<video src="${g.video}"${g.poster ? ` poster="${g.poster}"` : ''}${g.tall ? ' class="tall"' : ''} controls muted loop playsinline preload="metadata"></video>` : `<img src="${g.src}?v=3" alt="${g.caption}" loading="lazy">`}<figcaption>${g.caption}</figcaption></figure>`).join('')
+  media.innerHTML = item.gallery ? item.gallery.map(g => `<figure>${g.video ? `<video src="${g.video}"${g.poster ? ` poster="${g.poster}"` : ''}${g.tall ? ' class="tall"' : ''} controls muted loop playsinline preload="metadata"></video>` : `<img src="${g.src}?v=4" alt="${g.caption}" loading="lazy">`}<figcaption>${g.caption}</figcaption></figure>`).join('')
     : item.video ? `<video src="${item.video}" controls playsinline></video>` : item.image ? `<img src="${item.image}" alt="">` : '';
   dialog.showModal();
 }
