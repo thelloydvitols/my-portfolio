@@ -163,17 +163,16 @@ dialog p{max-width:60ch}
 .seen{display:inline-block;margin-left:.7rem;vertical-align:middle;background:var(--accent-grad);color:var(--paper);font-family:'Courier Prime',ui-monospace,monospace;font-size:.7rem;font-weight:700;letter-spacing:.14em;padding:.2rem .5rem;text-transform:uppercase;font-variation-settings:normal}
 
 /* ---------- skills: the charge sheet ---------- */
-.charges{background:var(--ink);color:var(--paper);padding:8rem 5vw}
-.charges .eyebrow{color:var(--memo);opacity:.8}
-.charges .work-note{margin-top:1.2rem;color:var(--memo);opacity:.8}
+.charges{background:var(--paper);color:var(--ink);padding:8rem 5vw}
+.charges .work-note{margin-top:1.2rem}
 .charges-body{margin-top:3rem}
 .sheet{list-style:none;columns:2;column-gap:clamp(2rem,5vw,4.5rem)}
-.sheet li{display:grid;grid-template-columns:1fr auto;gap:.35rem 1rem;align-items:center;padding:1.1rem 0;border-top:1px dashed rgba(241,231,205,.25);break-inside:avoid}
+.sheet li{display:grid;grid-template-columns:1fr auto;gap:.35rem 1rem;align-items:center;padding:1.1rem 0;border-top:1px dashed rgba(20,17,14,.3);break-inside:avoid}
 .sheet li > div{grid-column:1 / -1}
 .sheet .plea{grid-row:1;grid-column:2;justify-self:end}
-.count{font-family:'Courier Prime',ui-monospace,monospace;font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);filter:brightness(1.5)}
+.count{font-family:'Courier Prime',ui-monospace,monospace;font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .sheet h3{font-size:clamp(1.25rem,1.9vw,1.7rem);line-height:.95;text-transform:uppercase;font-variation-settings:'wdth' 62,'wght' 880}
-.sheet p{margin-top:.35rem;max-width:44ch;font-family:'Courier Prime',ui-monospace,monospace;font-size:.9rem;line-height:1.5;color:var(--memo);opacity:.8}
+.sheet p{margin-top:.35rem;max-width:44ch;font-family:'Courier Prime',ui-monospace,monospace;font-size:.9rem;line-height:1.5;opacity:.8}
 .plea{font-family:'Courier Prime',ui-monospace,monospace;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;background:var(--accent-grad);color:var(--paper);padding:.3rem .6rem}
 
 .scene{background:var(--ink);color:var(--paper);padding:8rem 5vw}
@@ -315,7 +314,7 @@ dialog p{max-width:60ch}
     <div class="charges-body">
       <ol class="sheet" id="sheet"></ol>
     </div>
-    <div class="next-wrap"><a class="next-btn dark" href="#work">See the evidence <span aria-hidden="true">↓</span></a></div>
+    <div class="next-wrap"><a class="next-btn light" href="#work">See the evidence <span aria-hidden="true">↓</span></a></div>
   </section>
 
   <!-- WORK -->
@@ -812,7 +811,10 @@ const INTRO = [
 const DOTS_AT = [2800];               /* the full stop after the last word */
 const OPEN_AT = 3900;                 /* when the page is revealed */
 
+const SHOW_INTRO = false;              /* set to true to bring the intro screen back */
+
 (function intro() {
+  if (!SHOW_INTRO) { document.getElementById('intro').remove(); return; }
   const box = document.getElementById('intro');
   const line = document.getElementById('intro-line');
   document.documentElement.classList.add('intro-on');
