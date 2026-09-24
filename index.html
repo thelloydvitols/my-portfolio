@@ -235,12 +235,15 @@ dialog p{max-width:60ch}
 /* ---------- testimonials: character witnesses ---------- */
 .witnesses{background:var(--memo);padding:8rem 5vw}
 .witnesses .work-note{margin-top:1.2rem}
-.affidavits{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,2.5vw,2.2rem);margin-top:3.5rem}
+.affidavits{display:grid;align-items:start;grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,2.5vw,2.2rem);margin-top:3.5rem}
 .affidavit{display:block;width:100%;border:0;padding:0;background:none;font:inherit;text-align:left;color:var(--ink);perspective:1400px}
 .aff-inner{display:grid;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.9,.3,1)}
 .affidavit[aria-expanded="true"] .aff-inner{transform:rotateY(180deg)}
 .aff-face{grid-area:1/1;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--ink);padding:1.4rem 1.4rem 1.2rem;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .aff-front{transform:rotateY(180deg)}
+/* face down, every card is the same compact size; turned over, it grows to fit the statement */
+.aff-back{min-height:21rem}
+.affidavit:not([aria-expanded="true"]) .aff-front{max-height:21rem;overflow:hidden}
 .aff-back{background:#EDE2C6;transition:box-shadow .25s,translate .25s}
 .affidavit:hover .aff-back,.affidavit:focus-visible .aff-back{translate:0 -4px;box-shadow:6px 6px 0 var(--ink)}
 .affidavit .tag-row{display:flex;justify-content:space-between;gap:1rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;padding-bottom:.8rem;border-bottom:1px dashed rgba(20,17,14,.3)}
