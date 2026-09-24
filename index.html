@@ -397,8 +397,8 @@ function heroFrame(t) {
   if (!SPOTLIGHT) return;
   const w = hero.clientWidth, h = hero.clientHeight, narrow = w < 760;
   const x = w * (narrow ? .72 : .74) + Math.sin(t / 2600) * w * .015;
-  const y = h * (narrow ? .8 : .5) + Math.sin(t / 1700) * h * .035;
-  const r = Math.max(Math.min(w, h) * (narrow ? .3 : .3), 120) * (1 + Math.sin(t / 2100) * .03);
+  const y = h * (narrow ? .87 : .5) + Math.sin(t / 1700) * h * .035;
+  const r = Math.max(Math.min(w, h) * (narrow ? .26 : .3), 120) * (1 + Math.sin(t / 2100) * .03);
   dull.style.setProperty('--x', x + 'px');
   dull.style.setProperty('--y', y + 'px');
   dull.style.setProperty('--r', r + 'px');
