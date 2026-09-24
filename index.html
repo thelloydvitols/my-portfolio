@@ -143,6 +143,9 @@ dialog p{max-width:60ch}
 .case-line{font-size:1.15rem;line-height:1.4;margin-bottom:.5rem}
 .case-num{display:inline-block;margin-top:.4rem;background:var(--accent-grad);color:var(--paper);padding:.3rem .7rem;font-family:'Courier Prime',ui-monospace,monospace;font-weight:700;font-size:.9rem}
 .case-media img,.case-media video{margin:1rem 0;width:100%}
+.case-media figure{margin:1.4rem 0}
+.case-media figure img{margin:0;border:1px solid var(--ink)}
+.case-media figcaption{margin-top:.45rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.8rem;letter-spacing:.06em;opacity:.75}
 .close{position:absolute;top:1rem;right:1rem;width:3.2rem;height:3.2rem;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(20,17,14,.3);background:var(--paper);font:inherit;font-size:2.2rem;line-height:1;color:var(--ink);transition:background .2s,color .2s,border-color .2s,scale .2s}
 /* the × is drawn as two lines so it's big and crisp in any font */
 .close{font-size:0}
@@ -529,10 +532,10 @@ dialog p{max-width:60ch}
   <h3 id="case-title"></h3>
   <p class="case-line" id="case-line"></p>
   <span class="case-num" id="case-num"></span>
-  <div class="case-media" id="case-media"></div>
   <h4>The brief</h4><p id="case-brief"></p>
   <h4>The method</h4><p id="case-idea"></p>
   <h4>The outcome</h4><p id="case-result"></p>
+  <div class="case-media" id="case-media"></div>
 </dialog>
 
 <!-- EARLY ARREST: the sticky tab and slide-out panel for people who've seen enough -->
@@ -572,6 +575,7 @@ dialog p{max-width:60ch}
             This shows on the tile, so make it your strongest number.
    image: put a picture's file name here (e.g. "owl.jpg") to replace the
           "photo pending" card. Put the picture next to this file.
+   gallery: extra images for the case report, each with a caption (optional).
    video: put a short muted clip's file name here (e.g. "owl.mp4") and it
           plays when someone hovers over the tile.
    ===================================================================== */
@@ -580,7 +584,14 @@ const WORK = [
     title: "Dexy Too", tag: "Mascot and animation",
     line: "An owl mascot who explains compliance rules.",
     numbers: "[Before] → [after], e.g. 2k → 20k views",
-    image: "", video: "",
+    image: "images/dexy/armour-wings.jpg", video: "",
+    gallery: [
+      { src: "images/dexy/sketches.jpg", caption: "Concept sketches: twelve styles tested before the armour went on" },
+      { src: "images/dexy/armour-wings.jpg", caption: "Early generation: the armour and the brand mark take shape" },
+      { src: "images/dexy/armour-pink.jpg", caption: "Early generation: the tougher, pink-armoured enforcer" },
+      { src: "images/dexy/office-wink.jpg", caption: "In the field: Dexy keeping an eye on a nervous employee" },
+      { src: "images/dexy/office-guard.jpg", caption: "In the field: standing guard over the compliance team" }
+    ],
     brief: "Explain dense compliance rules to an audience that doesn't want to read them.",
     idea: "Dexy Too, an owl mascot built on an AI-assisted image and animation pipeline, so new explainers could be turned round fast without losing character.",
     result: "[Add a result here: a number, a quote, or what changed.]"
@@ -819,7 +830,8 @@ function openCase(item, letter) {
   document.getElementById('case-idea').textContent = item.idea;
   document.getElementById('case-result').textContent = item.result;
   const media = document.getElementById('case-media');
-  media.innerHTML = item.video ? `<video src="${item.video}" controls playsinline></video>` : item.image ? `<img src="${item.image}" alt="">` : '';
+  media.innerHTML = item.gallery ? item.gallery.map(g => `<figure><img src="${g.src}" alt="${g.caption}" loading="lazy"><figcaption>${g.caption}</figcaption></figure>`).join('')
+    : item.video ? `<video src="${item.video}" controls playsinline></video>` : item.image ? `<img src="${item.image}" alt="">` : '';
   dialog.showModal();
 }
 document.getElementById('close').addEventListener('click', () => dialog.close());
