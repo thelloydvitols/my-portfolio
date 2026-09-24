@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- PRIVACY: the next line hides this site from Google. Delete it when you're ready to go public. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Lloyd ‘Bee’ Vitols | Creative marketing lead</title>
+<meta name="description" content="Lloyd ‘Bee’ Vitols: interesting marketing for uninteresting things. Twenty years of making mundane subjects impossible to ignore.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐝</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Neutrals do the work; ONE accent colour does the shouting.
+     To change the accent, change the --accent value below. Everything follows. */
+  --memo:#D8D9D3; --ink:#22223B; --paper:#F7F7F2;
+  --accent:#2B2BFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--memo);color:var(--ink);font-family:'Anybody',system-ui,sans-serif;font-variation-settings:'wdth' 100;font-size:clamp(1.05rem,.9rem + .4vw,1.25rem);line-height:1.5;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+@media (hover:hover) and (pointer:fine){body,a,button{cursor:none}}
+
+
+/* ---------- intro: the opening line of the mystery ---------- */
+html.intro-on{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:200;background:var(--ink);color:var(--paper);display:grid;place-items:center;padding:0 7vw;--hole:0px;
+  -webkit-mask-image:radial-gradient(circle at var(--mx,50%) var(--my,50%),transparent var(--hole),#000 calc(var(--hole) + 1px));
+  mask-image:radial-gradient(circle at var(--mx,50%) var(--my,50%),transparent var(--hole),#000 calc(var(--hole) + 1px))}
+.intro-line{font-size:clamp(2.2rem,6.5vw,6rem);line-height:1.05;font-variation-settings:'wdth' 110,'wght' 800;max-width:13em}
+.intro-line .iw{display:inline-block;margin-right:.22em;opacity:0;transform:translateY(.35em) scale(.9);filter:blur(6px);animation:wordin .45s cubic-bezier(.2,1.4,.4,1) forwards}
+.intro-line .key{background:var(--accent);padding:0 .12em;transform-origin:left;font-style:italic}
+.intro-line .dot{display:inline-block;opacity:0;animation:wordin .15s forwards}
+.intro-line .br{display:block}
+@keyframes wordin{to{opacity:1;transform:none;filter:none}}
+.intro-skip{position:absolute;right:5vw;bottom:calc(env(safe-area-inset-bottom,0px) + 1.4rem);background:none;border:1px solid rgba(247,247,242,.35);color:var(--paper);font:inherit;font-size:.85rem;padding:.4rem .95rem;border-radius:999px;opacity:.7}
+.intro-skip:hover{opacity:1}
+
+/* ---------- cursor ---------- */
+.cursor{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:100;transition:width .25s,height .25s,margin .25s;display:none}
+@media (hover:hover) and (pointer:fine){.cursor{display:block}}
+.cursor.big{width:70px;height:70px;margin:-35px 0 0 -35px}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 1.1rem) 5vw 1.1rem;color:#fff;mix-blend-mode:difference;font-variation-settings:'wdth' 120;font-weight:700}
+.nav a{text-decoration:none}
+.nav ul{display:flex;gap:clamp(1rem,3vw,2rem);list-style:none}
+.nav .home{font-size:1.4rem}
+
+/* ---------- hero: boring on top, brilliant underneath ---------- */
+.hero{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;touch-action:pan-y}
+.dull{position:absolute;inset:0;padding:5.5rem 5vw 2rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:12.5px;line-height:1.55;color:#8B8C86;columns:17rem;column-gap:2.5rem;text-align:justify;hyphens:auto;overflow:hidden;user-select:none}
+.dull .doc-title{font-weight:700;color:#5E5F5A;margin-bottom:1.2em;column-span:all;text-align:left}
+.dull b{color:#6A6B66}
+.dull p{margin-bottom:.9em}
+.vivid{position:absolute;inset:0;background:var(--accent);color:var(--paper);clip-path:circle(var(--r,0px) at var(--x,30%) var(--y,50%));display:flex;flex-direction:column;justify-content:center;padding:5rem 5vw 4rem;will-change:clip-path}
+.name{font-weight:800;font-size:clamp(3.6rem,15vw,15rem);line-height:.8;letter-spacing:-.01em;font-variation-settings:'wdth' var(--wd,100),'wght' var(--wg,800)}
+.name span{display:block}
+.name .nick{color:transparent;-webkit-text-stroke:2px var(--paper);font-style:italic}
+.tagline{margin-top:2rem;max-width:24ch;font-size:clamp(1.2rem,2.2vw,2rem);line-height:1.15;color:var(--paper);font-variation-settings:'wdth' 90;font-weight:500}
+.subline{margin-top:.9rem;max-width:34ch;color:var(--paper);opacity:.75;font-size:clamp(1rem,1.3vw,1.2rem);line-height:1.35}
+.tile .label .num{display:block;margin-top:.45rem;font-size:.9rem;font-variation-settings:'wdth' 120,'wght' 750;color:var(--accent)}
+.case-line{font-size:1.15rem;line-height:1.4;margin-bottom:.5rem}
+.case-num{display:inline-block;margin-top:.4rem;background:var(--accent);color:var(--paper);padding:.25rem .6rem;font-variation-settings:'wdth' 120,'wght' 800}
+.doodle{position:absolute;pointer-events:none}
+.hint{position:absolute;left:5vw;bottom:calc(env(safe-area-inset-bottom,0px) + 1.4rem);z-index:2;background:var(--ink);color:var(--memo);padding:.5rem .95rem;font-size:.9rem;border-radius:999px;font-variation-settings:'wdth' 110;pointer-events:none}
+
+/* ---------- manifesto: words wake up as you scroll ---------- */
+.manifesto{height:280vh;background:var(--ink);position:relative}
+.manifesto .sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:0 7vw}
+.lede{font-size:clamp(1.9rem,4.8vw,4.6rem);line-height:1.08;max-width:15em}
+.lede .w{display:inline-block;margin-right:.22em;color:#44446A;font-variation-settings:'wdth' 55,'wght' 250;transition:color .4s,font-variation-settings .6s,transform .6s}
+.lede .w.lit{color:var(--memo);font-variation-settings:'wdth' 100,'wght' 700}
+.lede .w.hot.lit{color:var(--paper);background:var(--accent);padding:0 .12em;font-variation-settings:'wdth' 145,'wght' 900;transform:rotate(-3deg)}
+
+/* ---------- work ---------- */
+.work{padding:9rem 5vw 7rem}
+.section-title{font-size:clamp(2.4rem,6vw,5.5rem);line-height:.9;font-variation-settings:'wdth' 130,'wght' 850;max-width:12em}
+.work-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem;margin-bottom:3.5rem}
+.work-head p{max-width:28ch}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(1rem,2.5vw,2.2rem)}
+.tile{grid-column:span var(--span,3);position:relative;display:block;width:100%;border:0;font:inherit;text-align:left;background:var(--bg);color:var(--ink);aspect-ratio:var(--ar,4/3);overflow:hidden;transform:rotate(var(--rot,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tile:hover{transition:transform .12s linear}
+.tile .art{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:4.5rem}
+.tile .img,.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile video{opacity:0;transition:opacity .4s}
+.tile.playing video{opacity:1}
+.tile .label{position:absolute;left:1rem;bottom:1rem;right:1rem;display:inline-block;width:fit-content;max-width:calc(100% - 2rem);background:var(--paper);color:var(--ink);border:2px solid var(--ink);padding:.7rem 1rem}
+.tile .label small{display:block;font-size:.8rem;opacity:.8;margin-bottom:.2rem}
+.tile .label h3{font-size:clamp(1.1rem,1.8vw,1.6rem);line-height:1.02;font-variation-settings:'wdth' 115,'wght' 800}
+.tile::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.4),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.tile:hover::after{opacity:1}
+
+/* previews */
+.owl{width:min(52%,240px)}
+.tile:hover .lid{animation:blink 1.6s infinite}
+@keyframes blink{0%,86%,100%{transform:scaleY(0)}92%{transform:scaleY(1)}}
+.lid{transform-box:fill-box;transform-origin:top;transform:scaleY(0)}
+
+.comic{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:86%;height:62%}
+.panel{background:var(--paper);border:3px solid var(--ink);display:grid;place-items:center;padding:5px;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.bubble{background:#fff;border:2px solid var(--ink);border-radius:1em;padding:.3em .45em;font-size:.7rem;line-height:1.1;font-variation-settings:'wdth' 80,'wght' 700;text-align:center}
+.tile:hover .panel:nth-child(1){transform:rotate(-5deg) translateY(-8px)}
+.tile:hover .panel:nth-child(2){transform:rotate(3deg) translateY(6px)}
+.tile:hover .panel:nth-child(3){transform:rotate(-2deg) translateY(-12px) scale(1.08)}
+
+.eq{display:flex;gap:6px;align-items:end;height:50%}
+.eq span{width:10px;height:var(--h);background:var(--accent);animation:eq .7s ease-in-out infinite alternate;animation-delay:var(--d);animation-play-state:paused}
+.tile:hover .eq span{animation-play-state:running}
+@keyframes eq{to{height:calc(var(--h) * .25)}}
+
+.shapes{position:relative;width:60%;height:60%}
+.shapes i{position:absolute;width:34%;aspect-ratio:1;top:30%;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.shapes .s1{left:0;background:var(--paper);border-radius:50%}
+.shapes .s2{left:33%;background:var(--accent)}
+.shapes .s3{left:66%;background:var(--memo);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.tile:hover .s1{transform:translate(200%,-40%) rotate(90deg)}
+.tile:hover .s2{transform:translate(-100%,30%) rotate(45deg)}
+.tile:hover .s3{transform:translate(-100%,-50%) rotate(180deg)}
+
+.stamp{width:min(55%,220px);animation:spin 14s linear infinite}
+.tile:hover .stamp{animation-duration:3s}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.stage{position:relative;width:80%;height:70%}
+.spot{position:absolute;top:-20%;width:40%;height:120%;background:linear-gradient(var(--ink),transparent);opacity:.35;clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);transform-origin:top center;animation:sway 3s ease-in-out infinite alternate;animation-play-state:paused}
+.spot.a{left:5%;--from:-18deg;--to:12deg}
+.spot.b{right:5%;--from:18deg;--to:-12deg;background:linear-gradient(var(--accent),transparent);opacity:.8}
+.tile:hover .spot{animation-play-state:running}
+@keyframes sway{from{transform:rotate(var(--from))}to{transform:rotate(var(--to))}}
+.stage .floor{position:absolute;left:0;right:0;bottom:0;height:12%;background:var(--ink);opacity:.15}
+
+/* case study pop-up */
+dialog{margin:auto;width:min(92vw,44rem);max-height:88vh;border:3px solid var(--ink);background:var(--paper);color:var(--ink);padding:clamp(1.5rem,4vw,2.8rem);box-shadow:12px 12px 0 var(--accent)}
+dialog[open]{animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.85) rotate(-2deg);opacity:0}}
+dialog::backdrop{background:rgba(34,34,59,.65);backdrop-filter:blur(4px)}
+dialog h3{font-size:clamp(1.8rem,4vw,3rem);line-height:.95;font-variation-settings:'wdth' 125,'wght' 850;margin:.3rem 0 1.4rem;max-width:14em}
+dialog h4{font-size:1rem;font-variation-settings:'wdth' 110,'wght' 800;margin-top:1.3rem;color:var(--accent)}
+dialog p{max-width:60ch}
+.case-tag{font-size:.9rem;opacity:.75}
+.case-media img,.case-media video{margin:1rem 0;width:100%}
+.close{position:absolute;top:.8rem;right:1rem;background:none;border:0;font:inherit;font-size:2rem;line-height:1;color:var(--ink)}
+
+/* ---------- career ---------- */
+.career{background:var(--paper);padding:8rem 5vw}
+.track{list-style:none;position:relative;margin-top:3rem;padding-left:2.6rem;max-width:48rem}
+.track::before{content:"";position:absolute;left:.55rem;top:0;bottom:0;width:4px;background:var(--accent);transform-origin:top;transform:scaleY(var(--p,0))}
+.track li{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;padding:1.3rem 0;border-bottom:1px solid #DFDFD8;position:relative}
+.track li::before{content:"";position:absolute;left:-2.4rem;top:1.75rem;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--accent);transition:background .3s,transform .3s}
+.track li.on::before{background:var(--accent);transform:scale(1.3)}
+.yr{font-variation-settings:'wdth' 140,'wght' 800;color:var(--accent);font-size:1.3rem}
+.track h3{font-size:1.25rem;font-variation-settings:'wdth' 105,'wght' 750;line-height:1.15}
+.track p{opacity:.8}
+
+/* ---------- contact ---------- */
+.contact{background:var(--accent);color:var(--paper);padding:9rem 5vw calc(env(safe-area-inset-bottom,0px) + 3rem);min-height:90vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.repel{font-size:clamp(4rem,17vw,16rem);line-height:.85;font-variation-settings:'wdth' 150,'wght' 900}
+.repel .word{display:inline-block;white-space:nowrap;margin-right:.25em}
+.repel .l{display:inline-block;will-change:transform}
+.mail{display:inline-block;margin-top:2.5rem;font-size:clamp(1.2rem,3vw,2.4rem);color:var(--paper);font-variation-settings:'wdth' 110,'wght' 600;overflow-wrap:anywhere}
+.contact p{margin-top:1rem;color:var(--paper)}
+.contact footer{margin-top:5rem;font-size:.85rem;color:var(--paper);opacity:.7}
+
+/* ---------- small screens ---------- */
+@media (max-width:760px){
+  .grid{grid-template-columns:1fr}
+  .tile{grid-column:auto;transform:none;aspect-ratio:4/3}
+  .dull{font-size:11px}
+  .track li{grid-template-columns:1fr;gap:.2rem}
+}
+
+/* ---------- people who prefer less motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .vivid{clip-path:none}
+  .dull,.hint{display:none}
+  .manifesto{height:auto}
+  .manifesto .sticky{position:static;height:auto;padding:8rem 7vw}
+  .lede .w{color:var(--memo)}
+  .track::before{transform:none}
+  .cursor{display:none!important}
+  .intro-line .iw,.intro-line .dot{opacity:1;transform:none;filter:none}
+  body{cursor:auto!important} a,button{cursor:pointer!important}
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO: edit the opening line in the "INTRO WORDS" section of the script -->
+<div class="intro" id="intro">
+  <p class="intro-line" id="intro-line"></p>
+  <button class="intro-skip" id="intro-skip">Skip intro</button>
+</div>
+
+<div class="cursor" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Main">
+  <a class="home" href="#top">Bee</a>
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="dull" id="dull" aria-hidden="true"></div>
+    <div class="vivid" id="vivid">
+      <h1 class="name"><span>Lloyd</span><span class="nick">‘Bee’</span><span>Vitols</span></h1>
+      <p class="tagline">Interesting marketing for uninteresting things.</p>
+      <p class="subline">Twenty years of making the mundane worth a second look. Readers have been known to finish.</p>
+      <svg class="doodle" style="right:8vw;top:18%;width:14vw;min-width:90px" viewBox="0 0 100 100"><path d="M50 5 L61 39 L97 39 L68 60 L79 95 L50 73 L21 95 L32 60 L3 39 L39 39Z" fill="var(--paper)"/></svg>
+      <svg class="doodle" style="right:18vw;bottom:14%;width:22vw;min-width:130px" viewBox="0 0 200 60"><path d="M5 30 Q 30 0 55 30 T 105 30 T 155 30 T 195 30" fill="none" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/></svg>
+      <svg class="doodle" style="right:4vw;bottom:32%;width:8vw;min-width:60px" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--paper)" stroke-width="8" stroke-dasharray="14 10"/></svg>
+    </div>
+    <p class="hint" id="hint">Move your mouse over the small print. Click to flood it.</p>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto" id="about">
+    <div class="sticky">
+      <p class="lede" id="lede">Some subjects are just boring. Regulation. Accreditation. Terms and conditions. I make them the thing people stop scrolling for, with *animation, *comic *strips, *songs and one very patient *owl. Give me the dullest brief in the building. It's usually the best one.</p>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <header class="work-head">
+      <h2 class="section-title">Work people actually finished reading</h2>
+      <p>Campaigns and ideas first. Hover to poke them, click for the story.</p>
+    </header>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- CAREER -->
+  <section class="career" id="career">
+    <h2 class="section-title">Twenty years, give or take</h2>
+    <ol class="track" id="track"></ol>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <h2 class="repel" id="repel">Say hello</h2>
+    <!-- EDIT: your real email address, in both places on the next line -->
+    <a class="mail" href="mailto:hello@lloydvitols.co.uk">hello@lloydvitols.co.uk</a>
+    <!-- EDIT: paste your LinkedIn address between the quote marks -->
+    <p>Or find me on <a href="https://www.linkedin.com/">LinkedIn</a>.</p>
+    <footer>© <span id="year"></span> Lloyd Vitols. Hand-built, slightly over-engineered.</footer>
+  </section>
+
+</main>
+
+<dialog id="case" aria-labelledby="case-title">
+  <button class="close" id="close" aria-label="Close">×</button>
+  <p class="case-tag" id="case-tag"></p>
+  <h3 id="case-title"></h3>
+  <p class="case-line" id="case-line"></p>
+  <span class="case-num" id="case-num"></span>
+  <div class="case-media" id="case-media"></div>
+  <h4>The brief</h4><p id="case-brief"></p>
+  <h4>The idea</h4><p id="case-idea"></p>
+  <h4>What happened</h4><p id="case-result"></p>
+</dialog>
+
+<script>
+/* =====================================================================
+   EDIT YOUR WORK HERE
+   Each project sits between { and }. Change the words inside the quotes.
+   line:    one plain sentence saying what it is.
+   numbers: your proof, as before → after (e.g. "2k → 20k views").
+            This shows on the tile, so make it your strongest number.
+   image: put a picture's file name here (e.g. "owl.jpg") to replace the
+          drawn preview. Upload the picture alongside this file.
+   video: put a short muted clip's file name here (e.g. "owl.mp4") and it
+          plays when someone hovers over the tile.
+   ===================================================================== */
+const WORK = [
+  {
+    art: "owl", title: "Dexy Too", tag: "Mascot and animation",
+    line: "An owl who makes compliance rules worth watching.",
+    numbers: "[Before] → [after], e.g. 2k → 20k views",
+    image: "", video: "",
+    brief: "Explain dense compliance rules to an audience who would rather do literally anything else.",
+    idea: "Dexy Too, an owl mascot built on an AI-assisted image and animation pipeline, so new explainers could be turned round fast without losing character.",
+    result: "[Add a result here: a number, a quote, or what changed.]",
+    span: 4, ar: "16/10", bg: "var(--paper)", rot: -1
+  },
+  {
+    art: "comic", title: "Small print, three panels", tag: "Comic strip series",
+    line: "Regulatory updates rewritten as comic strips. Same rules, more punchlines.",
+    numbers: "[Before] → [after]",
+    image: "", video: "",
+    brief: "Regulatory updates that were accurate, important and completely unread.",
+    idea: "Swap the paragraph for a comic strip: three panels, one rule, one punchline.",
+    result: "[Add a result here.]",
+    span: 2, ar: "3/4", bg: "var(--ink)", rot: 1.5
+  },
+  {
+    art: "song", title: "An advert you can hum", tag: "Song-based campaign",
+    line: "A jingle that did the explaining, so the brochure didn't have to.",
+    numbers: "[Before] → [after]",
+    image: "", video: "",
+    brief: "[What was the problem? Who needed to remember what?]",
+    idea: "[Describe the song idea and how it carried the message.]",
+    result: "[Add a result here.]",
+    span: 2, ar: "3/4", bg: "var(--paper)", rot: -1.5
+  },
+  {
+    art: "brand", title: "An 18-year-old brand, rebuilt", tag: "Visual identity overhaul",
+    line: "A full visual overhaul for an accreditation body that looked older than it was.",
+    numbers: "[Before] → [after]",
+    image: "", video: "",
+    brief: "An established accreditation body whose look hadn't kept up with its reputation.",
+    idea: "A full visual overhaul led from my first months in the role, from identity to every template.",
+    result: "[Add a result here.]",
+    span: 4, ar: "16/10", bg: "var(--ink)", rot: .8
+  },
+  {
+    art: "stamp", title: "Diligence Hub launch", tag: "Campaign design",
+    line: "Due diligence software, launched with the energy of something people actually want.",
+    numbers: "[Before] → [after]",
+    image: "", video: "",
+    brief: "[What was Diligence Hub launching, and to whom?]",
+    idea: "[Describe the campaign idea and the design system behind it.]",
+    result: "[Add a result here.]",
+    span: 3, ar: "4/3", bg: "var(--accent)", rot: -.6
+  },
+  {
+    art: "stage", title: "The annual Forum", tag: "Event creative",
+    line: "An industry conference with the look of an event people clear their diary for.",
+    numbers: "[Before] → [after]",
+    image: "", video: "",
+    brief: "An annual industry forum that needed to look and feel like the event of the year.",
+    idea: "Every asset, from stage screens to signage, built as one joined-up visual world.",
+    result: "[Add a result here.]",
+    span: 3, ar: "4/3", bg: "var(--memo)", rot: 1
+  }
+];
+
+/* EDIT YOUR CAREER HERE (oldest first) */
+const CAREER = [
+  { yr: "2013", role: "Social Media Manager", org: "eGreen Studios" },
+  { yr: "2014", role: "Marketing Manager", org: "The Manor, Quorn" },
+  { yr: "2016", role: "Founder and owner", org: "Pink Frog Digital. Ran my own agency for six years." },
+  { yr: "2020", role: "Head of Digital Marketing", org: "Salt Technologies, Reading" },
+  { yr: "2022", role: "Digital Marketing Manager", org: "FCSA. Led a full visual overhaul on arrival." },
+  { yr: "2024", role: "Marketing Manager", org: "FCSA. Sole marketing lead with full sign-off, budget and campaign ownership." }
+];
+
+/* ===================== Nothing below needs editing ===================== */
+
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+let mouseX = -9999, mouseY = -9999;
+addEventListener('pointermove', e => { mouseX = e.clientX; mouseY = e.clientY; }, { passive: true });
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---- the boring document ---- */
+const clauses = [
+  ["1. Definitions", "In this Agreement, “Content” means any material the Reader is reasonably expected to read, and “Reader” means any person who will, in all likelihood, not read it."],
+  ["2. Scope", "The Marketer shall take information of a dry, technical or regulatory nature and render it, so far as is reasonably practicable, interesting."],
+  ["3. Owls", "Nothing in this Agreement shall prevent the use of an owl, whether animated or otherwise, for explanatory purposes."],
+  ["4. Comic strips", "Where a paragraph exceeds four hundred words, the Marketer may, at their sole discretion, replace it with three panels and a punchline."],
+  ["5. Songs", "The Client acknowledges that a jingle may become lodged in the heads of Readers for a period not exceeding the remainder of their natural lives."],
+  ["6. Leadership", "The Marketer shall lead teams, agencies, budgets and boards with the same care, and noticeably fewer puns."],
+  ["7. Experience", "The Marketer warrants approximately twenty (20) years of experience across graphic design, video production, social media and marketing management."],
+  ["8. Less bad", "Each party shall use reasonable endeavours to make it less bad."],
+  ["9. Hidden clauses", "Readers who have got this far are advised to move their cursor, as the rest of this page is considerably more interesting."],
+  ["10. Governing law", "This Agreement is governed by the laws of England and Wales and by the general principle that nobody enjoys small print."]
+];
+const dull = document.getElementById('dull');
+let doc = '<p class="doc-title">Standard terms of engagement: Lloyd Vitols, marketing (rev. 20)</p>';
+for (let i = 0; i < 4; i++) clauses.forEach(([h, t]) => { doc += `<p><b>${h}.</b> ${t}</p>`; });
+dull.innerHTML = doc;
+
+/* ---- hero spotlight ---- */
+const hero = document.getElementById('hero');
+const vivid = document.getElementById('vivid');
+if (!finePointer) document.getElementById('hint').textContent = 'Drag across the small print, or tap to flood it.';
+let hx = 0, hy = 0, tx = 0, ty = 0, r = 0, lastMove = 0, flooded = false;
+function heroSize() { return { w: hero.clientWidth, h: hero.clientHeight }; }
+(function initHero() { const { w, h } = heroSize(); hx = tx = w * .3; hy = ty = h * .5; })();
+hero.addEventListener('pointermove', e => {
+  const b = hero.getBoundingClientRect();
+  tx = e.clientX - b.left; ty = e.clientY - b.top; lastMove = performance.now();
+});
+hero.addEventListener('click', () => {
+  flooded = !flooded;
+  document.getElementById('hint').textContent = flooded ? 'Click again to put the small print back.' : (finePointer ? 'Move your mouse over the small print. Click to flood it.' : 'Drag across the small print, or tap to flood it.');
+});
+
+function heroFrame(t) {
+  const { w, h } = heroSize();
+  if (!flooded && performance.now() - lastMove > 2500) {
+    tx = w * .45 + Math.sin(t / 1900) * w * .3;
+    ty = h * .5 + Math.sin(t / 1300) * h * .22;
+  }
+  const dx = tx - hx, dy = ty - hy;
+  hx += dx * .12; hy += dy * .12;
+  const speed = Math.min(Math.hypot(dx, dy), 300);
+  const base = Math.max(Math.min(w, h) * .24, 110);
+  const target = flooded ? Math.hypot(w, h) : base + speed * .3;
+  r += (target - r) * (flooded ? .06 : .1);
+  vivid.style.setProperty('--x', hx + 'px');
+  vivid.style.setProperty('--y', hy + 'px');
+  vivid.style.setProperty('--r', r + 'px');
+  vivid.style.setProperty('--wd', (55 + (hx / w) * 95).toFixed(1));
+  vivid.style.setProperty('--wg', (350 + (hy / h) * 550).toFixed(0));
+}
+
+/* ---- manifesto words ---- */
+const lede = document.getElementById('lede');
+lede.innerHTML = lede.textContent.trim().split(/\s+/).map(word => {
+  if (word.startsWith('*')) return `<span class="w hot" >${word.slice(1)}</span>`;
+  return `<span class="w">${word}</span>`;
+}).join(' ');
+const words = [...lede.querySelectorAll('.w')];
+const manifesto = document.getElementById('about');
+function manifestoFrame() {
+  const rect = manifesto.getBoundingClientRect();
+  const p = Math.min(Math.max(-rect.top / (rect.height - innerHeight), 0), 1);
+  const lit = Math.ceil(p * 1.15 * words.length);
+  words.forEach((w, i) => w.classList.toggle('lit', i < lit));
+}
+
+/* ---- work tiles ---- */
+const art = {
+  owl: `<svg class="owl" viewBox="0 0 200 200" aria-hidden="true">
+      <path d="M40 60 L55 20 L80 50 Z M160 60 L145 20 L120 50 Z" fill="var(--ink)"/>
+      <ellipse cx="100" cy="115" rx="75" ry="72" fill="var(--ink)"/>
+      <ellipse cx="100" cy="95" rx="62" ry="45" fill="var(--memo)"/>
+      <circle cx="72" cy="95" r="24" fill="#fff"/><circle cx="128" cy="95" r="24" fill="#fff"/>
+      <circle class="pupil" data-cx="72" data-cy="95" cx="72" cy="95" r="10" fill="var(--ink)"/>
+      <circle class="pupil" data-cx="128" data-cy="95" cx="128" cy="95" r="10" fill="var(--ink)"/>
+      <rect class="lid" x="46" y="69" width="52" height="52" fill="var(--memo)"/>
+      <rect class="lid" x="102" y="69" width="52" height="52" fill="var(--memo)"/>
+      <path d="M92 118 L108 118 L100 134 Z" fill="var(--accent)"/>
+      <path d="M60 150 Q100 175 140 150" fill="none" stroke="var(--memo)" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+    </svg>`,
+  comic: `<div class="comic" aria-hidden="true"><div class="panel"><span class="bubble">Section 4.2, sub-clause (b)…</span></div><div class="panel"><span class="bubble">Zzz</span></div><div class="panel"><span class="bubble">Wait, there's an owl?</span></div></div>`,
+  song: `<div class="eq" aria-hidden="true">${[70,40,90,55,100,35,80,60,95,45,75,50].map((h,i)=>`<span style="--h:${h}%;--d:-${(i*.13).toFixed(2)}s"></span>`).join('')}</div>`,
+  brand: `<div class="shapes" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>`,
+  stamp: `<svg class="stamp" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+      <circle cx="100" cy="100" r="95" fill="none" stroke="var(--paper)" stroke-width="4"/>
+      <text font-family="Anybody" font-weight="800" font-size="19" fill="var(--paper)" letter-spacing="3"><textPath href="#ring">NOW WITH ADDED DILIGENCE • NOW WITH ADDED DILIGENCE •</textPath></text>
+      <path d="M70 102 L92 124 L134 78" fill="none" stroke="var(--paper)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  stage: `<div class="stage" aria-hidden="true"><div class="spot a"></div><div class="spot b"></div><div class="floor"></div></div>`
+};
+
+const grid = document.getElementById('grid');
+WORK.forEach((item, i) => {
+  const tile = document.createElement('button');
+  tile.className = 'tile';
+  tile.style.cssText = `--span:${item.span||3};--ar:${item.ar||'4/3'};--bg:${item.bg||'var(--paper)'};--rot:${item.rot||0}deg;${item.pill?`--pill:${item.pill};`:''}${item.pilltext?`--pilltext:${item.pilltext};`:''}${item.numc?`--numc:${item.numc};`:''}`;
+  tile.setAttribute('aria-label', `${item.title}. ${item.tag}. Open the story.`);
+  let inner = item.image ? `<img class="img" src="${item.image}" alt="">` : `<div class="art">${art[item.art] || ''}</div>`;
+  if (item.video) inner += `<video muted loop playsinline preload="none" src="${item.video}"></video>`;
+  inner += `<span class="label"><small>${item.tag}</small><h3>${item.title}</h3>${item.numbers?`<span class="num">${item.numbers}</span>`:""}</span>`;
+  tile.innerHTML = inner;
+  grid.appendChild(tile);
+
+  const video = tile.querySelector('video');
+  tile.addEventListener('pointerenter', () => { if (video) { video.play().catch(() => {}); tile.classList.add('playing'); } });
+  tile.addEventListener('pointerleave', () => {
+    tile.style.transform = '';
+    if (video) { video.pause(); tile.classList.remove('playing'); }
+  });
+  tile.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || reduceMotion || innerWidth <= 760) return;
+    const b = tile.getBoundingClientRect();
+    const px = (e.clientX - b.left) / b.width, py = (e.clientY - b.top) / b.height;
+    tile.style.transform = `perspective(900px) rotateX(${((.5 - py) * 12).toFixed(2)}deg) rotateY(${((px - .5) * 14).toFixed(2)}deg) scale(1.03)`;
+    tile.style.setProperty('--gx', (px * 100) + '%');
+    tile.style.setProperty('--gy', (py * 100) + '%');
+  });
+  tile.addEventListener('click', () => openCase(item));
+});
+
+/* owl eyes follow the cursor */
+const pupils = [...document.querySelectorAll('.pupil')];
+function owlFrame() {
+  pupils.forEach(p => {
+    const svg = p.ownerSVGElement, b = svg.getBoundingClientRect();
+    const s = b.width / 200;
+    const cx = +p.dataset.cx, cy = +p.dataset.cy;
+    const ex = b.left + cx * s, ey = b.top + cy * s;
+    const a = Math.atan2(mouseY - ey, mouseX - ex);
+    const d = Math.min(Math.hypot(mouseX - ex, mouseY - ey) / 25, 11);
+    p.setAttribute('cx', (cx + Math.cos(a) * d).toFixed(1));
+    p.setAttribute('cy', (cy + Math.sin(a) * d).toFixed(1));
+  });
+}
+
+/* case study pop-up */
+const dialog = document.getElementById('case');
+function openCase(item) {
+  document.getElementById('case-tag').textContent = item.tag;
+  document.getElementById('case-title').textContent = item.title;
+  document.getElementById('case-line').textContent = item.line || '';
+  const num = document.getElementById('case-num'); num.textContent = item.numbers || ''; num.hidden = !item.numbers;
+  document.getElementById('case-brief').textContent = item.brief;
+  document.getElementById('case-idea').textContent = item.idea;
+  document.getElementById('case-result').textContent = item.result;
+  const media = document.getElementById('case-media');
+  media.innerHTML = item.video ? `<video src="${item.video}" controls playsinline></video>` : item.image ? `<img src="${item.image}" alt="">` : '';
+  dialog.showModal();
+}
+document.getElementById('close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+dialog.addEventListener('close', () => { const v = dialog.querySelector('video'); if (v) v.pause(); });
+
+/* ---- career timeline ---- */
+const track = document.getElementById('track');
+track.innerHTML = CAREER.map(c => `<li><span class="yr">${c.yr}</span><div><h3>${c.role}</h3><p>${c.org}</p></div></li>`).join('');
+const stops = [...track.children];
+function careerFrame() {
+  const b = track.getBoundingClientRect();
+  const p = Math.min(Math.max((innerHeight * .7 - b.top) / b.height, 0), 1);
+  track.style.setProperty('--p', p.toFixed(3));
+  stops.forEach(li => li.classList.toggle('on', li.getBoundingClientRect().top < innerHeight * .7));
+}
+
+/* ---- letters that run away from the cursor ---- */
+const repel = document.getElementById('repel');
+repel.setAttribute('aria-label', repel.textContent);
+repel.innerHTML = repel.textContent.split(' ').map(w => `<span class="word" aria-hidden="true">${[...w].map(ch => `<span class="l">${ch}</span>`).join('')}</span>`).join(' ');
+const letters = [...repel.querySelectorAll('.l')].map(el => ({ el, x: 0, y: 0 }));
+function repelFrame() {
+  letters.forEach(L => {
+    const b = L.el.getBoundingClientRect();
+    const cx = b.left + b.width / 2 - L.x, cy = b.top + b.height / 2 - L.y;
+    const dx = cx - mouseX, dy = cy - mouseY, d = Math.hypot(dx, dy) || 1, R = 220;
+    let gx = 0, gy = 0;
+    if (d < R) { const f = (1 - d / R) * 90; gx = dx / d * f; gy = dy / d * f; }
+    L.x += (gx - L.x) * .15; L.y += (gy - L.y) * .15;
+    L.el.style.transform = `translate(${L.x.toFixed(1)}px,${L.y.toFixed(1)}px) rotate(${(L.x * .3).toFixed(1)}deg)`;
+  });
+}
+
+/* ---- custom cursor ---- */
+const cursor = document.querySelector('.cursor');
+let cx = 0, cy = 0;
+document.addEventListener('pointerover', e => cursor.classList.toggle('big', !!e.target.closest('a,button,.tile')));
+function cursorFrame() {
+  cx += (mouseX - cx) * .25; cy += (mouseY - cy) * .25;
+  cursor.style.transform = `translate(${cx}px,${cy}px)`;
+}
+
+/* ---- one loop runs everything ---- */
+function inView(el) { const b = el.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; }
+function loop(t) {
+  if (inView(hero)) heroFrame(t);
+  if (inView(manifesto)) manifestoFrame();
+  if (inView(grid)) owlFrame();
+  if (inView(track)) careerFrame();
+  if (finePointer && inView(repel)) repelFrame();
+  if (finePointer) cursorFrame();
+  requestAnimationFrame(loop);
+}
+if (reduceMotion) {
+  words.forEach(w => w.classList.add('lit'));
+  stops.forEach(li => li.classList.add('on'));
+} else {
+  requestAnimationFrame(loop);
+}
+
+/* ---- INTRO WORDS ----
+   Each line is: [the words, when they appear in milliseconds (1000 = 1 second)].
+   "key" gives the words the highlighter treatment. Put "BREAK" to start a new line. */
+const INTRO = [
+  ["What", 0], ["if", 130], ["I", 260], ["told", 390], ["you,", 520],
+  ["BREAK"],
+  ["creative marketers", 1150, "key"],
+  ["exist", 1650]
+];
+const DOTS_AT = [1950, 2150, 2350];   /* the three dots of "exist..." */
+const OPEN_AT = 3000;                 /* when the page is revealed */
+
+(function intro() {
+  const box = document.getElementById('intro');
+  const line = document.getElementById('intro-line');
+  document.documentElement.classList.add('intro-on');
+  line.innerHTML = INTRO.map(([w, t, k]) => w === 'BREAK' ? '<span class="br"></span>'
+      : `<span class="iw${k ? ' ' + k : ''}" style="animation-delay:${t}ms">${w}</span>`).join('')
+    .replace(/<\/span>$/, DOTS_AT.map(t => `<span class="dot" style="animation-delay:${t}ms">.</span>`).join('') + '</span>');
+  let done = false;
+  function finish() { box.remove(); document.documentElement.classList.remove('intro-on'); }
+  function open() {
+    if (done) return; done = true;
+    if (reduceMotion) return finish();
+    const ox = mouseX > 0 ? mouseX : innerWidth / 2, oy = mouseY > 0 ? mouseY : innerHeight / 2;
+    box.style.setProperty('--mx', ox + 'px'); box.style.setProperty('--my', oy + 'px');
+    const max = Math.hypot(Math.max(ox, innerWidth - ox), Math.max(oy, innerHeight - oy)) + 20;
+    const start = performance.now();
+    (function step(now) {
+      const k = Math.min((now - start) / 750, 1);
+      const e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      box.style.setProperty('--hole', (e * max) + 'px');
+      k < 1 ? requestAnimationFrame(step) : finish();
+    })(start);
+  }
+  setTimeout(open, reduceMotion ? 1800 : OPEN_AT);
+  box.addEventListener('click', open);
+  addEventListener('keydown', open, { once: true });
+})();
+</script>
+</body>
+</html>
