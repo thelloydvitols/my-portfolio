@@ -256,10 +256,12 @@ dialog p{max-width:60ch}
 .signed .sig{display:block;width:fit-content;min-width:14rem;margin-bottom:.5rem;padding:0 1rem .2rem 0;border-bottom:1px solid #7A7368;font-family:'Caveat',cursive;font-size:2.6rem;line-height:1;letter-spacing:0;text-transform:none;color:var(--paper)}
 
 /* ---------- early arrest: sticky tab + slide-out panel ---------- */
-.arrest-tab{position:fixed;right:0;top:50%;z-index:40;transform:translate(100%,-50%) rotate(180deg);writing-mode:vertical-rl;display:flex;gap:.6rem;align-items:center;border:0;padding:1.2rem .7rem;background:var(--accent-grad);color:var(--paper);font-family:'Courier Prime',ui-monospace,monospace;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;box-shadow:-4px 0 18px rgba(0,0,0,.3);transition:transform .35s cubic-bezier(.2,.8,.3,1),padding .2s}
+.arrest-tab{position:fixed;right:0;top:50%;z-index:40;transform:translate(100%,-50%) rotate(180deg);writing-mode:vertical-rl;display:flex;gap:.6rem;align-items:center;border:2px solid var(--paper);border-right:0;padding:1.8rem 1.05rem;background:var(--accent-grad);color:var(--paper);font-family:'Courier Prime',ui-monospace,monospace;font-size:1rem;letter-spacing:.16em;text-transform:uppercase;box-shadow:-6px 0 28px rgba(0,0,0,.45),0 0 0 4px rgba(161,29,29,.25);transition:transform .35s cubic-bezier(.2,.8,.3,1),padding .2s}
 .arrest-tab b{font-weight:700}
-.arrest-tab.show{transform:translate(0,-50%) rotate(180deg)}
-.arrest-tab:hover,.arrest-tab:focus-visible{padding-right:1rem}
+.arrest-tab.show{transform:translate(0,-50%) rotate(180deg);animation:nudge 7s ease-in-out 1.5s infinite}
+/* every few seconds it leans out a little, to catch the eye */
+@keyframes nudge{0%,88%,100%{translate:0 0}92%{translate:-10px 0}96%{translate:-3px 0}}
+.arrest-tab:hover,.arrest-tab:focus-visible{padding-right:1.5rem;animation:none}
 .offcanvas{margin:0 0 0 auto;width:min(28rem,92vw);height:100%;max-height:100%;border:0;border-left:3px solid var(--accent);background:var(--ink);color:var(--paper);padding:5rem 2.2rem 2.5rem;box-shadow:-20px 0 60px rgba(0,0,0,.5);display:none;flex-direction:column}
 .offcanvas[open]{display:flex;animation:slidein .4s cubic-bezier(.2,.8,.3,1)}
 @keyframes slidein{from{transform:translateX(100%)}}
@@ -274,9 +276,10 @@ dialog p{max-width:60ch}
 .keep-reading{margin-top:auto;padding-top:2rem;background:none;border:0;color:var(--memo);opacity:.7;font-family:'Courier Prime',ui-monospace,monospace;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:underline;text-underline-offset:.3em}
 .keep-reading:hover{opacity:1}
 @media (max-width:760px){
-  .arrest-tab{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 1rem);right:1rem;writing-mode:horizontal-tb;transform:translateY(200%);padding:.8rem 1.1rem;border-radius:999px;font-size:.72rem}
-  .arrest-tab.show{transform:none}
-  .arrest-tab:hover{padding-right:1.1rem}
+  .arrest-tab{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 1rem);right:1rem;writing-mode:horizontal-tb;transform:translateY(200%);padding:1rem 1.4rem;border:2px solid var(--paper);border-radius:999px;font-size:.82rem;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 4px rgba(161,29,29,.25)}
+  .arrest-tab.show{transform:none;animation:nudge-up 7s ease-in-out 1.5s infinite}
+  .arrest-tab:hover{padding-right:1.4rem}
+  @keyframes nudge-up{0%,88%,100%{translate:0 0}92%{translate:0 -8px}96%{translate:0 -2px}}
 }
 
 /* ---------- contact: the verdict ---------- */
