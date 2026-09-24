@@ -273,11 +273,13 @@ dialog p{max-width:60ch}
 .arrest-box{align-self:flex-end;margin-top:3rem}
 .arrest-box{text-align:right;padding-bottom:.3rem}
 .arrest-box .arrest{margin-top:0}
-/* contact details and copyright in dark grey; links turn white under the cursor */
-.contact .arrest-box,.contact .arrest-box p,.contact .mail,.contact footer{color:#221D18}
-.contact footer{opacity:.85}
+/* contact details in white (links turn dark grey under the cursor); case label and copyright in dark grey */
+.contact .arrest-box,.contact .arrest-box p,.contact .mail{color:#fff}
+.contact .eyebrow{color:#221D18;opacity:1}
+.contact .eyebrow::before{background:#221D18}
+.contact footer{font-weight:700}
 .contact a{transition:color .2s,text-decoration-color .2s}
-.contact a:hover,.contact a:focus-visible{color:#fff;text-decoration-color:#fff}
+.contact a:hover,.contact a:focus-visible{color:#221D18;text-decoration-color:#221D18}
 .contact footer{margin-top:6rem;text-align:center;font-family:'Courier Prime',ui-monospace,monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#221D18;opacity:.85}
 
 /* ---------- small screens ---------- */
