@@ -201,7 +201,7 @@ dialog p{max-width:60ch}
 .scene{background:var(--ink);color:var(--paper);padding:8rem 5vw}
 .scene .eyebrow{color:var(--memo);opacity:.8}
 .scene .work-note{margin-top:1.2rem;color:var(--memo);opacity:.8}
-.polaroids{display:flex;flex-wrap:wrap;justify-content:center;gap:2rem clamp(1.5rem,3vw,3rem);max-width:62rem;margin:4rem auto 0;padding-top:1rem}
+.polaroids{display:flex;flex-wrap:wrap;justify-content:center;gap:2rem clamp(1.5rem,3vw,3rem);max-width:78rem;margin:4rem auto 0;padding-top:1rem}
 .polaroid{position:relative;width:min(16rem,40vw);transform:translate(var(--dx,0px),var(--dy,0px)) rotate(calc(var(--tilt) + var(--dr,0deg)));transition:transform .45s cubic-bezier(.2,.8,.3,1)}
 .polaroid:nth-child(even){margin-top:2rem}
 .polaroid:hover,.polaroid:focus-within{z-index:2}
@@ -325,7 +325,7 @@ dialog p{max-width:60ch}
 .contact .arrest-box .mail{margin-top:.6rem;font-family:'Caveat',cursive;font-weight:600;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.05;white-space:nowrap;overflow-wrap:normal;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
 .contact .arrest-box p.alt{margin-top:.8rem;font-family:'Caveat',cursive;font-weight:600;font-size:1.45rem;line-height:1.2}
 .contact .arrest-box a:hover,.contact .arrest-box a:focus-visible{color:var(--accent);text-decoration-color:var(--accent)}
-.contact .eyebrow{color:#221D18;opacity:1}
+.contact .eyebrow{color:#221D18;opacity:1;font-weight:700}
 .contact .eyebrow::before{background:#221D18}
 .contact footer{font-weight:700}
 .contact a{transition:color .2s,text-decoration-color .2s}
@@ -614,7 +614,9 @@ const POLAROIDS = [
   { caption: "The expo stand", count: 7, images: [] },
   { caption: "The merch", count: 7, images: [] },
   { caption: "The rebrand", count: 1, images: [] },
-  { caption: "On set", count: 3, images: [] }
+  { caption: "On set", count: 3, images: [] },
+  { caption: "Album six", count: null, images: [] },
+  { caption: "Album seven", count: null, images: [] }
 ];
 
 /* EDIT YOUR TESTIMONIALS HERE
@@ -879,7 +881,7 @@ cards.forEach(card => card.addEventListener('click', () => {
 
 /* ---- charge sheet ---- */
 const polaroidBox = document.getElementById('polaroids');
-const countRef = p => `Re: count ${String(p.count).padStart(2, '0')}`;
+const countRef = p => p.count ? `Re: count ${String(p.count).padStart(2, '0')}` : 'Awaiting a count';
 // An empty album shows three "photo pending" frames so the arrows still make sense.
 const album = p => p.images.length ? p.images : [null, null, null];
 const shot = (src, big) => src ? `<img src="${src}" alt="">` : big ? '<div class="pending-big">Photo pending</div>' : '<span>Photo pending</span>';
@@ -887,7 +889,7 @@ const albumAt = POLAROIDS.map(() => 0);
 
 polaroidBox.innerHTML = POLAROIDS.map((p, i) => {
   const n = album(p).length;
-  return `<div class="polaroid" style="--tilt:${[-3, 2.5, -1.5, 3, -2][i % 5]}deg">`
+  return `<div class="polaroid" style="--tilt:${[-3, 2.5, -1.5, 3, -2, 2, -2.5][i % 7]}deg">`
     + (n > 1 ? '<span class="stack s1"></span><span class="stack s2"></span>' : '')
     + `<div class="frame"><button class="snap" aria-label="Open ${p.caption} photos">${shot(album(p)[0])}</button>`
     + `<div class="cap"><span class="cap-title">${p.caption}</span>`
