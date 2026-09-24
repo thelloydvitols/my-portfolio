@@ -530,35 +530,12 @@ const statements = [
   "I only meant to skim it. Next thing I knew it was forty minutes later and I was reading the footnotes.",
   "It was a compliance update. I don't read compliance updates. I read this one twice.",
   "I've never forwarded an email voluntarily. I forwarded this one to my [[mum]].",
-  "I was scrolling like always. Then I stopped. I don't remember deciding to stop.",
-  "My team asked what it was about. I told them the whole thing, word for word. Nobody asked me to stop.",
-  "There was a video. I watched it with the sound on. In the office.",
-  "They told me it was about [[regulatory frameworks]]. Nobody tells you it's going to be good.",
   "I went looking for the unsubscribe link. I stayed for the ending.",
-  "It was the dullest subject in the building. That's what makes it so hard to explain.",
   "I laughed at a policy document. Out loud. On a train.",
-  "I remember the headline. I remember the second line. After that it's a blur until the last full stop.",
   "Our numbers did something they've never done. The [[board]] wants to know who's responsible.",
   "I read the small print. On purpose. I'd like that on the record.",
-  "No comment. [[No comment.]] Fine, one comment: it was brilliant.",
-  "I shared it before I'd finished it. Then I went back and finished it.",
   "Witness declined to give a statement, as they were still reading."
 ];
-/* Witness photos: silhouettes in period hats, cycled through the statements. */
-const SIL = '#1A1510';
-const body = (hr = 0) => `<path d="M8 100 Q12 74 50 71 Q88 74 92 100Z"/><path d="M50 71 L38 100 M50 71 L62 100" stroke="#3A3228" stroke-width="2.5" fill="none"/><rect x="43" y="58" width="14" height="16"/><ellipse cx="50" cy="47" rx="${15 + hr}" ry="18"/>`;
-const HATS = [
-  /* fedora */  body() + '<ellipse cx="50" cy="33" rx="29" ry="5"/><path d="M35 34 Q35 16 50 15 Q65 16 65 34Z"/><path d="M42 19 Q50 23 58 19" stroke="#3A3228" stroke-width="2" fill="none"/>',
-  /* cloche */  '<ellipse cx="50" cy="56" rx="19" ry="12"/>' + body(1) + '<path d="M30 46 Q29 20 50 19 Q71 20 70 46 Q61 40 50 40 Q39 40 30 46Z"/>',
-  /* bowler */  body() + '<ellipse cx="50" cy="34" rx="23" ry="4"/><path d="M36 35 A14 16 0 0 1 64 35Z"/>',
-  /* flat cap */body() + '<path d="M34 37 Q34 23 50 23 Q67 23 70 32 L80 37 Q60 40 34 37Z"/>',
-  /* pillbox */ '<ellipse cx="50" cy="50" rx="21" ry="23"/>' + body(1) + '<rect x="46" y="23" width="22" height="9" rx="2" transform="rotate(-10 57 27)"/>',
-  /* trilby */  body() + '<g transform="rotate(-9 50 30)"><ellipse cx="50" cy="33" rx="24" ry="4.5"/><path d="M36 34 Q37 17 50 17 Q63 17 64 34Z"/></g>',
-  /* wide brim */'<ellipse cx="50" cy="54" rx="20" ry="14"/>' + body(1) + '<ellipse cx="50" cy="32" rx="36" ry="6"/><path d="M38 33 Q39 21 50 21 Q61 21 62 33Z"/>',
-  /* bare, slicked */ body() + '<path d="M35 44 Q34 27 50 27 Q66 27 65 44 Q60 33 50 33 Q40 33 35 44Z"/>'
-];
-const photo = i => `<svg class="mug" viewBox="0 0 100 100" aria-hidden="true"><g fill="${SIL}"${i % 3 === 1 ? ' transform="translate(100 0) scale(-1 1)"' : ''}>${HATS[i % HATS.length]}</g></svg>`;
-
 const dull = document.getElementById('dull');
 let doc = '<div class="col"><p class="doc-title">Case no. 0017 · Witness statements · Handle with care</p>';
 statements.forEach((t, i) => {
@@ -573,10 +550,11 @@ const SPOTLIGHT = true;
 const hero = document.getElementById('hero');
 document.getElementById('hint').hidden = true;
 if (!SPOTLIGHT) dull.hidden = true;
-// Hold the mouse over the beam to drag it up and down; the statements glide past so
-// every one is reachable. Let go and it stays put, then drifts back after a while.
-let beamX = 0, beamY = null, beamR = 0, beamP = .35, holdP = .35;
-let mx = -1e4, my = -1e4, lastHeld = -1e9;
+// Grab the beam with the mouse and drag it slowly in any direction. The file of
+// statements travels with it, and scrolls as it moves up and down so every one
+// is reachable. Let go and it stays put, then drifts home after a while.
+let beamX = null, beamY = null, beamR = 0, beamP = .35, holdP = .35;
+let mx = -1e4, my = -1e4, lastHeld = -1e9, holding = false;
 hero.addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse') return;
   const b = hero.getBoundingClientRect();
@@ -587,30 +565,36 @@ const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 function heroFrame(t) {
   if (!SPOTLIGHT) return;
   const w = hero.clientWidth, h = hero.clientHeight, narrow = w < 760;
-  const lo = h * .22, hi = h * .82;
+  const top = h * .22, bottom = h * .82;
+  const left = w * .55, right = w - beamR * .45;   // stays on the right, mostly clear of the name
+  const restX = w * (narrow ? .72 : .74) + Math.sin(t / 2600) * w * .015;
   const restY = h * (narrow ? .87 : .5) + Math.sin(t / 1700) * h * .035;
-  if (beamY === null) beamY = restY;
-  const held = !narrow && Math.hypot(mx - beamX, my - beamY) < beamR * .85;
+  if (beamY === null) { beamX = restX; beamY = restY; }
+  // grab when the mouse is over the beam; keep hold until it strays well outside
+  const d = Math.hypot(mx - beamX, my - beamY);
+  holding = !narrow && d < beamR * (holding ? 1.4 : .85);
   const now = performance.now();
-  let wantY, wantP;
-  if (held) {
+  let wantX, wantY, wantP;
+  if (holding) {
     lastHeld = now;
-    wantY = clamp(my, lo, hi);
-    wantP = holdP = (wantY - lo) / (hi - lo);
+    wantX = clamp(mx, left, right);
+    wantY = clamp(my, top, bottom);
+    wantP = holdP = (wantY - top) / (bottom - top);
   } else if (now - lastHeld < 4000) {
-    wantY = beamY; wantP = holdP;           // let go: stay where it was left
+    wantX = beamX; wantY = beamY; wantP = holdP;   // let go: stay where it was left
   } else {
-    wantY = restY; wantP = .35;             // then drift home and bob again
+    wantX = restX; wantY = restY; wantP = .35;     // then drift home and bob again
   }
-  const ease = held ? .035 : .015;
+  const ease = holding ? .018 : .012;
+  beamX += (wantX - beamX) * ease;
   beamY += (wantY - beamY) * ease;
-  beamP += (wantP - beamP) * .02;
-  beamX = w * (narrow ? .72 : .74) + Math.sin(t / 2600) * w * .015;
+  beamP += (wantP - beamP) * .012;
   beamR = Math.max(Math.min(w, h) * (narrow ? .26 : .3), 120) * (1 + Math.sin(t / 2100) * .03);
   dull.style.setProperty('--x', beamX + 'px');
   dull.style.setProperty('--y', beamY + 'px');
   dull.style.setProperty('--r', beamR + 'px');
   const col = dull.firstElementChild;
+  col.style.left = beamX + 'px';
   col.style.transform = `translate(-50%, ${beamY - beamP * col.offsetHeight}px)`;
 }
 
