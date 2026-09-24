@@ -265,6 +265,20 @@ dialog p{max-width:60ch}
 
 /* ---------- statement of the accused ---------- */
 .statement{background:var(--ink);color:var(--memo);padding:8rem 7vw}
+.statement-body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(16rem,23rem);gap:clamp(2.5rem,6vw,6rem);align-items:center}
+/* suspect profile: a record card with a mugshot */
+.profile{background:var(--paper);color:var(--ink);padding:1rem 1rem 1.3rem;rotate:1.5deg;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.mugshot{position:relative;aspect-ratio:4/5;overflow:hidden;background:#2A241C}
+.mugshot img{width:100%;height:100%;object-fit:cover;display:block}
+.ruler{position:absolute;left:0;top:0;bottom:0;width:2.4rem;display:flex;flex-direction:column;justify-content:space-around;padding:.4rem 0;background:repeating-linear-gradient(0deg,rgba(20,17,14,.55) 0 1px,transparent 1px 12px);border-right:1px solid rgba(20,17,14,.5)}
+.ruler i{font-style:normal;font-family:'Courier Prime',ui-monospace,monospace;font-size:.62rem;font-weight:700;color:#14110E;background:rgba(242,234,214,.85);padding:0 .15rem;width:fit-content}
+.placard{position:absolute;left:18%;right:18%;bottom:3%;background:#14110E;color:#F2EAD6;border:2px solid #F2EAD6;padding:.45rem .5rem .5rem;text-align:center;font-family:'Courier Prime',ui-monospace,monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;line-height:1.4;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.placard b{display:block;font-family:'Anybody',system-ui,sans-serif;font-size:1.5rem;line-height:1.05;letter-spacing:.04em;font-variation-settings:'wdth' 62,'wght' 900}
+.placard span{display:block;opacity:.8}
+.profile-title{margin:1rem 0 .6rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);border-bottom:1px dashed rgba(20,17,14,.35);padding-bottom:.5rem}
+.profile-facts{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.82rem;line-height:1.35}
+.profile-facts dt{font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.68rem;padding-top:.12rem;opacity:.7}
+.profile-facts dd{margin:0}
 .statement .eyebrow{color:var(--memo);opacity:.8}
 .lede{font-size:clamp(1.6rem,3.4vw,3.2rem);line-height:1.12;max-width:20em;font-variation-settings:'wdth' 75,'wght' 700}
 .lede .hot{color:var(--paper);background:var(--accent-grad);padding:0 .12em;text-transform:uppercase;font-variation-settings:'wdth' 62,'wght' 900}
@@ -334,6 +348,8 @@ dialog p{max-width:60ch}
 
 /* ---------- small screens ---------- */
 @media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}
+  .statement-body{grid-template-columns:1fr}
+  .profile{max-width:23rem}
   .career-body{grid-template-columns:1fr}
   .case-map{position:static;max-width:27rem}
   .affidavits{grid-template-columns:1fr;max-width:40rem}
@@ -457,9 +473,33 @@ dialog p{max-width:60ch}
 
   <!-- STATEMENT: the accused's closing words. Put * in front of a word to give it the red highlight. -->
   <section class="statement" id="about">
+    <div class="statement-body">
+    <div class="statement-text">
     <p class="eyebrow">Case no. 0013 · Statement of the accused</p>
     <p class="lede" id="lede">Your honour, I plead guilty. For thirteen years I've taken subjects like regulation, accreditation and terms and conditions, and made people want to read about them. I've used *animation, *comics, *songs and an *owl to do it, and I'd do it all again. Give me your dullest brief and I'll make it *killer.</p>
     <p class="signed"><span class="sig">Lloyd Vitols</span>Lloyd ‘Bee’ Vitols · The accused</p>
+    </div>
+    <!-- SUSPECT PROFILE: edit the details below. Anything in [square brackets] is still to be confirmed. -->
+    <aside class="profile" aria-label="Suspect profile">
+      <figure class="mugshot">
+        <img src="images/lloyd-mugshot.jpg" alt="Lloyd Vitols, photographed mugshot-style for Case 0013">
+        <span class="ruler" aria-hidden="true"><i>6'</i><i>5'6"</i><i>5'</i><i>4'6"</i></span>
+        <figcaption class="placard">Loughborough C.I.D.<b>Case 0013</b><span>L. Vitols · 24.09.26</span></figcaption>
+      </figure>
+      <p class="profile-title">Suspect profile</p>
+      <dl class="profile-facts">
+        <dt>Name</dt><dd>Lloyd Vitols</dd>
+        <dt>Alias</dt><dd>‘Bee’</dd>
+        <dt>Occupation</dt><dd>Marketing Manager, FCSA</dd>
+        <dt>Active</dt><dd>13 years</dd>
+        <dt>Operates from</dt><dd>Loughborough, and remote</dd>
+        <dt>Known for</dt><dd>Making dull, regulated subjects readable</dd>
+        <dt>Distinguishing features</dt><dd>[to be confirmed]</dd>
+        <dt>Off duty</dt><dd>[to be confirmed]</dd>
+        <dt>Lucky number</dt><dd>13</dd>
+      </dl>
+    </aside>
+    </div>
     <div class="next-wrap"><a class="next-btn dark" href="#contact">To the verdict <span aria-hidden="true">↓</span></a></div>
   </section>
 
