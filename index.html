@@ -383,8 +383,10 @@ for (let i = 0; i < 4; i++) clauses.forEach(([h, t]) => { doc += `<p><b>${h}.</b
 dull.innerHTML = doc;
 
 /* ---- hero spotlight ---- */
+const SPOTLIGHT = false; // set to true to bring the roaming spotlight back
 const hero = document.getElementById('hero');
 const vivid = document.getElementById('vivid');
+if (!SPOTLIGHT) { vivid.style.clipPath = 'none'; document.getElementById('hint').hidden = true; }
 if (!finePointer) document.getElementById('hint').textContent = 'Drag across the small print, or tap to flood it.';
 let hx = 0, hy = 0, tx = 0, ty = 0, r = 0, lastMove = 0, flooded = false;
 function heroSize() { return { w: hero.clientWidth, h: hero.clientHeight }; }
@@ -399,6 +401,7 @@ hero.addEventListener('click', () => {
 });
 
 function heroFrame(t) {
+  if (!SPOTLIGHT) return;
   const { w, h } = heroSize();
   if (!flooded && performance.now() - lastMove > 2500) {
     tx = w * .45 + Math.sin(t / 1900) * w * .3;
