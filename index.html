@@ -156,23 +156,40 @@ dialog p{max-width:60ch}
 .plea{font-family:'Courier Prime',ui-monospace,monospace;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;background:var(--accent-grad);color:var(--paper);padding:.3rem .6rem}
 
 .polaroids{display:flex;flex-direction:column;align-items:center;padding-top:1rem}
-.polaroid{display:block;width:100%;max-width:19rem;border:0;font:inherit;text-align:left;background:#F5F1E6;padding:.8rem .8rem 0;box-shadow:0 14px 30px rgba(0,0,0,.45);transform:translate(var(--dx,0px),var(--dy,0px)) rotate(calc(var(--tilt) + var(--dr,0deg)));margin-bottom:1.2rem;transition:transform .45s cubic-bezier(.2,.8,.3,1)}
+.polaroid{position:relative;width:100%;max-width:19rem;margin-bottom:1.6rem;transform:translate(var(--dx,0px),var(--dy,0px)) rotate(calc(var(--tilt) + var(--dr,0deg)));transition:transform .45s cubic-bezier(.2,.8,.3,1)}
 .polaroid:nth-child(even){align-self:flex-end}
 .polaroid:nth-child(odd){align-self:flex-start}
-.polaroid:hover,.polaroid:focus-visible{position:relative;z-index:2}
-.snap{display:grid;aspect-ratio:1;background:#221D17;display:grid;place-items:center;overflow:hidden}
+.polaroid:hover,.polaroid:focus-within{z-index:2}
+/* the rest of the album, peeking out behind */
+.stack{position:absolute;inset:0;background:#EAE4D5;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.stack.s1{transform:rotate(4deg) translate(6px,4px)}
+.stack.s2{transform:rotate(-3.5deg) translate(-5px,6px);background:#E2DBCA}
+.frame{position:relative;background:#F5F1E6;padding:.8rem .8rem 0;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.snap{display:grid;width:100%;aspect-ratio:1;padding:0;border:0;background:#221D17;place-items:center;overflow:hidden}
 .snap img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.12) contrast(1.08)}
 .snap span{font-family:'Courier Prime',ui-monospace,monospace;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--memo);opacity:.55}
-.polaroid .cap{font-family:'Caveat',cursive;font-size:1.7rem;line-height:1;color:#1E1A15;padding:.7rem .2rem 1rem;display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
-.polaroid .cap small{font-family:'Courier Prime',ui-monospace,monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.polaroid .cap{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.6rem .2rem 0}
+.cap-title{font-family:'Caveat',cursive;font-size:1.7rem;line-height:1;color:#1E1A15}
+.ref{display:block;padding:.15rem .2rem .9rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.flip{display:flex;align-items:center;gap:.25rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.72rem;color:#1E1A15}
+.flip button,.lb-arrow{border:0;font:inherit;line-height:1;display:grid;place-items:center}
+.flip button{width:1.6rem;height:1.6rem;background:none;color:#1E1A15;font-size:1.2rem;border-radius:50%}
+.flip button:hover{background:rgba(30,26,21,.1)}
 
 /* polaroid lightbox: full colour */
 .lightbox{width:fit-content;max-width:min(92vw,60rem);padding:1rem 1rem 0;background:#F5F1E6;border:0;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb-photo{position:relative}
 .lightbox img{display:block;max-width:100%;max-height:75vh;margin:0 auto}
 .lightbox .pending-big{width:min(80vw,32rem);aspect-ratio:1;background:#221D17;display:grid;place-items:center;font-family:'Courier Prime',ui-monospace,monospace;font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;color:var(--memo)}
-.lightbox .cap{font-family:'Caveat',cursive;font-size:2.2rem;line-height:1;color:#1E1A15;padding:.8rem .2rem 1.1rem;display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.lightbox .cap{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.8rem .2rem 1.1rem}
+.lightbox .cap-title{font-size:2.2rem}
 .lightbox .cap small{font-family:'Courier Prime',ui-monospace,monospace;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-.lightbox .close{top:1.4rem;right:1.4rem;z-index:1;width:2.4rem;height:2.4rem;border-radius:50%;background:rgba(245,241,230,.92);color:var(--ink);font-size:1.6rem;display:grid;place-items:center}
+.lightbox .close,.lb-arrow{width:2.6rem;height:2.6rem;border-radius:50%;background:rgba(245,241,230,.92);color:var(--ink);font-size:1.6rem;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.lightbox .close{top:1.4rem;right:1.4rem;z-index:1;display:grid;place-items:center}
+.lb-arrow{position:absolute;top:50%;transform:translateY(-50%)}
+.lb-arrow.prev{left:.6rem}
+.lb-arrow.next{right:.6rem}
+.lb-arrow[hidden]{display:none}
 
 /* ---------- contact: the verdict ---------- */
 .contact{background:var(--accent-grad);color:var(--paper);padding:9rem 5vw calc(env(safe-area-inset-bottom,0px) + 3rem);min-height:90vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
@@ -191,7 +208,7 @@ dialog p{max-width:60ch}
 @media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}
   .charges-body{grid-template-columns:1fr}
   .polaroids{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:1.5rem}
-  .polaroid{width:min(15rem,42vw);margin-bottom:0}
+  .polaroid{width:min(15rem,42vw);margin-bottom:.6rem}
   .polaroid:nth-child(n){align-self:auto}}
 @media (max-width:760px){
   .grid{grid-template-columns:1fr}
@@ -319,7 +336,12 @@ dialog p{max-width:60ch}
 
 <dialog class="lightbox" id="lightbox" aria-label="Evidence photo">
   <button class="close" id="lightbox-close" aria-label="Close">×</button>
-  <div id="lightbox-body"></div>
+  <div class="lb-photo">
+    <div id="lightbox-body"></div>
+    <button class="lb-arrow prev" id="lb-prev" aria-label="Previous photo">‹</button>
+    <button class="lb-arrow next" id="lb-next" aria-label="Next photo">›</button>
+  </div>
+  <p class="cap"><span class="cap-title" id="lb-title"></span><small id="lb-meta"></small></p>
 </dialog>
 
 <script>
@@ -412,15 +434,16 @@ const CHARGES = [
   { charge: "Unlicensed use of a jingle", skill: "Unusual formats. Songs, comic strips and mascots, when a paragraph just won't do." }
 ];
 
-/* EDIT YOUR POLAROIDS HERE (the photos beside the charges)
-   image: a picture's file name, e.g. "van.jpg", put next to this file.
-   count: which charge number it backs up. */
+/* EDIT YOUR POLAROIDS HERE (the photo albums beside the charges)
+   images: the photos in this album, in order, e.g. ["van-1.jpg", "van-2.jpg"].
+           Put the files next to this one. Leave it empty for "photo pending".
+   count: which charge number the album backs up. */
 const POLAROIDS = [
-  { caption: "The van", count: 14, image: "" },
-  { caption: "The expo stand", count: 12, image: "" },
-  { caption: "The merch", count: 13, image: "" },
-  { caption: "The rebrand", count: 1, image: "" },
-  { caption: "On set", count: 4, image: "" }
+  { caption: "The van", count: 14, images: [] },
+  { caption: "The expo stand", count: 12, images: [] },
+  { caption: "The merch", count: 13, images: [] },
+  { caption: "The rebrand", count: 1, images: [] },
+  { caption: "On set", count: 4, images: [] }
 ];
 
 /* EDIT YOUR CAREER HERE (oldest first) */
@@ -598,9 +621,28 @@ function careerFrame() {
 /* ---- charge sheet ---- */
 const polaroidBox = document.getElementById('polaroids');
 const countRef = p => `Re: count ${String(p.count).padStart(2, '0')}`;
-polaroidBox.innerHTML = POLAROIDS.map((p, i) =>
-  `<button class="polaroid" style="--tilt:${[-3, 2.5, -1.5, 3, -2][i % 5]}deg" aria-label="${p.caption}, open photo"><span class="snap">${p.image ? `<img src="${p.image}" alt="">` : '<span>Photo pending</span>'}</span>`
-  + `<span class="cap">${p.caption}<small>${countRef(p)}</small></span></button>`).join('');
+// An empty album shows three "photo pending" frames so the arrows still make sense.
+const album = p => p.images.length ? p.images : [null, null, null];
+const shot = (src, big) => src ? `<img src="${src}" alt="">` : big ? '<div class="pending-big">Photo pending</div>' : '<span>Photo pending</span>';
+const albumAt = POLAROIDS.map(() => 0);
+
+polaroidBox.innerHTML = POLAROIDS.map((p, i) => {
+  const n = album(p).length;
+  return `<div class="polaroid" style="--tilt:${[-3, 2.5, -1.5, 3, -2][i % 5]}deg">`
+    + (n > 1 ? '<span class="stack s1"></span><span class="stack s2"></span>' : '')
+    + `<div class="frame"><button class="snap" aria-label="Open ${p.caption} photos">${shot(album(p)[0])}</button>`
+    + `<div class="cap"><span class="cap-title">${p.caption}</span>`
+    + (n > 1 ? `<span class="flip"><button class="prev" aria-label="Previous photo">‹</button><span class="at">1/${n}</span><button class="next" aria-label="Next photo">›</button></span>` : '')
+    + `</div><small class="ref">${countRef(p)}</small></div></div>`;
+}).join('');
+
+// Show photo j of album i on the desk.
+function showOnDesk(i, j) {
+  const pics = album(POLAROIDS[i]), el = polaroidBox.children[i];
+  albumAt[i] = (j + pics.length) % pics.length;
+  el.querySelector('.snap').innerHTML = shot(pics[albumAt[i]]);
+  const at = el.querySelector('.at'); if (at) at.textContent = `${albumAt[i] + 1}/${pics.length}`;
+}
 
 // A hand sweeping across the desk: polaroids under the moving mouse get nudged
 // the way it's travelling, a little, and stay where they're pushed.
@@ -619,15 +661,29 @@ polaroidBox.addEventListener('pointermove', e => {
   });
 });
 
-// Click a polaroid to see it big, in full colour.
+// Lightbox: the whole album, in full colour, with arrows (and arrow keys).
 const lightbox = document.getElementById('lightbox');
-sweep.forEach(({ el }, i) => el.addEventListener('click', () => {
-  const p = POLAROIDS[i];
-  document.getElementById('lightbox-body').innerHTML =
-    (p.image ? `<img src="${p.image}" alt="${p.caption}">` : '<div class="pending-big">Photo pending</div>')
-    + `<p class="cap">${p.caption}<small>${countRef(p)}</small></p>`;
-  lightbox.showModal();
-}));
+let lbAlbum = 0;
+function showInLightbox(j) {
+  const p = POLAROIDS[lbAlbum], pics = album(p);
+  showOnDesk(lbAlbum, j);
+  const at = albumAt[lbAlbum];
+  document.getElementById('lightbox-body').innerHTML = shot(pics[at], true);
+  document.getElementById('lb-title').textContent = p.caption;
+  document.getElementById('lb-meta').textContent = `${countRef(p)}${pics.length > 1 ? ` · ${at + 1} / ${pics.length}` : ''}`;
+  document.getElementById('lb-prev').hidden = document.getElementById('lb-next').hidden = pics.length < 2;
+}
+sweep.forEach(({ el }, i) => {
+  el.querySelector('.snap').addEventListener('click', () => { lbAlbum = i; showInLightbox(albumAt[i]); lightbox.showModal(); });
+  el.querySelector('.flip .prev')?.addEventListener('click', () => showOnDesk(i, albumAt[i] - 1));
+  el.querySelector('.flip .next')?.addEventListener('click', () => showOnDesk(i, albumAt[i] + 1));
+});
+document.getElementById('lb-prev').addEventListener('click', () => showInLightbox(albumAt[lbAlbum] - 1));
+document.getElementById('lb-next').addEventListener('click', () => showInLightbox(albumAt[lbAlbum] + 1));
+lightbox.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') showInLightbox(albumAt[lbAlbum] - 1);
+  if (e.key === 'ArrowRight') showInLightbox(albumAt[lbAlbum] + 1);
+});
 document.getElementById('lightbox-close').addEventListener('click', () => lightbox.close());
 lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.close(); });
 document.getElementById('sheet').innerHTML = CHARGES.map((c, i) =>
