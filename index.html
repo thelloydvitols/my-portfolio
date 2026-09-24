@@ -25,11 +25,11 @@ body{background:var(--memo);color:var(--ink);font-family:'Anybody',system-ui,san
 img,video{display:block;max-width:100%}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-@media (hover:hover) and (pointer:fine){body,a,button{cursor:none}}
-/* pop-ups sit above everything, including the custom cursor, so use the normal pointer while one is open */
-html.modal-open body{cursor:auto}
-html.modal-open a,html.modal-open button{cursor:pointer}
-html.modal-open .cursor{display:none!important}
+/* the spyglass cursor: a real cursor, so it also works on top of pop-ups. The lens turns red over anything clickable. */
+@media (hover:hover) and (pointer:fine){
+  html,body{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><line x1='19' y1='19' x2='29' y2='29' stroke='%2314110E' stroke-width='7' stroke-linecap='round'/><line x1='19.5' y1='19.5' x2='28' y2='28' stroke='%23A11D1D' stroke-width='3.5' stroke-linecap='round'/><circle cx='12' cy='12' r='9' fill='rgba(241,231,205,.2)' stroke='%2314110E' stroke-width='4.5'/><circle cx='12' cy='12' r='9' fill='none' stroke='%23F1E7CD' stroke-width='2'/><path d='M7.5 10 A5 5 0 0 1 11 6.8' fill='none' stroke='%23F1E7CD' stroke-width='1.5' stroke-linecap='round' opacity='.8'/></svg>") 12 12,auto}
+  a,button,.tile{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><line x1='19' y1='19' x2='29' y2='29' stroke='%2314110E' stroke-width='7' stroke-linecap='round'/><line x1='19.5' y1='19.5' x2='28' y2='28' stroke='%23A11D1D' stroke-width='3.5' stroke-linecap='round'/><circle cx='12' cy='12' r='9' fill='rgba(161,29,29,.55)' stroke='%2314110E' stroke-width='4.5'/><circle cx='12' cy='12' r='9' fill='none' stroke='%23F1E7CD' stroke-width='2'/><path d='M7.5 10 A5 5 0 0 1 11 6.8' fill='none' stroke='%23F1E7CD' stroke-width='1.5' stroke-linecap='round' opacity='.8'/></svg>") 12 12,pointer}
+}
 
 
 /* ---------- intro: the opening line of the mystery ---------- */
@@ -45,11 +45,6 @@ html.intro-on{overflow:hidden}
 @keyframes wordin{to{opacity:1;transform:none;filter:none}}
 .intro-skip{position:absolute;right:5vw;bottom:calc(env(safe-area-inset-bottom,0px) + 1.4rem);background:none;border:1px solid rgba(247,247,242,.35);color:var(--paper);font:inherit;font-size:.85rem;padding:.4rem .95rem;border-radius:999px;opacity:.7}
 .intro-skip:hover{opacity:1}
-
-/* ---------- cursor ---------- */
-.cursor{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:100;transition:width .25s,height .25s,margin .25s;display:none}
-@media (hover:hover) and (pointer:fine){.cursor{display:block}}
-.cursor.big{width:70px;height:70px;margin:-35px 0 0 -35px}
 
 /* ---------- nav ---------- */
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 1.1rem) 5vw 1.1rem;color:#fff;mix-blend-mode:difference;font-variation-settings:'wdth' 120;font-weight:700}
@@ -232,9 +227,7 @@ dialog p{max-width:60ch}
   .manifesto .sticky{position:static;height:auto;padding:8rem 7vw}
   .lede .w{color:var(--memo)}
   .track::before{transform:none}
-  .cursor{display:none!important}
   .intro-line .iw,.intro-line .dot{opacity:1;transform:none;filter:none}
-  body{cursor:auto!important} a,button{cursor:pointer!important}
 }
 </style>
 </head>
@@ -245,8 +238,6 @@ dialog p{max-width:60ch}
   <p class="intro-line" id="intro-line"></p>
   <button class="intro-skip" id="intro-skip">Skip intro</button>
 </div>
-
-<div class="cursor" aria-hidden="true"></div>
 
 <nav class="nav" aria-label="Main">
   <a class="home" href="#top">Bee</a>
@@ -606,7 +597,6 @@ function openCase(item, letter) {
   const media = document.getElementById('case-media');
   media.innerHTML = item.video ? `<video src="${item.video}" controls playsinline></video>` : item.image ? `<img src="${item.image}" alt="">` : '';
   dialog.showModal();
-  document.documentElement.classList.add('modal-open');
 }
 document.getElementById('close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
@@ -679,7 +669,7 @@ function showInLightbox(j) {
   document.getElementById('lb-prev').hidden = document.getElementById('lb-next').hidden = pics.length < 2;
 }
 sweep.forEach(({ el }, i) => {
-  el.querySelector('.snap').addEventListener('click', () => { lbAlbum = i; showInLightbox(albumAt[i]); lightbox.showModal(); document.documentElement.classList.add('modal-open'); });
+  el.querySelector('.snap').addEventListener('click', () => { lbAlbum = i; showInLightbox(albumAt[i]); lightbox.showModal(); });
   el.querySelector('.flip .prev')?.addEventListener('click', () => showOnDesk(i, albumAt[i] - 1));
   el.querySelector('.flip .next')?.addEventListener('click', () => showOnDesk(i, albumAt[i] + 1));
 });
@@ -690,7 +680,6 @@ lightbox.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') showInLightbox(albumAt[lbAlbum] + 1);
 });
 document.getElementById('lightbox-close').addEventListener('click', () => lightbox.close());
-document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', () => document.documentElement.classList.remove('modal-open')));
 lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.close(); });
 document.getElementById('sheet').innerHTML = CHARGES.map((c, i) =>
   `<li><span class="count">Count ${String(i + 1).padStart(2, '0')}</span><div><h3>${c.charge}</h3><p>${c.skill}</p></div><span class="plea">Plea: guilty</span></li>`).join('');
@@ -712,15 +701,6 @@ function repelFrame() {
   });
 }
 
-/* ---- custom cursor ---- */
-const cursor = document.querySelector('.cursor');
-let cx = 0, cy = 0;
-document.addEventListener('pointerover', e => cursor.classList.toggle('big', !!e.target.closest('a,button,.tile')));
-function cursorFrame() {
-  cx += (mouseX - cx) * .25; cy += (mouseY - cy) * .25;
-  cursor.style.transform = `translate(${cx}px,${cy}px)`;
-}
-
 /* ---- one loop runs everything ---- */
 function inView(el) { const b = el.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; }
 function loop(t) {
@@ -728,7 +708,6 @@ function loop(t) {
   if (inView(manifesto)) manifestoFrame();
   if (inView(track)) careerFrame();
   if (finePointer && inView(repel)) repelFrame();
-  if (finePointer) cursorFrame();
   requestAnimationFrame(loop);
 }
 if (reduceMotion) {
