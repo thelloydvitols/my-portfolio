@@ -84,9 +84,9 @@ html.intro-on{overflow:hidden}
   background:radial-gradient(circle var(--r) at var(--x) var(--y),#F6EDD6 0%,#E2D3AC 55%,#B9A57A 100%);
   -webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 62%,transparent 100%);
   mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 62%,transparent 100%)}
-.dull .col{position:absolute;left:74%;top:0;transform:translateX(-50%);width:min(27rem,46vw);padding:1rem 0}
+.dull .col{position:absolute;left:74%;top:50%;transform:translate(-50%,-50%);width:min(27rem,46vw);padding:1rem 0}
 .dull .doc-title{font-weight:700;color:#2A231A;margin-bottom:1.4em;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
-.dull .stmt{display:grid;grid-template-columns:64px 1fr;gap:1rem;align-items:start;padding:.9rem 0;border-top:1px dashed rgba(58,49,36,.35)}
+.dull .stmt{display:grid;grid-template-columns:64px 1fr;gap:1rem;align-items:start;padding:.7rem 0;border-top:1px dashed rgba(58,49,36,.35)}
 .dull .stmt p{margin:0}
 .dull .stmt b{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.25rem}
 .dull .mug{width:64px;height:64px;background:radial-gradient(circle at 50% 40%,#A89E8A,#6F6656);outline:3px solid #F6EDD6;outline-offset:-3px;box-shadow:0 1px 0 rgba(0,0,0,.25)}
@@ -565,10 +565,10 @@ const SPOTLIGHT = true;
 const hero = document.getElementById('hero');
 document.getElementById('hint').hidden = true;
 if (!SPOTLIGHT) dull.hidden = true;
-// Grab the beam with the mouse and drag it slowly in any direction. The file of
-// statements travels with it, and scrolls as it moves up and down so every one
-// is reachable. Let go and it stays put, then drifts home after a while.
-let beamX = null, beamY = null, beamR = 0, beamP = .35, holdP = .35;
+// A torch over a file on a desk at night: the file stays put, only the light moves.
+// Grab the beam with the mouse and drag it slowly over the file in any direction.
+// Let go and it stays put, then drifts back to the middle after a while.
+let beamX = null, beamY = null, beamR = 0;
 let mx = -1e4, my = -1e4, lastHeld = -1e9, holding = false;
 hero.addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse') return;
@@ -580,37 +580,34 @@ const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 function heroFrame(t) {
   if (!SPOTLIGHT) return;
   const w = hero.clientWidth, h = hero.clientHeight, narrow = w < 760;
-  const top = h * .22, bottom = h * .82;
-  const left = w * .55, right = w - beamR * .45;   // stays on the right, mostly clear of the name
-  const restX = w * (narrow ? .72 : .74) + Math.sin(t / 2600) * w * .015;
-  const restY = h * (narrow ? .87 : .5) + Math.sin(t / 1700) * h * .035;
+  // the torch can roam over the file (and a little beyond its edges), within the hero
+  const col = dull.firstElementChild, c = col.getBoundingClientRect(), hb = hero.getBoundingClientRect();
+  const left = Math.max(c.left - hb.left + 40, w * .5), right = Math.min(c.right - hb.left - 40, w - 40);
+  const top = Math.max(c.top - hb.top + 40, 60), bottom = Math.min(c.bottom - hb.top - 40, h - 40);
+  const restX = (c.left + c.right) / 2 - hb.left + Math.sin(t / 2600) * w * .015;
+  const restY = (narrow ? h * .87 : h * .5) + Math.sin(t / 1700) * h * .035;
   if (beamY === null) { beamX = restX; beamY = restY; }
   // grab when the mouse is over the beam; keep hold until it strays well outside
   const d = Math.hypot(mx - beamX, my - beamY);
   holding = !narrow && d < beamR * (holding ? 1.4 : .85);
   const now = performance.now();
-  let wantX, wantY, wantP;
+  let wantX, wantY;
   if (holding) {
     lastHeld = now;
     wantX = clamp(mx, left, right);
     wantY = clamp(my, top, bottom);
-    wantP = holdP = (wantY - top) / (bottom - top);
   } else if (now - lastHeld < 4000) {
-    wantX = beamX; wantY = beamY; wantP = holdP;   // let go: stay where it was left
+    wantX = beamX; wantY = beamY;               // let go: stay where it was left
   } else {
-    wantX = restX; wantY = restY; wantP = .35;     // then drift home and bob again
+    wantX = restX; wantY = restY;               // then drift home and bob again
   }
   const ease = holding ? .018 : .012;
   beamX += (wantX - beamX) * ease;
   beamY += (wantY - beamY) * ease;
-  beamP += (wantP - beamP) * .012;
   beamR = Math.max(Math.min(w, h) * (narrow ? .26 : .3), 120) * (1 + Math.sin(t / 2100) * .03);
   dull.style.setProperty('--x', beamX + 'px');
   dull.style.setProperty('--y', beamY + 'px');
   dull.style.setProperty('--r', beamR + 'px');
-  const col = dull.firstElementChild;
-  col.style.left = beamX + 'px';
-  col.style.transform = `translate(-50%, ${beamY - beamP * col.offsetHeight}px)`;
 }
 
 /* ---- statement of the accused: *word gets the red highlight ---- */
