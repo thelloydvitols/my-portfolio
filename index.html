@@ -5,18 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PRIVACY: the next line hides this site from Google. Delete it when you're ready to go public. -->
 <meta name="robots" content="noindex, nofollow">
-<title>Lloyd ‘Bee’ Vitols | Creative marketing lead</title>
-<meta name="description" content="Lloyd ‘Bee’ Vitols: interesting marketing for uninteresting things. Twenty years of making mundane subjects impossible to ignore.">
+<title>Lloyd ‘Bee’ Vitols | Wanted for killer marketing</title>
+<meta name="description" content="Lloyd ‘Bee’ Vitols: wanted for killer marketing. Twenty years of making mundane subjects impossible to ignore.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐝</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Neutrals do the work; ONE accent colour does the shouting.
-     To change the accent, change the --accent value below. Everything follows. */
-  --memo:#D8D9D3; --ink:#22223B; --paper:#F7F7F2;
-  --accent:#2B2BFF;
+  /* Noir case file: manila, black, and one dark red doing the shouting.
+     --accent is the solid red (text, lines). --accent-grad is the red gradient (fills). */
+  --memo:#E2D3AC; --ink:#14110E; --paper:#F1E7CD;
+  --accent:#A11D1D;
+  --accent-grad:linear-gradient(135deg,#C62A22 0%,#8E1616 55%,#5A0B0E 100%);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -32,9 +33,9 @@ html.intro-on{overflow:hidden}
 .intro{position:fixed;inset:0;z-index:200;background:var(--ink);color:var(--paper);display:grid;place-items:center;padding:0 7vw;--hole:0px;
   -webkit-mask-image:radial-gradient(circle at var(--mx,50%) var(--my,50%),transparent var(--hole),#000 calc(var(--hole) + 1px));
   mask-image:radial-gradient(circle at var(--mx,50%) var(--my,50%),transparent var(--hole),#000 calc(var(--hole) + 1px))}
-.intro-line{font-size:clamp(2.2rem,6.5vw,6rem);line-height:1.05;font-variation-settings:'wdth' 110,'wght' 800;max-width:13em}
-.intro-line .iw{display:inline-block;margin-right:.22em;opacity:0;transform:translateY(.35em) scale(.9);filter:blur(6px);animation:wordin .45s cubic-bezier(.2,1.4,.4,1) forwards}
-.intro-line .key{background:var(--accent);padding:0 .12em;transform-origin:left;font-style:italic}
+.intro-line{font-family:'Courier Prime',ui-monospace,monospace;font-weight:700;font-size:clamp(1.6rem,4.6vw,4.2rem);line-height:1.15;max-width:16em;color:var(--memo)}
+.intro-line .iw{display:inline-block;margin-right:.5em;opacity:0;animation:wordin .18s ease-out forwards}
+.intro-line .key{font-family:'Anybody',system-ui,sans-serif;font-variation-settings:'wdth' 60,'wght' 900;text-transform:uppercase;font-size:1.5em;line-height:1;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .intro-line .dot{display:inline-block;opacity:0;animation:wordin .15s forwards}
 .intro-line .br{display:block}
 @keyframes wordin{to{opacity:1;transform:none;filter:none}}
@@ -58,12 +59,14 @@ html.intro-on{overflow:hidden}
 .dull .doc-title{font-weight:700;color:#5E5F5A;margin-bottom:1.2em;column-span:all;text-align:left}
 .dull b{color:#6A6B66}
 .dull p{margin-bottom:.9em}
-.vivid{position:absolute;inset:0;background:var(--accent);color:var(--paper);clip-path:circle(var(--r,0px) at var(--x,30%) var(--y,50%));display:flex;flex-direction:column;justify-content:center;padding:5rem 5vw 4rem;will-change:clip-path}
-.name{font-weight:800;font-size:clamp(3.6rem,15vw,15rem);line-height:.8;letter-spacing:-.01em;font-variation-settings:'wdth' var(--wd,100),'wght' var(--wg,800)}
+.vivid{position:absolute;inset:0;background:var(--ink);color:var(--paper);clip-path:circle(var(--r,0px) at var(--x,30%) var(--y,50%));display:flex;flex-direction:column;justify-content:center;padding:5rem 5vw 4rem;will-change:clip-path}
+.case-label{font-family:'Courier Prime',ui-monospace,monospace;font-size:clamp(.8rem,1vw,.95rem);letter-spacing:.18em;text-transform:uppercase;color:var(--memo);opacity:.8;margin-bottom:1.6rem;display:flex;align-items:center;gap:.9rem}
+.case-label::before{content:"";width:2.5rem;height:3px;background:var(--accent-grad)}
+.name{font-size:clamp(3.8rem,15vw,14rem);line-height:.84;text-transform:uppercase;font-variation-settings:'wdth' var(--wd,62),'wght' var(--wg,880);color:var(--paper)}
 .name span{display:block}
-.name .nick{color:transparent;-webkit-text-stroke:2px var(--paper);font-style:italic}
-.tagline{margin-top:2rem;max-width:24ch;font-size:clamp(1.2rem,2.2vw,2rem);line-height:1.15;color:var(--paper);font-variation-settings:'wdth' 90;font-weight:500}
-.subline{margin-top:.9rem;max-width:34ch;color:var(--paper);opacity:.75;font-size:clamp(1rem,1.3vw,1.2rem);line-height:1.35}
+.name .nick{background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+.tagline{margin-top:2.2rem;max-width:24ch;font-size:clamp(1.3rem,2.4vw,2.2rem);line-height:1.1;color:var(--paper);font-variation-settings:'wdth' 75,'wght' 700;text-transform:uppercase;letter-spacing:.02em}
+.subline{margin-top:.9rem;max-width:40ch;font-family:'Courier Prime',ui-monospace,monospace;color:var(--memo);opacity:.75;font-size:clamp(.95rem,1.2vw,1.1rem);line-height:1.45}
 .tile .label .num{display:block;margin-top:.45rem;font-size:.9rem;font-variation-settings:'wdth' 120,'wght' 750;color:var(--accent)}
 .case-line{font-size:1.15rem;line-height:1.4;margin-bottom:.5rem}
 .case-num{display:inline-block;margin-top:.4rem;background:var(--accent);color:var(--paper);padding:.25rem .6rem;font-variation-settings:'wdth' 120,'wght' 800}
@@ -214,9 +217,10 @@ dialog p{max-width:60ch}
   <section class="hero" id="hero">
     <div class="dull" id="dull" aria-hidden="true"></div>
     <div class="vivid" id="vivid">
+      <p class="case-label">Case file no. 0017 · Suspect at large</p>
       <h1 class="name"><span>Lloyd</span><span class="nick">‘Bee’</span><span>Vitols</span></h1>
-      <p class="tagline">Interesting marketing for uninteresting things.</p>
-      <p class="subline">Twenty years of making the mundane worth a second look. Readers have been known to finish.</p>
+      <p class="tagline">Wanted for killer marketing.</p>
+      <p class="subline">Twenty years of making the mundane worth a second look.</p>
     </div>
     <p class="hint" id="hint">Move your mouse over the small print. Click to flood it.</p>
   </section>
@@ -576,13 +580,14 @@ if (reduceMotion) {
    Each line is: [the words, when they appear in milliseconds (1000 = 1 second)].
    "key" gives the words the highlighter treatment. Put "BREAK" to start a new line. */
 const INTRO = [
-  ["What", 0], ["if", 130], ["I", 260], ["told", 390], ["you,", 520],
+  ["Every", 0], ["brief", 120], ["in", 240], ["this", 360], ["city", 480], ["is", 600], ["dull.", 720],
   ["BREAK"],
-  ["creative marketers", 1150, "key"],
-  ["exist", 1650]
+  ["Somebody's", 1500], ["been", 1650], ["making", 1800], ["them", 1950],
+  ["BREAK"],
+  ["killer", 2500, "key"]
 ];
-const DOTS_AT = [1950, 2150, 2350];   /* the three dots of "exist..." */
-const OPEN_AT = 3000;                 /* when the page is revealed */
+const DOTS_AT = [2800];               /* the full stop after the last word */
+const OPEN_AT = 3900;                 /* when the page is revealed */
 
 (function intro() {
   const box = document.getElementById('intro');
