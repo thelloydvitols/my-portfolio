@@ -144,7 +144,7 @@ dialog p{max-width:60ch}
 .case-num{display:inline-block;margin-top:.4rem;background:var(--accent-grad);color:var(--paper);padding:.3rem .7rem;font-family:'Courier Prime',ui-monospace,monospace;font-weight:700;font-size:.9rem}
 .case-media img,.case-media video{margin:1rem 0;width:100%}
 .case-media figure{margin:1.4rem 0}
-.case-media figure img{margin:0;border:1px solid var(--ink)}
+.case-media figure img,.case-media figure video{margin:0;border:1px solid var(--ink);display:block}
 .case-media figcaption{margin-top:.45rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.8rem;letter-spacing:.06em;opacity:.75}
 .close{position:absolute;top:1rem;right:1rem;width:3.2rem;height:3.2rem;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(20,17,14,.3);background:var(--paper);font:inherit;font-size:2.2rem;line-height:1;color:var(--ink);transition:background .2s,color .2s,border-color .2s,scale .2s}
 /* the × is drawn as two lines so it's big and crisp in any font */
@@ -592,7 +592,8 @@ const WORK = [
       { src: "images/dexy/armour-pink.jpg", caption: "Early generation: a tougher, heavily armoured enforcer" },
       { src: "images/dexy/armour-wings.jpg", caption: "The last step before the final design. The wings were later removed, as they didn't make sense with the armour" },
       { src: "images/dexy/final-grid.jpg", caption: "The final rendered model: Dexy, wingless and ready for work" },
-      { src: "images/dexy/final-grid-2.jpg", caption: "More from the final model: a pose for every kind of compliance message" }
+      { src: "images/dexy/final-grid-2.jpg", caption: "More from the final model: a pose for every kind of compliance message" },
+      { video: "images/dexy/dexy.mp4", caption: "Dexy in motion" }
     ],
     brief: "Explain dense compliance rules to an audience that doesn't want to read them.",
     idea: "Dexy, an owl mascot built on an AI-assisted image and animation pipeline, so new explainers could be turned round fast without losing character.",
@@ -832,7 +833,7 @@ function openCase(item, letter) {
   document.getElementById('case-idea').textContent = item.idea;
   document.getElementById('case-result').textContent = item.result;
   const media = document.getElementById('case-media');
-  media.innerHTML = item.gallery ? item.gallery.map(g => `<figure><img src="${g.src}?v=2" alt="${g.caption}" loading="lazy"><figcaption>${g.caption}</figcaption></figure>`).join('')
+  media.innerHTML = item.gallery ? item.gallery.map(g => `<figure>${g.video ? `<video src="${g.video}" controls muted loop playsinline preload="metadata"></video>` : `<img src="${g.src}?v=2" alt="${g.caption}" loading="lazy">`}<figcaption>${g.caption}</figcaption></figure>`).join('')
     : item.video ? `<video src="${item.video}" controls playsinline></video>` : item.image ? `<img src="${item.image}" alt="">` : '';
   dialog.showModal();
 }
