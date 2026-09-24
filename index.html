@@ -37,6 +37,7 @@ html.intro-on{overflow:hidden}
 .intro{position:fixed;inset:0;z-index:200;background:var(--ink);color:var(--paper);display:grid;place-items:center;padding:0 7vw;--hole:0px;
   -webkit-mask-image:radial-gradient(circle at var(--mx,50%) var(--my,50%),transparent var(--hole),#000 calc(var(--hole) + 1px));
   mask-image:radial-gradient(circle at var(--mx,50%) var(--my,50%),transparent var(--hole),#000 calc(var(--hole) + 1px))}
+.intro-case{margin-bottom:1.4rem;font-size:clamp(1.3rem,2.6vw,2.2rem);line-height:1;text-transform:uppercase;letter-spacing:.04em;font-variation-settings:'wdth' 62,'wght' 900;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
 .intro-line{font-family:'Courier Prime',ui-monospace,monospace;font-weight:700;font-size:clamp(1.6rem,4.6vw,4.2rem);line-height:1.15;max-width:16em;color:var(--memo)}
 .intro-line .iw{display:inline-block;margin-right:.5em;opacity:0;animation:wordin .18s ease-out forwards}
 .intro-line .key{font-family:'Anybody',system-ui,sans-serif;font-variation-settings:'wdth' 60,'wght' 900;text-transform:uppercase;font-size:1.5em;line-height:1;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -358,7 +359,10 @@ dialog p{max-width:60ch}
 
 <!-- INTRO: edit the opening line in the "INTRO WORDS" section of the script -->
 <div class="intro" id="intro">
-  <p class="intro-line" id="intro-line"></p>
+  <div class="intro-inner">
+    <p class="intro-case">Case 0017</p>
+    <p class="intro-line" id="intro-line"></p>
+  </div>
   <button class="intro-skip" id="intro-skip">Skip intro</button>
 </div>
 
@@ -1016,16 +1020,14 @@ if (reduceMotion) {
    Each line is: [the words, when they appear in milliseconds (1000 = 1 second)].
    "key" gives the words the highlighter treatment. "BREAK" starts a new line, "PARA" a new paragraph. */
 const INTRO = [
-  ["Case", 0], ["0017.", 170],
+  ["A", 600], ["marketer", 770], ["is", 940], ["on", 1110], ["the", 1280], ["loose,", 1450], ["making", 1620], ["boring", 1790], ["subjects", 1960], ["impossible", 2130], ["to", 2300], ["ignore.", 2470],
   ["PARA"],
-  ["A", 1340], ["marketer", 1510], ["is", 1680], ["on", 1850], ["the", 2020], ["loose,", 2190], ["making", 2360], ["boring", 2530], ["subjects", 2700], ["impossible", 2870], ["to", 3040], ["ignore.", 3210],
-  ["PARA"],
-  ["Your", 4380], ["job:", 4550], ["find", 4720], ["the", 4890],
+  ["Your", 3640], ["job:", 3810], ["find", 3980], ["the", 4150],
   ["BREAK"],
-  ["killer", 5510, "key"], ["marketer", 5890, "key"]
+  ["killer", 4770, "key"], ["marketer", 5150, "key"]
 ];
-const DOTS_AT = [6420];               /* the full stop after the last word */
-const OPEN_AT = 8270;                 /* when the page is revealed */
+const DOTS_AT = [5680];               /* the full stop after the last word */
+const OPEN_AT = 7530;                 /* when the page is revealed */
 
 const SHOW_INTRO = true;               /* set to true to bring the intro screen back */
 
