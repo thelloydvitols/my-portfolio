@@ -1035,7 +1035,10 @@ const OPEN_AT = 7530;                 /* when the page is revealed */
 const SHOW_INTRO = true;               /* set to true to bring the intro screen back */
 
 (function intro() {
-  if (!SHOW_INTRO) { document.getElementById('intro').remove(); return; }
+  // play once per visit: skip it when coming back from an exhibit page
+  let seen = false;
+  try { seen = sessionStorage.getItem('introSeen') === '1'; sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+  if (!SHOW_INTRO || seen || location.hash) { document.getElementById('intro').remove(); return; }
   const box = document.getElementById('intro');
   const line = document.getElementById('intro-line');
   document.documentElement.classList.add('intro-on');
