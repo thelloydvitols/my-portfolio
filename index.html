@@ -213,6 +213,8 @@ dialog p{max-width:60ch}
 .scene .eyebrow{color:var(--memo);opacity:.8}
 .scene .work-note{margin-top:1.2rem;color:var(--memo);opacity:.8}
 .polaroids{display:flex;flex-wrap:wrap;justify-content:center;gap:2rem clamp(1.5rem,3vw,3rem);max-width:78rem;margin:4rem auto 0;padding-top:1rem}
+/* four albums: all in one row when there's room, otherwise two by two (never three and one) */
+@media (max-width:80rem){.polaroids{max-width:38rem}}
 .polaroid{position:relative;width:min(16rem,40vw);transform:translate(var(--dx,0px),var(--dy,0px)) rotate(calc(var(--tilt) + var(--dr,0deg)));transition:transform .45s cubic-bezier(.2,.8,.3,1)}
 .polaroid:nth-child(even){margin-top:2rem}
 .polaroid:hover,.polaroid:focus-within{z-index:2}
@@ -699,9 +701,10 @@ const CHARGES = [
            Put the files next to this one. Leave it empty for "photo pending".
    count: which charge number the album backs up. */
 const POLAROIDS = [
-  { caption: "The expo stand", count: 7, images: [] },
-  { caption: "The merch and the van", count: 7, images: [] },
-  { caption: "On set", count: 3, images: [] }
+  { caption: "Merch", count: 7, images: [] },
+  { caption: "Print", count: 1, images: [] },
+  { caption: "Video", count: 3, images: [] },
+  { caption: "Digital", count: 2, images: [] }
 ];
 
 /* EDIT YOUR TESTIMONIALS HERE
