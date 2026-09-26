@@ -51,6 +51,8 @@
   if (!links.length) links = items.slice(1).map((b, i) => ({ a: items[i], b, colour: 'red' }));
 
   const svgNS = 'http://www.w3.org/2000/svg';
+  const PIN_DEFS = '<defs><radialGradient id="pin-head" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#B8413A"/><stop offset=".45" stop-color="#8E1616"/><stop offset="1" stop-color="#4A0A0C"/></radialGradient>'
+    + '<filter id="pin-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter></defs>';
   const string = document.createElementNS(svgNS, 'svg');
   string.setAttribute('class', 'string');
   string.setAttribute('aria-hidden', 'true');
@@ -107,8 +109,12 @@
       const d = `M${p.x} ${p.y} Q${(p.x + q.x) / 2} ${(p.y + q.y) / 2 + sag} ${q.x} ${q.y}`;
       out += `<path class="shadow" d="${d}" transform="translate(2 5)"/><path class="${colour}" d="${d}"/>`;
     });
-    out += pieces.filter(p => mode === 'cols1' || p.dataset.pins !== 'edges').map(pinOf).concat(extra).map(p => `<circle class="pin-shadow" cx="${p.x + 2}" cy="${p.y + 5}" r="7"/><circle class="pin" cx="${p.x}" cy="${p.y}" r="7"/><circle class="shine" cx="${p.x - 2.2}" cy="${p.y - 2.4}" r="2.2"/>`).join('');
-    string.innerHTML = out;
+    // push pins: a soft shadow on the board, a domed head lit from the top left
+    out += pieces.filter(p => mode === 'cols1' || p.dataset.pins !== 'edges').map(pinOf).concat(extra).map(p =>
+      `<ellipse class="pin-shadow" cx="${p.x + 3}" cy="${p.y + 5}" rx="7" ry="5.5"/>`
+      + `<circle class="pin" cx="${p.x}" cy="${p.y}" r="6.5"/>`
+      + `<ellipse class="shine" cx="${p.x - 2}" cy="${p.y - 2.3}" rx="2.4" ry="1.6" transform="rotate(-35 ${p.x - 2} ${p.y - 2.3})"/>`).join('');
+    string.innerHTML = PIN_DEFS + out;
   }
 
   addEventListener('resize', layout);
