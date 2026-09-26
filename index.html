@@ -116,7 +116,7 @@ html.intro-on{overflow:hidden}
 .work-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem;margin-bottom:3.5rem}
 .work-note{max-width:30ch;font-family:'Courier Prime',ui-monospace,monospace;font-size:1rem;line-height:1.5}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,2.5vw,2.2rem)}
-.tile{position:relative;display:flex;flex-direction:column;width:100%;border:1px solid var(--ink);font:inherit;text-align:left;background:var(--paper);color:var(--ink);padding:.9rem;transition:transform .25s,box-shadow .25s}
+.tile{position:relative;display:flex;text-decoration:none;flex-direction:column;width:100%;border:1px solid var(--ink);font:inherit;text-align:left;background:var(--paper);color:var(--ink);padding:.9rem;transition:transform .25s,box-shadow .25s}
 .tile:hover,.tile:focus-visible{transform:translateY(-4px);box-shadow:6px 6px 0 var(--ink)}
 .tile .tag-row{display:flex;justify-content:space-between;gap:1rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.7rem}
 .tile .exhibit{font-weight:700;color:var(--accent)}
@@ -138,7 +138,7 @@ html.intro-on{overflow:hidden}
 .tile .label h3{font-size:clamp(1.3rem,1.9vw,1.75rem);line-height:.95;text-transform:uppercase;font-variation-settings:'wdth' 68,'wght' 850}
 .tile .label .num{display:block;margin-top:.6rem;font-family:'Courier Prime',ui-monospace,monospace;font-weight:700;font-size:.85rem;color:var(--accent)}
 
-/* case report pop-up */
+/* pop-ups (lightbox and early arrest panel) */
 dialog{margin:auto;width:min(92vw,44rem);max-height:88vh;border:1px solid var(--ink);background:var(--paper);color:var(--ink);padding:clamp(1.5rem,4vw,2.8rem);box-shadow:10px 10px 0 var(--ink)}
 dialog[open]{animation:pop .3s ease-out}
 @keyframes pop{from{transform:translateY(12px);opacity:0}}
@@ -146,14 +146,6 @@ dialog::backdrop{background:rgba(20,17,14,.75);backdrop-filter:blur(3px)}
 dialog h3{font-size:clamp(2rem,4.5vw,3.4rem);line-height:.9;text-transform:uppercase;font-variation-settings:'wdth' 62,'wght' 880;margin:.5rem 0 1.2rem;max-width:14em}
 dialog h4{font-family:'Courier Prime',ui-monospace,monospace;font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;margin:1.6rem 0 .3rem;color:var(--accent)}
 dialog p{max-width:60ch}
-.case-tag{font-family:'Courier Prime',ui-monospace,monospace;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75;padding-right:3.8rem}
-.case-line{font-size:1.15rem;line-height:1.4;margin-bottom:.5rem}
-.case-num{display:inline-block;margin-top:.4rem;background:var(--accent-grad);color:var(--paper);padding:.3rem .7rem;font-family:'Courier Prime',ui-monospace,monospace;font-weight:700;font-size:.9rem}
-.case-media img,.case-media video{margin:1rem 0;width:100%}
-.case-media figure{margin:1.4rem 0}
-.case-media figure img,.case-media figure video{margin:0;border:1px solid var(--ink);display:block}
-.case-media video.tall{width:auto;max-width:100%;max-height:78vh;margin:0 auto}
-.case-media figcaption{margin-top:.45rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.8rem;letter-spacing:.06em;opacity:.75}
 .close{position:absolute;top:1rem;right:1rem;width:3.2rem;height:3.2rem;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(20,17,14,.3);background:var(--paper);font:inherit;font-size:2.2rem;line-height:1;color:var(--ink);transition:background .2s,color .2s,border-color .2s,scale .2s}
 /* the × is drawn as two lines so it's big and crisp in any font */
 .close{font-size:0}
@@ -540,18 +532,6 @@ dialog p{max-width:60ch}
 
 </main>
 
-<dialog id="case" aria-labelledby="case-title">
-  <button class="close" id="close" aria-label="Close">×</button>
-  <p class="case-tag" id="case-tag"></p>
-  <h3 id="case-title"></h3>
-  <p class="case-line" id="case-line"></p>
-  <span class="case-num" id="case-num"></span>
-  <h4>The brief</h4><p id="case-brief"></p>
-  <h4>The method</h4><p id="case-idea"></p>
-  <h4>The outcome</h4><p id="case-result"></p>
-  <div class="case-media" id="case-media"></div>
-</dialog>
-
 <!-- EARLY ARREST: the sticky tab and slide-out panel for people who've seen enough -->
 <button class="arrest-tab" id="arrest-tab" aria-controls="arrest-panel">Seen enough? <b>Make an arrest</b></button>
 <dialog class="offcanvas" id="arrest-panel" aria-labelledby="arrest-title">
@@ -584,102 +564,49 @@ dialog p{max-width:60ch}
 /* =====================================================================
    EDIT YOUR WORK HERE
    Each project sits between { and }. Change the words inside the quotes.
-   line:    one plain sentence saying what it is.
+   These are just the tiles. Each project's full case report is its own page
+   in the evidence folder (page: below), so edit the story and pictures there.
    numbers: your proof, as before → after (e.g. "2k → 20k views").
             This shows on the tile, so make it your strongest number.
-   image: put a picture's file name here (e.g. "owl.jpg") to replace the
-          "photo pending" card. Put the picture next to this file.
-   gallery: extra images for the case report, each with a caption (optional).
-   video: put a short muted clip's file name here (e.g. "owl.mp4") and it
-          plays when someone hovers over the tile.
+   image: the tile picture, or "" for a "photo pending" card.
+   video: a short muted clip that plays when someone hovers over the tile.
    ===================================================================== */
 const WORK = [
   {
     title: "Dexy", tag: "Mascot and animation",
-    line: "An owl mascot who explains compliance rules.",
     numbers: "[Before] → [after], e.g. 2k → 20k views",
     image: "images/dexy/final-grid-cover.jpg", video: "",
-    gallery: [
-      { src: "images/dexy/sketches.jpg", caption: "Concept sketches: twelve styles tested before the armour went on" },
-      { src: "images/dexy/office-wink.jpg", caption: "Early generation, in the field: Dexy keeping an eye on a nervous employee" },
-      { src: "images/dexy/office-guard.jpg", caption: "Early generation, in the field: standing guard over the compliance team" },
-      { src: "images/dexy/armour-pink.jpg", caption: "Early generation: a tougher, heavily armoured enforcer" },
-      { src: "images/dexy/armour-wings.jpg", caption: "The last step before the final design. The wings were later removed, as they didn't make sense with the armour" },
-      { src: "images/dexy/final-front-back.jpg", caption: "Model settled: the final Dexy, front and back" },
-      { src: "images/dexy/final-grid.jpg", caption: "The final rendered model: Dexy, wingless and ready for work" },
-      { src: "images/dexy/final-grid-2.jpg", caption: "More from the final model: a pose for every kind of compliance message" },
-      { video: "images/dexy/dexy.mp4", caption: "Animation test on green screen, ready to key into explainer videos" },
-      { video: "images/dexy/dexy-expo.mp4", poster: "images/dexy/dexy-expo-poster.jpg", tall: true, caption: "The finished animation, built in just eight hours: a 55-second film played on a large vertical screen at a recruitment expo" }
-    ],
-    brief: "Explain dense compliance rules to an audience that doesn't want to read them.",
-    idea: "Dexy, an owl mascot built on an AI-assisted image and animation pipeline, so new explainers could be turned round fast without losing character.",
-    result: "[Add a result here: a number, a quote, or what changed.]"
+    page: "evidence/dexy.html"
   },
   {
     title: "The Daily Recruiter", tag: "Comic strip series",
-    line: "Regulatory updates turned into three-panel comic strips.",
     numbers: "[Before] → [after]",
     image: "images/comics/daily-recruiter-cover.jpg", video: "",
-    gallery: [
-      { src: "images/comics/daily-recruiter.jpg", caption: "The Daily Recruiter: a new tax rule, explained as one bad morning at an agency" }
-    ],
-    brief: "Regulatory updates that were accurate and important, but rarely read.",
-    idea: "Replace the paragraph with a comic strip: three panels, one rule.",
-    result: "[Add a result here.]"
+    page: "evidence/daily-recruiter.html"
   },
   {
     title: "Adverts you can hum", tag: "Print advertising series",
-    line: "Nine FCSA adverts, each headlined by a song title that doubles as a compliance warning.",
     numbers: "[Before] → [after]",
     image: "images/songs/cover.jpg?v=4", video: "",
-    gallery: [
-      { src: "images/songs/all-nine.jpg", caption: "The full series: nine songs, nine warnings, one message" },
-      { src: "images/songs/little-less-conversation.jpg", caption: "A Little Less Conversation" },
-      { src: "images/songs/turn-back-time.jpg", caption: "If I Could Turn Back Time" },
-      { src: "images/songs/writing-on-the-wall.jpg", caption: "The Writing's on the Wall" },
-      { src: "images/songs/get-out-of-this-place.jpg", caption: "We Gotta Get Out of This Place" },
-      { src: "images/songs/final-countdown.jpg", caption: "The Final Countdown" },
-      { src: "images/songs/my-way.jpg", caption: "I Did It My Way" },
-      { src: "images/songs/champions.jpg", caption: "We Are the Champions" },
-      { src: "images/songs/jungle.jpg", caption: "Welcome to the Jungle" },
-      { src: "images/songs/bridge-over-troubled-water.jpg", caption: "Bridge Over Troubled Water" }
-    ],
-    brief: "[What was the problem? Who needed to remember what?]",
-    idea: "Borrow a song everyone already knows and let the title do the heavy lifting: If I Could Turn Back Time, The Writing's on the Wall, The Final Countdown and six more, each paired with a single bold object and a plain compliance message.",
-    result: "[Add a result here.]"
+    page: "evidence/adverts-you-can-hum.html"
   },
   {
     title: "An 18-year-old brand, rebuilt", tag: "Visual identity overhaul",
-    line: "A full visual overhaul for an established accreditation body.",
     numbers: "[Before] → [after]",
     image: "", video: "",
-    brief: "The brand hadn't kept up with the organisation's reputation.",
-    idea: "Led in the first months in the role, covering the identity, templates and everything in between.",
-    result: "[Add a result here.]"
+    page: "evidence/rebrand.html"
   },
   {
     title: "Payroll partners you can trust", tag: "Animated film · Recruitment Expo",
-    line: "A 26-second animation for the Recruitment Expo: when the rain comes, only one umbrella holds.",
     numbers: "[Before] → [after]",
     image: "images/fcsa/umbrella-poster.jpg?v=2", video: "",
-    gallery: [
-      { video: "images/fcsa/umbrella-expo.mp4?v=2", poster: "images/fcsa/umbrella-poster.jpg", caption: "The finished film, played at the Recruitment Expo" }
-    ],
-    brief: "[What was the brief for the Recruitment Expo?]",
-    idea: "Two people wait at a bus stop in the rain. One cheap black umbrella turns inside out; the orange FCSA umbrella holds, and gets shared. The line lands at the end: payroll partners you can trust, choose an FCSA Member.",
-    result: "[Add a result here.]"
+    page: "evidence/payroll-partners.html"
   },
   {
     title: "The annual Forum", tag: "Event creative",
-    line: "Event identity for an annual industry forum.",
     numbers: "[Before] → [after]",
     image: "images/forum/forum-poster.jpg?v=2", coverPosition: "right center", video: "",
-    gallery: [
-      { video: "images/forum/forum-film.mp4", poster: "images/forum/forum-poster.jpg", caption: "FCSA Forum 2026 highlights film: talks, interviews and the room, subtitled throughout" }
-    ],
-    brief: "An annual industry forum that needed a stronger identity.",
-    idea: "Stage screens, signage and every other asset designed as one system.",
-    result: "[Add a result here.]"
+    page: "evidence/forum.html"
   }
 ];
 
@@ -839,9 +766,10 @@ lede.innerHTML = lede.textContent.trim().replace(/\*([^\s]+?)([.,!?]?)(?=\s|$)/g
 const grid = document.getElementById('grid');
 WORK.forEach((item, i) => {
   const letter = String.fromCharCode(65 + i);
-  const tile = document.createElement('button');
+  const tile = document.createElement('a');
   tile.className = 'tile';
-  tile.setAttribute('aria-label', `Exhibit ${letter}: ${item.title}. ${item.tag}. Open the report.`);
+  tile.href = item.page;
+  tile.setAttribute('aria-label', `Exhibit ${letter}: ${item.title}. ${item.tag}. Read the case report.`);
   const photo = item.image ? `<img class="img" src="${item.image}" alt=""${item.coverPosition ? ` style="object-position:${item.coverPosition}"` : ''}>`
     : `<span class="pending">Photo pending<span>Evidence not yet logged</span></span>`;
   tile.innerHTML = `<span class="tag-row"><span class="exhibit">Exhibit ${letter}</span><span class="ref">Ref. 0013-${letter}</span></span>`
@@ -852,27 +780,8 @@ WORK.forEach((item, i) => {
   const video = tile.querySelector('video');
   tile.addEventListener('pointerenter', () => { if (video) { video.play().catch(() => {}); tile.classList.add('playing'); } });
   tile.addEventListener('pointerleave', () => { if (video) { video.pause(); tile.classList.remove('playing'); } });
-  tile.addEventListener('click', () => openCase(item, letter));
 });
 
-/* case study pop-up */
-const dialog = document.getElementById('case');
-function openCase(item, letter) {
-  document.getElementById('case-tag').textContent = `Exhibit ${letter} · Case report · ${item.tag}`;
-  document.getElementById('case-title').textContent = item.title;
-  document.getElementById('case-line').textContent = item.line || '';
-  const num = document.getElementById('case-num'); num.textContent = item.numbers || ''; num.hidden = !item.numbers;
-  document.getElementById('case-brief').textContent = item.brief;
-  document.getElementById('case-idea').textContent = item.idea;
-  document.getElementById('case-result').textContent = item.result;
-  const media = document.getElementById('case-media');
-  media.innerHTML = item.gallery ? item.gallery.map(g => `<figure>${g.video ? `<video src="${g.video}"${g.poster ? ` poster="${g.poster}"` : ''}${g.tall ? ' class="tall"' : ''} controls muted loop playsinline preload="metadata"></video>` : `<img src="${g.src}?v=5" alt="${g.caption}" loading="lazy">`}<figcaption>${g.caption}</figcaption></figure>`).join('')
-    : item.video ? `<video src="${item.video}" controls playsinline></video>` : item.image ? `<img src="${item.image}" alt="">` : '';
-  dialog.showModal();
-}
-document.getElementById('close').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-dialog.addEventListener('close', () => { const v = dialog.querySelector('video'); if (v) v.pause(); });
 
 /* ---- career timeline + the map of known movements ---- */
 const track = document.getElementById('track');

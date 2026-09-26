@@ -1,0 +1,90 @@
+/* Shared look for every case report page (evidence/*.html).
+   Each page can add its own <style> block to tweak its layout. */
+:root{
+  --memo:#E2D3AC; --ink:#14110E; --paper:#F1E7CD; --dark:#221D18;
+  --accent:#A11D1D;
+  --accent-grad:linear-gradient(135deg,#C62A22 0%,#8E1616 55%,#5A0B0E 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--memo);color:var(--ink);font-family:'Anybody',system-ui,sans-serif;font-variation-settings:'wdth' 100;font-size:clamp(1.05rem,.9rem + .4vw,1.25rem);line-height:1.5;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+/* the spyglass cursor: a real cursor, so it also works on top of pop-ups. The lens turns red over anything clickable. */
+@media (hover:hover) and (pointer:fine){
+  html,body{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><line x1='19' y1='19' x2='29' y2='29' stroke='%2314110E' stroke-width='7' stroke-linecap='round'/><line x1='19.5' y1='19.5' x2='28' y2='28' stroke='%23A11D1D' stroke-width='3.5' stroke-linecap='round'/><circle cx='12' cy='12' r='9' fill='rgba(241,231,205,.2)' stroke='%2314110E' stroke-width='4.5'/><circle cx='12' cy='12' r='9' fill='none' stroke='%23F1E7CD' stroke-width='2'/><path d='M7.5 10 A5 5 0 0 1 11 6.8' fill='none' stroke='%23F1E7CD' stroke-width='1.5' stroke-linecap='round' opacity='.8'/></svg>") 12 12,auto}
+  a,button{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><line x1='19' y1='19' x2='29' y2='29' stroke='%2314110E' stroke-width='7' stroke-linecap='round'/><line x1='19.5' y1='19.5' x2='28' y2='28' stroke='%23A11D1D' stroke-width='3.5' stroke-linecap='round'/><circle cx='12' cy='12' r='9' fill='rgba(161,29,29,.55)' stroke='%2314110E' stroke-width='4.5'/><circle cx='12' cy='12' r='9' fill='none' stroke='%23F1E7CD' stroke-width='2'/><path d='M7.5 10 A5 5 0 0 1 11 6.8' fill='none' stroke='%23F1E7CD' stroke-width='1.5' stroke-linecap='round' opacity='.8'/></svg>") 12 12,pointer}
+}
+
+.eyebrow{font-family:'Courier Prime',ui-monospace,monospace;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:.9rem;margin-bottom:1.2rem}
+.eyebrow::before{content:"";width:2.5rem;height:3px;background:var(--accent-grad)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:calc(env(safe-area-inset-top,0px) + .8rem) 5vw .8rem;background:rgba(20,17,14,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--paper);box-shadow:0 1px 0 rgba(241,231,205,.12)}
+.bar a{text-decoration:none}
+.bar .home{font-size:1.6rem;line-height:1;text-transform:uppercase;font-variation-settings:'wdth' 62,'wght' 900}
+.bar .home b{font-weight:inherit;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:brightness(1.35)}
+.back{font-family:'Courier Prime',ui-monospace,monospace;font-size:.85rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(241,231,205,.45);padding:.55rem 1rem;white-space:nowrap;transition:background .25s,border-color .25s}
+.back:hover,.back:focus-visible{background:var(--accent-grad);border-color:transparent}
+
+/* cover: title beside the lead image */
+.cover{background:var(--ink);color:var(--paper);padding:clamp(3rem,8vw,6.5rem) 5vw;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.cover .eyebrow{color:var(--memo);opacity:.85}
+.cover h1{font-size:clamp(2.8rem,7vw,6.5rem);line-height:.88;text-transform:uppercase;font-variation-settings:'wdth' 62,'wght' 880}
+.tag{margin-top:1.2rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.9rem;letter-spacing:.14em;text-transform:uppercase;color:var(--memo)}
+.line{margin-top:1.4rem;max-width:34ch;font-size:clamp(1.15rem,1.6vw,1.45rem);line-height:1.4}
+.num{display:inline-block;margin-top:1.6rem;background:var(--accent-grad);color:var(--paper);padding:.35rem .8rem;font-family:'Courier Prime',ui-monospace,monospace;font-weight:700;font-size:.95rem}
+.num:empty{display:none}
+.cover-img{position:relative;aspect-ratio:4/3;background:#221D17;overflow:hidden;box-shadow:10px 10px 0 rgba(241,231,205,.12)}
+.cover-img img{width:100%;height:100%;object-fit:cover}
+.pending{position:absolute;inset:.8rem;border:1px dashed rgba(241,231,205,.3);display:grid;place-content:center;text-align:center;gap:.35rem;font-family:'Courier Prime',ui-monospace,monospace;color:var(--memo);font-size:.85rem;letter-spacing:.16em;text-transform:uppercase}
+.pending span{opacity:.55;font-size:.75rem;letter-spacing:.08em;text-transform:none}
+
+/* the report: three typed boxes */
+.report{background:var(--paper);padding:clamp(3rem,7vw,5.5rem) 5vw;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,3vw,3rem)}
+.fact{border-top:3px solid var(--ink);padding-top:1.1rem}
+.fact h2{display:flex;align-items:baseline;gap:.8rem;margin-bottom:.8rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.9rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.fact h2 span{color:var(--ink);opacity:.5}
+.fact p{max-width:44ch}
+
+/* evidence log: big pictures, one after another */
+.log{padding:clamp(3rem,7vw,5.5rem) 5vw}
+.figs{max-width:68rem;margin:0 auto;display:grid;gap:clamp(2.5rem,5vw,4rem)}
+.figs figure{margin:0}
+.figs img,.figs video{width:100%;border:1px solid var(--ink);background:var(--ink)}
+.figs .tall video{width:auto;max-width:100%;max-height:85vh;margin:0 auto}
+.figs figcaption{display:flex;gap:.9rem;margin-top:.6rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.85rem;line-height:1.45;letter-spacing:.04em}
+.figs figcaption b{flex:none;color:var(--accent);letter-spacing:.14em;text-transform:uppercase}
+.tall figcaption{justify-content:center}
+.tall-pending{position:relative;inset:auto;aspect-ratio:16/9;background:#221D17}
+
+/* previous / next exhibit */
+.pager{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(20,17,14,.25)}
+.pager a{display:block;padding:2rem 5vw;text-decoration:none;font-size:clamp(1.4rem,2.6vw,2.2rem);line-height:.95;text-transform:uppercase;font-variation-settings:'wdth' 68,'wght' 850;transition:background .25s,color .25s}
+.pager a small{display:block;margin-bottom:.6rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.8rem;font-weight:700;letter-spacing:.16em;color:var(--accent)}
+.pager .next{text-align:right;grid-column:2}
+.pager a:hover,.pager a:focus-visible{background:var(--ink);color:var(--paper)}
+.pager a:hover small,.pager a:focus-visible small{color:var(--memo)}
+
+/* seen enough? */
+.arrest{background:var(--accent-grad);color:var(--paper);padding:clamp(3.5rem,8vw,6rem) 5vw calc(env(safe-area-inset-bottom,0px) + 3.5rem)}
+.arrest .eyebrow{color:var(--dark);font-weight:700}
+.arrest .eyebrow::before{background:var(--dark)}
+.arrest h2{font-size:clamp(2.6rem,6vw,5rem);line-height:.9;text-transform:uppercase;font-variation-settings:'wdth' 62,'wght' 880}
+.arrest p{margin-top:1rem;max-width:40ch}
+.arrest-btn{display:inline-block;margin-top:2rem;padding:1rem 1.4rem;text-decoration:none;background:var(--paper);color:var(--ink);font-family:'Courier Prime',ui-monospace,monospace;font-weight:700;font-size:.95rem;letter-spacing:.1em;transition:scale .2s}
+.arrest-btn:hover,.arrest-btn:focus-visible{scale:1.03}
+.back-link{display:block;width:fit-content;margin-top:1.4rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dark)}
+
+@media (max-width:900px){
+  .cover{grid-template-columns:1fr}
+  .report{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .bar .home{font-size:1.25rem}
+  .back{font-size:.72rem;padding:.5rem .7rem}
+  .pager{grid-template-columns:1fr}
+  .pager .next{grid-column:1}
+  .pager a+a{border-top:1px solid rgba(20,17,14,.25)}
+}
