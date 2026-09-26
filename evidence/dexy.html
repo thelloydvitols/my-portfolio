@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Courier+Prime:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="case.css?v=3">
-<script src="case.js?v=2" defer></script>
+<link rel="stylesheet" href="case.css?v=4">
+<script src="case.js?v=3" defer></script>
 </head>
 <body>
 
@@ -56,47 +56,55 @@
   <section class="log">
     <p class="eyebrow">Exhibit A · Evidence log</p>
     <p class="board-hint">Click any photo for a closer look.</p>
-    <div class="figs">
-      <figure>
+    <!-- THE BOARD: data-at is left, top and width (the board is 100 wide and 104 tall).
+         data-to strings this picture to another by its id; data-string="black" for the black thread. -->
+    <div class="figs" data-board="free" data-h="104">
+      <figure id="sketches" data-at="1 4 21" data-tilt="-3" data-to="wink" data-string="black">
         <img src="../images/dexy/sketches.jpg?v=5" alt="Concept sketches: twelve styles tested before the armour went on" loading="lazy">
         <figcaption><b>Fig. 1</b>Concept sketches: twelve styles tested before the armour went on</figcaption>
       </figure>
-      <figure>
+      <figure id="wink" data-at="26 1 19" data-tilt="2" data-to="guard" data-string="black">
         <img src="../images/dexy/office-wink.jpg?v=5" alt="Early generation, in the field: Dexy keeping an eye on a nervous employee" loading="lazy">
         <figcaption><b>Fig. 2</b>Early generation, in the field: Dexy keeping an eye on a nervous employee</figcaption>
       </figure>
-      <figure>
+      <figure id="guard" data-at="50 7 19" data-tilt="-1.5" data-to="armour" data-string="black">
         <img src="../images/dexy/office-guard.jpg?v=5" alt="Early generation, in the field: standing guard over the compliance team" loading="lazy">
         <figcaption><b>Fig. 3</b>Early generation, in the field: standing guard over the compliance team</figcaption>
       </figure>
-      <figure>
+      <figure id="armour" data-at="76 1 17" data-tilt="2.5" data-to="wings" data-string="black">
         <img src="../images/dexy/armour-pink.jpg?v=5" alt="Early generation: a tougher, heavily armoured enforcer" loading="lazy">
         <figcaption><b>Fig. 4</b>Early generation: a tougher, heavily armoured enforcer</figcaption>
       </figure>
-      <figure>
+      <figure id="wings" data-at="77 36 21" data-tilt="-2" data-to="final">
         <img src="../images/dexy/armour-wings.jpg?v=5" alt="The last step before the final design. The wings were later removed, as they didn't make sense with the armour" loading="lazy">
         <figcaption><b>Fig. 5</b>The last step before the final design. The wings were later removed, as they didn't make sense with the armour</figcaption>
       </figure>
-      <figure>
+      <figure id="final" data-at="32 36 36" data-tilt="-.6">
         <img src="../images/dexy/final-front-back.jpg?v=5" alt="Model settled: the final Dexy, front and back" loading="lazy">
+        <span class="stamp">Final model</span>
         <figcaption><b>Fig. 6</b>Model settled: the final Dexy, front and back</figcaption>
       </figure>
-      <figure>
+      <figure id="grid" data-at="0 38 23" data-tilt="1.8" data-to="final">
         <img src="../images/dexy/final-grid.jpg?v=5" alt="The final rendered model: Dexy, wingless and ready for work" loading="lazy">
         <figcaption><b>Fig. 7</b>The final rendered model: Dexy, wingless and ready for work</figcaption>
       </figure>
-      <figure>
+      <figure id="grid2" data-at="4 70 22" data-tilt="-2.2" data-to="final">
         <img src="../images/dexy/final-grid-2.jpg?v=5" alt="More from the final model: a pose for every kind of compliance message" loading="lazy">
         <figcaption><b>Fig. 8</b>More from the final model: a pose for every kind of compliance message</figcaption>
       </figure>
-      <figure>
+      <figure id="greenscreen" data-at="33 73 25" data-tilt="1.4" data-to="final">
         <video src="../images/dexy/dexy.mp4" controls muted loop playsinline preload="metadata"></video>
         <figcaption><b>Fig. 9</b>Animation test on green screen, ready to key into explainer videos</figcaption>
       </figure>
-      <figure class="tall">
+      <figure class="tall" id="expo" data-at="81 64 15" data-tilt="-1.2" data-to="final">
         <video src="../images/dexy/dexy-expo.mp4" poster="../images/dexy/dexy-expo-poster.jpg" controls muted loop playsinline preload="metadata"></video>
         <figcaption><b>Fig. 10</b>The finished animation, built in just eight hours: a 55-second film played on a large vertical screen at a recruitment expo</figcaption>
       </figure>
+      <div class="note" id="key" data-at="62 80 16" data-tilt="1.5">
+        <b>Key</b>
+        <p><i class="black"></i>The early suspects, in order</p>
+        <p><i></i>Every lead points to the final model</p>
+      </div>
     </div>
   </section>
 

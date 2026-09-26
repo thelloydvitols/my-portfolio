@@ -104,32 +104,51 @@ a{color:inherit}
 }
 
 /* ---------- the evidence board (built by case.js) ---------- */
-.log:has(.board){background:#2A231C;background-image:radial-gradient(rgba(241,231,205,.06) 1px,transparent 1.6px),radial-gradient(rgba(0,0,0,.25) 1px,transparent 1.6px);background-size:9px 9px,13px 13px;background-position:0 0,4px 6px;box-shadow:inset 0 0 120px rgba(0,0,0,.55)}
+/* the wall behind the board */
+.log:has(.board){background:#1A1612;box-shadow:inset 0 0 140px rgba(0,0,0,.6)}
 .log:has(.board) .eyebrow{color:var(--memo)}
-.board-hint{margin:-.4rem 0 2.5rem;font-family:'Caveat',cursive;font-weight:600;font-size:1.5rem;color:var(--memo);opacity:.8}
-.board{position:relative;max-width:78rem;margin:0 auto;display:flex;gap:clamp(2rem,4vw,3.5rem);align-items:flex-start}
+.board-hint{margin:-.4rem 0 2rem;font-family:'Caveat',cursive;font-weight:600;font-size:1.5rem;color:var(--memo);opacity:.8}
+/* a cork board in a wooden frame */
+.board-frame{position:relative;max-width:84rem;margin:0 auto;padding:clamp(1.4rem,3vw,3rem);background-color:#B3875A;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .28 0 0 0 0 .16 0 0 0 0 .07 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .92 0 0 0 0 .74 0 0 0 0 .5 0 0 0 .9 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  border:clamp(12px,1.6vw,22px) solid #5B3A22;border-image:linear-gradient(135deg,#7A5030 0%,#4A2D18 30%,#6B4428 55%,#3E2514 80%,#6E4829 100%) 1;
+  box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.3)}
+.board-frame::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 50px rgba(40,20,5,.55),inset 0 4px 10px rgba(0,0,0,.45)}
+.board{position:relative;display:flex;gap:clamp(2rem,4vw,3.5rem);align-items:flex-start}
 .board .col{flex:1;min-width:0;display:flex;flex-direction:column;gap:clamp(3rem,5vw,4.5rem)}
+/* the page's own layout, on big screens */
+.board.free{display:block}
+.board.free>.print,.board.free>.note{position:absolute}
+.board.free .print figcaption{font-size:1.15rem;width:max(82%,12.5rem)}
 /* each picture is a print, hanging from its pin */
-.print{position:relative;margin:0;padding:.7rem .7rem 1.1rem;background:#F5F1E6;box-shadow:0 12px 24px rgba(0,0,0,.45);transform-origin:50% 12px;rotate:var(--tilt,0deg);transition:rotate .35s cubic-bezier(.2,.8,.3,1),scale .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s}
-.print:hover,.print:focus-visible{rotate:0deg;scale:1.03;box-shadow:0 20px 36px rgba(0,0,0,.55);z-index:1}
+.print{position:relative;margin:0;padding:.6rem .6rem 1rem;background:#F5F1E6;box-shadow:0 12px 22px rgba(30,15,0,.5);transform-origin:50% 12px;rotate:var(--tilt,0deg);transition:rotate .35s cubic-bezier(.2,.8,.3,1),scale .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s}
+.print:hover,.print:focus-visible{rotate:0deg;scale:1.04;box-shadow:0 22px 40px rgba(30,15,0,.6);z-index:3}
 .print img,.print video{width:100%;max-height:none;border:0;background:#14110E}
 .print.tall video{width:100%;max-height:none;margin:0}
 /* videos get a play button */
-.print.is-video::after{content:"";position:absolute;left:50%;top:45%;width:4.2rem;height:4.2rem;translate:-50% -50%;border-radius:50%;background:var(--accent-grad) ;box-shadow:0 6px 16px rgba(0,0,0,.4);
-  -webkit-mask:radial-gradient(circle,#000 70%,transparent 71%);mask:radial-gradient(circle,#000 70%,transparent 71%)}
-.print.is-video::before{content:"";position:absolute;left:50%;top:45%;z-index:1;translate:-35% -50%;border-style:solid;border-width:.8rem 0 .8rem 1.3rem;border-color:transparent transparent transparent var(--paper)}
+.print.is-video::after{content:"";position:absolute;left:50%;top:42%;width:4.2rem;height:4.2rem;translate:-50% -50%;border-radius:50%;background:var(--accent-grad);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.print.is-video::before{content:"";position:absolute;left:50%;top:42%;z-index:1;translate:-35% -50%;border-style:solid;border-width:.8rem 0 .8rem 1.3rem;border-color:transparent transparent transparent var(--paper)}
 /* the caption is a post-it stuck to the bottom of the print */
-.print figcaption{display:block;position:relative;width:82%;margin:-1.6rem -1.4rem 0 auto;padding:.8rem .9rem .9rem;background:#EAD98C;color:#221D18;font-family:'Caveat',cursive;font-weight:600;font-size:1.35rem;line-height:1.15;letter-spacing:0;rotate:calc(var(--tilt,0deg) * -1.6);box-shadow:0 8px 14px rgba(0,0,0,.3);
+.print figcaption{display:block;position:relative;width:82%;margin:-1.6rem -1.4rem 0 auto;padding:.75rem .85rem .85rem;background:#EAD98C;color:#221D18;font-family:'Caveat',cursive;font-weight:600;font-size:1.3rem;line-height:1.12;letter-spacing:0;rotate:calc(var(--tilt,0deg) * -1.6);box-shadow:0 8px 14px rgba(30,15,0,.35);
   clip-path:polygon(0 0,100% 0,100% 100%,12% 100%,0 88%)}
-.print figcaption b{display:block;margin-bottom:.25rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.72rem;letter-spacing:.16em;color:var(--accent)}
+.print figcaption b{display:block;margin-bottom:.2rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.7rem;letter-spacing:.16em;color:var(--accent)}
 .print:nth-child(even) figcaption{margin:-1.6rem auto 0 -1.4rem;background:#E9C9B8}
-.tall figcaption{justify-content:initial}
-/* the red string and pins, drawn over the prints */
+/* a rubber stamp across a print: <span class="stamp">Final model</span> */
+.print .stamp{position:absolute;left:50%;top:38%;z-index:1;translate:-50% -50%;rotate:-11deg;padding:.25rem .9rem .15rem;border:4px solid #B3261E;border-radius:4px;color:#B3261E;font-size:clamp(1.4rem,2.6vw,2.4rem);line-height:1;text-transform:uppercase;font-variation-settings:'wdth' 62,'wght' 900;letter-spacing:.04em;white-space:nowrap;opacity:.88;mix-blend-mode:multiply}
+/* index cards pinned to the board */
+.note{position:relative;padding:1.3rem 1.1rem 1.1rem;background:#FBF8EE;background-image:linear-gradient(transparent 2.2rem,#D86C6C 2.2rem,#D86C6C calc(2.2rem + 1px),transparent 0),repeating-linear-gradient(transparent 0 1.6rem,rgba(80,120,170,.35) 1.6rem calc(1.6rem + 1px));background-position:0 .4rem;
+  color:#221D18;font-family:'Caveat',cursive;font-weight:600;font-size:1.25rem;line-height:1.6rem;box-shadow:0 10px 18px rgba(30,15,0,.45);transform-origin:50% 12px;rotate:var(--tilt,0deg)}
+.note b{display:block;font-family:'Courier Prime',ui-monospace,monospace;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);line-height:1.6rem}
+.note p{margin:0}
+.note i{font-style:normal;display:inline-block;width:1.6rem;height:3px;vertical-align:middle;margin-right:.4rem;background:#B3261E}
+.note i.black{background:#1E1A16}
+/* the string and pins, drawn over the prints */
 .board .string{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
-.string path{fill:none;stroke:#B3261E;stroke-width:2.2;stroke-linecap:round}
-.string path.shadow{stroke:rgba(0,0,0,.35);stroke-width:2.5}
+.string path{fill:none;stroke-width:2.4;stroke-linecap:round}
+.string path.red{stroke:#B3261E}
+.string path.black{stroke:#1E1A16}
+.string path.shadow{stroke:rgba(40,20,5,.35);stroke-width:2.6}
 .string .pin{fill:#C62A22;stroke:#5A0B0E;stroke-width:1.5}
-.string .pin-shadow{fill:rgba(0,0,0,.35)}
+.string .pin-shadow{fill:rgba(40,20,5,.4)}
 .string .shine{fill:rgba(255,255,255,.55)}
 
 /* the close-up */

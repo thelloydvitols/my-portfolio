@@ -1,62 +1,99 @@
 /* The evidence board: turns the pictures in the evidence log into pinned prints
-   on a board, joined by red string, each one opening a close-up when clicked.
-   Nothing here needs editing: add or change pictures in the page itself. */
+   on a cork board, joined by string, each one opening a close-up when clicked.
+
+   Each page can lay out its own board (on big screens). In the page:
+     <div class="figs" data-board="free" data-h="98">   board is 100 wide, 98 tall
+     <figure id="final" data-at="34 32 32">             left, top, width (board units)
+             data-tilt="-1"                              lean in degrees (optional)
+             data-to="grid expo"                         string to these ids (optional)
+             data-string="black"                         string colour: red (default) or black
+     <div class="note" data-at="62 76 14">...</div>     an index card pinned to the board
+   Pages without data-board get a simple layout, strung in order. */
 (function () {
   const figs = document.querySelector('.log .figs');
   if (!figs) return;
-  const items = [...figs.querySelectorAll('figure')].filter(f => f.querySelector('img,video'));
+  const pieces = [...figs.children].filter(el => el.matches('.note') || el.querySelector('img,video'));
+  const items = pieces.filter(el => el.matches('figure'));
   if (!items.length) return;
 
+  const free = figs.dataset.board === 'free';
+  const boardH = parseFloat(figs.dataset.h) || 100;
+
+  const frame = document.createElement('div');
+  frame.className = 'board-frame';
   const board = document.createElement('div');
   board.className = 'board';
-  figs.replaceWith(board);
+  frame.appendChild(board);
+  figs.replaceWith(frame);
 
-  // each print: a slight tilt, a pin, and a click to open the close-up
+  // each print: a slight lean, a pin, and a click to open the close-up
   const tilts = [-2.5, 1.8, -1.2, 2.6, -2, 1.1, -2.8, 2.2];
-  items.forEach((f, i) => {
+  pieces.forEach((f, i) => {
+    f.style.setProperty('--tilt', (f.dataset.tilt ?? tilts[i % tilts.length]) + 'deg');
+    if (!f.matches('figure')) return;
     f.classList.add('print');
-    f.style.setProperty('--tilt', tilts[i % tilts.length] + 'deg');
     f.tabIndex = 0;
     f.setAttribute('role', 'button');
     f.setAttribute('aria-label', 'Take a closer look: ' + (f.querySelector('figcaption')?.textContent || 'evidence photo'));
     const v = f.querySelector('video');
     if (v) { v.removeAttribute('controls'); v.preload = 'metadata'; f.classList.add('is-video'); }
-    f.addEventListener('click', () => open(i));
-    f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
+    f.addEventListener('click', () => open(items.indexOf(f)));
+    f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(items.indexOf(f)); } });
   });
 
-  // lay the prints out in columns, reading across (so Fig. 1, 2, 3 run left to right)
+  // which pins the string joins: the page's own links, or everything in order
+  const byId = id => pieces.find(p => p.id === id);
+  let links = [];
+  pieces.forEach(p => (p.dataset.to || '').split(/\s+/).filter(Boolean).forEach(id => {
+    if (byId(id)) links.push({ a: p, b: byId(id), colour: p.dataset.string || 'red' });
+  }));
+  if (!links.length) links = items.slice(1).map((b, i) => ({ a: items[i], b, colour: 'red' }));
+
   const svgNS = 'http://www.w3.org/2000/svg';
   const string = document.createElementNS(svgNS, 'svg');
   string.setAttribute('class', 'string');
   string.setAttribute('aria-hidden', 'true');
-  let cols = 0;
+
+  // big screens: the page's own layout. Smaller screens: columns, reading across.
+  let mode = '';
   function layout() {
-    const n = innerWidth > 1000 ? 3 : innerWidth > 620 ? 2 : 1;
-    if (n !== cols) {
-      cols = n;
+    const cols = innerWidth > 1000 ? 3 : innerWidth > 620 ? 2 : 1;
+    const want = free && cols === 3 ? 'free' : 'cols' + cols;
+    if (want !== mode) {
+      mode = want;
       board.innerHTML = '';
-      const columns = Array.from({ length: n }, () => board.appendChild(Object.assign(document.createElement('div'), { className: 'col' })));
-      items.forEach((f, i) => columns[i % n].appendChild(f));
+      board.classList.toggle('free', mode === 'free');
+      if (mode === 'free') {
+        board.style.aspectRatio = `100 / ${boardH}`;
+        pieces.forEach(p => {
+          const [x, y, w] = (p.dataset.at || '0 0 25').split(/\s+/).map(Number);
+          Object.assign(p.style, { left: x + '%', top: (y / boardH * 100) + '%', width: w + '%' });
+          board.appendChild(p);
+        });
+      } else {
+        board.style.aspectRatio = '';
+        pieces.forEach(p => { p.style.left = p.style.top = p.style.width = ''; });
+        const columns = Array.from({ length: cols }, () => board.appendChild(Object.assign(document.createElement('div'), { className: 'col' })));
+        pieces.forEach((p, i) => columns[i % cols].appendChild(p));
+      }
       board.appendChild(string);
     }
     drawString();
   }
 
-  // red string from pin to pin, sagging a little between them
+  // string from pin to pin, sagging a little between them
+  const pinOf = p => ({ x: p.offsetLeft + p.offsetWidth / 2, y: p.offsetTop + 12 });
   function drawString() {
-    const w = board.clientWidth, h = board.clientHeight;
-    string.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    const pins = items.map(f => ({ x: f.offsetLeft + f.offsetWidth / 2, y: f.offsetTop + 12 }));
+    string.setAttribute('viewBox', `0 0 ${board.clientWidth} ${board.clientHeight}`);
     let out = '';
     // one column (phones): pins only, or the string would run straight through every picture
-    for (let i = 0; cols > 1 && i < pins.length - 1; i++) {
-      const a = pins[i], b = pins[i + 1];
-      const sag = Math.min(Math.hypot(b.x - a.x, b.y - a.y) * .12, 70);
-      const d = `M${a.x} ${a.y} Q${(a.x + b.x) / 2} ${(a.y + b.y) / 2 + sag} ${b.x} ${b.y}`;
-      out += `<path class="shadow" d="${d}" transform="translate(2 4)"/><path d="${d}"/>`;
-    }
-    out += pins.map(p => `<circle class="pin-shadow" cx="${p.x + 2}" cy="${p.y + 4}" r="7"/><circle class="pin" cx="${p.x}" cy="${p.y}" r="7"/><circle class="shine" cx="${p.x - 2.2}" cy="${p.y - 2.4}" r="2.2"/>`).join('');
+    if (mode !== 'cols1') links.forEach(({ a, b, colour }) => {
+      const p = pinOf(a), q = pinOf(b);
+      const sag = Math.min(Math.hypot(q.x - p.x, q.y - p.y) * .1, 60);
+      const d = `M${p.x} ${p.y} Q${(p.x + q.x) / 2} ${(p.y + q.y) / 2 + sag} ${q.x} ${q.y}`;
+      out += `<path class="shadow" d="${d}" transform="translate(2 5)"/><path class="${colour}" d="${d}"/>`;
+    });
+    out += pieces.map(pinOf).map(p => `<circle class="pin-shadow" cx="${p.x + 2}" cy="${p.y + 5}" r="7"/><circle class="pin" cx="${p.x}" cy="${p.y}" r="7"/><circle class="shine" cx="${p.x - 2.2}" cy="${p.y - 2.4}" r="2.2"/>`).join('');
     string.innerHTML = out;
   }
 
