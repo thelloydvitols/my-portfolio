@@ -49,7 +49,8 @@
     string.setAttribute('viewBox', `0 0 ${w} ${h}`);
     const pins = items.map(f => ({ x: f.offsetLeft + f.offsetWidth / 2, y: f.offsetTop + 12 }));
     let out = '';
-    for (let i = 0; i < pins.length - 1; i++) {
+    // one column (phones): pins only, or the string would run straight through every picture
+    for (let i = 0; cols > 1 && i < pins.length - 1; i++) {
       const a = pins[i], b = pins[i + 1];
       const sag = Math.min(Math.hypot(b.x - a.x, b.y - a.y) * .12, 70);
       const d = `M${a.x} ${a.y} Q${(a.x + b.x) / 2} ${(a.y + b.y) / 2 + sag} ${b.x} ${b.y}`;
