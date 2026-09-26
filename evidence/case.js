@@ -7,6 +7,7 @@
              data-tilt="-1"                              lean in degrees (optional)
              data-to="grid expo"                         string to these ids (optional)
              data-string="black"                         string colour: red (default) or black
+             data-pins="edges"                           strings meet it on the nearest side, not one top pin
      <div class="note" data-at="62 76 14">...</div>     an index card pinned to the board
    Pages without data-board get a simple layout, strung in order. */
 (function () {
@@ -83,17 +84,30 @@
 
   // string from pin to pin, sagging a little between them
   const pinOf = p => ({ x: p.offsetLeft + p.offsetWidth / 2, y: p.offsetTop + 12 });
+  // a piece with data-pins="edges" (like the final model) takes each string on the
+  // corner or side nearest to where it comes from, with its own pin there
+  const edgePins = p => {
+    const x = p.offsetLeft, y = p.offsetTop, w = p.offsetWidth, h = p.offsetHeight * .82;
+    return [[.5, 0], [0, 0], [1, 0], [0, .5], [1, .5], [0, 1], [.5, 1], [1, 1]]
+      .map(([u, v]) => ({ x: x + 14 + (w - 28) * u, y: y + 12 + (h - 24) * v }));
+  };
+  const nearest = (p, from) => p.dataset.pins === 'edges'
+    ? edgePins(p).reduce((best, e) => Math.hypot(e.x - from.x, e.y - from.y) < Math.hypot(best.x - from.x, best.y - from.y) ? e : best)
+    : pinOf(p);
   function drawString() {
     string.setAttribute('viewBox', `0 0 ${board.clientWidth} ${board.clientHeight}`);
     let out = '';
+    const extra = [];
     // one column (phones): pins only, or the string would run straight through every picture
     if (mode !== 'cols1') links.forEach(({ a, b, colour }) => {
-      const p = pinOf(a), q = pinOf(b);
+      const p = nearest(a, pinOf(b)), q = nearest(b, p);
+      if (b.dataset.pins === 'edges') extra.push(q);
+      if (a.dataset.pins === 'edges') extra.push(p);
       const sag = Math.min(Math.hypot(q.x - p.x, q.y - p.y) * .1, 60);
       const d = `M${p.x} ${p.y} Q${(p.x + q.x) / 2} ${(p.y + q.y) / 2 + sag} ${q.x} ${q.y}`;
       out += `<path class="shadow" d="${d}" transform="translate(2 5)"/><path class="${colour}" d="${d}"/>`;
     });
-    out += pieces.map(pinOf).map(p => `<circle class="pin-shadow" cx="${p.x + 2}" cy="${p.y + 5}" r="7"/><circle class="pin" cx="${p.x}" cy="${p.y}" r="7"/><circle class="shine" cx="${p.x - 2.2}" cy="${p.y - 2.4}" r="2.2"/>`).join('');
+    out += pieces.filter(p => mode === 'cols1' || p.dataset.pins !== 'edges').map(pinOf).concat(extra).map(p => `<circle class="pin-shadow" cx="${p.x + 2}" cy="${p.y + 5}" r="7"/><circle class="pin" cx="${p.x}" cy="${p.y}" r="7"/><circle class="shine" cx="${p.x - 2.2}" cy="${p.y - 2.4}" r="2.2"/>`).join('');
     string.innerHTML = out;
   }
 
