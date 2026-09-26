@@ -103,6 +103,7 @@ html.intro-on{overflow:hidden}
 .name span{display:block}
 .name .nick{background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
 .tagline{margin-top:2.2rem;white-space:nowrap;font-size:clamp(1.3rem,2.4vw,2.2rem);line-height:1.1;color:var(--paper);font-variation-settings:'wdth' 75,'wght' 700;text-transform:uppercase;letter-spacing:.02em}
+.role-line{margin-top:1rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:clamp(.85rem,1.2vw,1.05rem);letter-spacing:.14em;text-transform:uppercase;color:var(--memo)}
 .to-evidence{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 2rem);transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:.7rem;font-family:'Courier Prime',ui-monospace,monospace;font-weight:700;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--paper);background:var(--ink);border:1px solid rgba(241,231,205,.45);padding:.85rem 1.5rem;white-space:nowrap;transition:border-color .25s,background .25s}
 .to-evidence:hover,.to-evidence:focus-visible{background:var(--accent-grad);border-color:transparent}
 .hint{position:absolute;left:5vw;bottom:calc(env(safe-area-inset-bottom,0px) + 1.4rem);z-index:2;background:var(--ink);color:var(--memo);padding:.5rem .95rem;font-size:.9rem;border-radius:999px;font-variation-settings:'wdth' 110;pointer-events:none}
@@ -403,11 +404,11 @@ dialog p{max-width:60ch}
   <a class="home" href="#top" aria-label="Lloyd ‘Bee’ Vitols, back to the top">Lloyd <b>‘Bee’</b> Vitols</a>
   <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Case index</button>
   <ul id="nav-links">
-    <li><a href="#charges">Charges</a></li>
     <li><a href="#work">Evidence</a></li>
+    <li><a href="#charges">Charges</a></li>
     <li><a href="#photos">Photos</a></li>
-    <li><a href="#career">Record</a></li>
     <li><a href="#witnesses">Witnesses</a></li>
+    <li><a href="#career">Record</a></li>
     <li><a href="#about">Statement</a></li>
     <li><a href="#contact">Verdict</a></li>
   </ul>
@@ -422,20 +423,10 @@ dialog p{max-width:60ch}
       <p class="case-label">Case file no. 0013 · Suspect at large</p>
       <h1 class="name"><span>Lloyd</span><span class="nick">‘Bee’</span><span>Vitols</span></h1>
       <p class="tagline">Wanted for killer marketing.</p>
+      <p class="role-line">Marketing manager · Brand, content, campaigns and video</p>
     </div>
-    <a class="to-evidence" href="#charges">Read the charges <span aria-hidden="true">↓</span></a>
+    <a class="to-evidence" href="#work">See the evidence <span aria-hidden="true">↓</span></a>
     <p class="hint" id="hint">Move your mouse over the small print. Click to flood it.</p>
-  </section>
-
-  <!-- SKILLS: edit them in the CHARGES list in the script -->
-  <section class="charges" id="charges">
-    <p class="eyebrow">Case no. 0013 · Charge sheet</p>
-    <h2 class="section-title">The charges</h2>
-    <p class="work-note">The suspect is charged with the following offences.</p>
-    <div class="charges-body">
-      <ol class="sheet" id="sheet"></ol>
-    </div>
-    <div class="next-wrap"><a class="next-btn light" href="#work">See the evidence <span aria-hidden="true">↓</span></a></div>
   </section>
 
   <!-- WORK -->
@@ -448,6 +439,17 @@ dialog p{max-width:60ch}
       <p class="work-note">Recovered from the scene. Open any exhibit for the full report.</p>
     </header>
     <div class="grid" id="grid"></div>
+    <div class="next-wrap"><a class="next-btn light" href="#charges">Read the charges <span aria-hidden="true">↓</span></a></div>
+  </section>
+
+  <!-- SKILLS: edit them in the CHARGES list in the script -->
+  <section class="charges" id="charges">
+    <p class="eyebrow">Case no. 0013 · Charge sheet</p>
+    <h2 class="section-title">The charges</h2>
+    <p class="work-note">The suspect is charged with the following offences.</p>
+    <div class="charges-body">
+      <ol class="sheet" id="sheet"></ol>
+    </div>
     <div class="next-wrap"><a class="next-btn light" href="#photos">View the crime scene <span aria-hidden="true">↓</span></a></div>
   </section>
 
@@ -457,7 +459,16 @@ dialog p{max-width:60ch}
     <h2 class="section-title">Crime scene photos</h2>
     <p class="work-note">Taken at the scene. Flick through each album, or click a photo to enlarge it.</p>
     <div class="polaroids" id="polaroids"></div>
-    <div class="next-wrap"><a class="next-btn dark" href="#career">Check the record <span aria-hidden="true">↓</span></a></div>
+    <div class="next-wrap"><a class="next-btn dark" href="#witnesses">Hear the witnesses <span aria-hidden="true">↓</span></a></div>
+  </section>
+
+  <!-- TESTIMONIALS: edit them in the TESTIMONIALS list in the script -->
+  <section class="witnesses" id="witnesses">
+    <p class="eyebrow">Case no. 0013 · Eyewitness accounts</p>
+    <h2 class="section-title">The witnesses</h2>
+    <p class="work-note">Signed statements from people who've seen the suspect at work. Turn one over to read it.</p>
+    <div class="affidavits" id="affidavits"></div>
+    <div class="next-wrap"><a class="next-btn light" href="#career">Check the record <span aria-hidden="true">↓</span></a></div>
   </section>
 
   <!-- CAREER -->
@@ -474,15 +485,6 @@ dialog p{max-width:60ch}
         </div>
       </figure>
     </div>
-    <div class="next-wrap"><a class="next-btn light" href="#witnesses">Hear the witnesses <span aria-hidden="true">↓</span></a></div>
-  </section>
-
-  <!-- TESTIMONIALS: edit them in the TESTIMONIALS list in the script -->
-  <section class="witnesses" id="witnesses">
-    <p class="eyebrow">Case no. 0013 · Eyewitness accounts</p>
-    <h2 class="section-title">The witnesses</h2>
-    <p class="work-note">Signed statements from people who've seen the suspect at work. Turn one over to read it.</p>
-    <div class="affidavits" id="affidavits"></div>
     <div class="next-wrap"><a class="next-btn light" href="#about">Hear from the accused <span aria-hidden="true">↓</span></a></div>
   </section>
 
@@ -507,7 +509,6 @@ dialog p{max-width:60ch}
         <dt>Alias</dt><dd>‘Bee’</dd>
         <dt>Occupation</dt><dd>Marketing Manager, FCSA</dd>
         <dt>Operates from</dt><dd>Loughborough, and remote</dd>
-        <dt>Known for</dt><dd>Making dull, regulated subjects readable</dd>
         <dt>Distinguishing features</dt><dd class="features"><span>An eye for great design</span><span>A brain for outside-the-box thinking</span><span>A hand-le on things</span></dd>
         <dt>Off duty</dt><dd>Tech, travel, reading, and writing Roman fiction</dd>
       </dl>
@@ -613,7 +614,7 @@ const WORK = [
     result: "[Add a result here: a number, a quote, or what changed.]"
   },
   {
-    title: "Small print, three panels", tag: "Comic strip series",
+    title: "The Daily Recruiter", tag: "Comic strip series",
     line: "Regulatory updates turned into three-panel comic strips.",
     numbers: "[Before] → [after]",
     image: "images/comics/daily-recruiter-cover.jpg", video: "",
@@ -701,17 +702,14 @@ const POLAROIDS = [
   { caption: "The van", count: 7, images: [] },
   { caption: "The expo stand", count: 7, images: [] },
   { caption: "The merch", count: 7, images: [] },
-  { caption: "The rebrand", count: 1, images: [] },
-  { caption: "On set", count: 3, images: [] },
-  { caption: "Album six", count: null, images: [] },
-  { caption: "Album seven", count: null, images: [] }
+  { caption: "On set", count: 3, images: [] }
 ];
 
 /* EDIT YOUR TESTIMONIALS HERE
    quote: what they said. name / role: who said it (role can include the company).
    stamp: their logo as a red stamp image (in the stamps folder), or stampText for a lettered stamp. */
 const TESTIMONIALS = [
-  { quote: "Lloyd is consistently diligent and deeply supportive of those around him. He is genuinely focused on making the company the best it can be, and takes the time to listen carefully, understand different perspectives, and acts thoughtfully.", name: "Deb Murphy", role: "Head of Operations, FCSA", stamp: "stamps/fcsa.png" },
+  { quote: "Lloyd is consistently diligent and deeply supportive of those around him. He is genuinely focused on making the company the best it can be, and takes the time to listen carefully, understand different perspectives, and acts thoughtfully.", name: "Deb Murphy", role: "Head of Operations, FCSA · From an award nomination", stamp: "stamps/fcsa.png" },
   { quote: "Having worked with Pink Frog over the last few months to create a website for my new business, I could not recommend them highly enough! Lloyd was incredibly patient, helpful and genuinely wanted to help to create the best website possible for my business. Nothing seemed like too much trouble. If you are looking to build a website, speak to Pink Frog first, you won't need anyone else.", name: "Will James", role: "William. · Pink Frog Digital client", stamp: "stamps/william.png" },
   { quote: "We would highly recommend Pink Frog Media to any start up business, having worked with Lloyd to set up our website and associated social media strategy since October 2016. Lloyd has been professional, very informative and helpful. He goes the extra mile to help new business establish itself and we have benefited enormously from his creative flair and continued support as we win more varied business and grow the company. We would certainly use him on any projects for which we required media input.", name: "Professor Jean Williams", role: "JJ Heritage · Pink Frog Digital client", stamp: "stamps/jj.png" },
   { quote: "Recently my company looked to make some changes to our website and take a step in a new direction. We sought the services and help of Pink Frog Digital. Lloyd was a tremendous help with supporting all of our wants and needs. He made the whole process very straightforward and provided lots of help along the way. He is also very approachable and provides a great ongoing service for whatever we may need or any questions we might have. Since reaching out to Pink Frog we have seen a greater response on our site and more customers contact us for our services.", name: "Patrick Thompson", role: "Evolve IS · Pink Frog Digital client", stamp: "stamps/evolve.png" },
@@ -725,7 +723,7 @@ const CAREER = [
   { yr: "2014", role: "Marketing Manager", org: "The Manor, Quorn", place: "Loughborough" },
   { yr: "2016", role: "Founder and owner", org: "Pink Frog Digital. Ran my own agency for six years.", place: "Quorn" },
   { yr: "2020", role: "Head of Digital Marketing", org: "Salt Technologies", place: "Reading" },
-  { yr: "2022", role: "Digital Marketing Manager", org: "FCSA. Led a full visual overhaul on arrival.", place: "Remote" },
+  { yr: "2022", role: "Digital Marketing Manager", org: "FCSA", place: "Remote" },
   { yr: "2024–now", role: "Marketing Manager", org: "FCSA. Sole marketing lead with full sign-off, budget and campaign ownership.", place: "Remote" }
 ];
 
@@ -755,7 +753,6 @@ const statements = [
   "I laughed at a policy document. Out loud, on the train.",
   "I've never looked forward to a newsletter before. I do now.",
   "I finally understood the new rules, and I actually enjoyed it.",
-  "Enquiries doubled. The [[board]] wants to know who's behind it.",
   "Witness couldn't give a statement. Still reading."
 ];
 /* Witness photos: silhouettes in period hats, cycled through the statements. */
