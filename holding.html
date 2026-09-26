@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- PRIVACY: hides this page from Google while the full site is being prepared. Delete it when you're ready to go public. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Case 0013 | Search in progress</title>
+<meta name="description" content="Case 0013. Search in progress.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23D8322A'/><stop offset='.6' stop-color='%238E1616'/><stop offset='1' stop-color='%235A0B0E'/></linearGradient></defs><path d='M32 3 C32 3 11 28 11 41 A21 21 0 0 0 53 41 C53 28 32 3 32 3Z' fill='url(%23g)'/><path d='M21 40 A11 11 0 0 0 27 51' fill='none' stroke='%23fff' stroke-opacity='.55' stroke-width='4' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14110E;--paper:#F1E7CD;--memo:#E2D3AC;--red:#C62A22;--accent-grad:linear-gradient(135deg,#C62A22 0%,#8E1616 55%,#5A0B0E 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--ink);color:var(--paper);font-family:'Anybody',system-ui,sans-serif;display:grid;place-items:center;padding:2rem 7vw;overflow:hidden}
+/* a torch beam sweeping the dark, looking for someone */
+.search{position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(circle 22vmax at var(--x,30%) var(--y,40%),rgba(241,231,205,.10),rgba(241,231,205,.04) 45%,transparent 70%)}
+main{position:relative;width:min(100%,56rem)}
+.label{font-family:'Courier Prime',ui-monospace,monospace;font-size:clamp(.75rem,1vw,.9rem);letter-spacing:.18em;text-transform:uppercase;color:var(--memo);opacity:.85;display:flex;align-items:center;gap:.9rem;margin-bottom:1.6rem}
+.label::before{content:"";width:2.5rem;height:3px;background:var(--accent-grad)}
+h1{font-size:clamp(3.4rem,12vw,10rem);line-height:.86;text-transform:uppercase;font-variation-settings:'wdth' 62,'wght' 880}
+h1 span{display:block}
+h1 .red{background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+p.note{margin-top:2rem;max-width:36ch;font-family:'Courier Prime',ui-monospace,monospace;font-size:clamp(.95rem,1.3vw,1.1rem);line-height:1.55;color:var(--memo)}
+.redact{background:var(--memo);color:transparent;padding:0 .25em;user-select:none}
+/* the trace readout */
+.trace{margin-top:2.4rem;display:inline-flex;align-items:center;gap:.8rem;padding:.6rem .9rem;border:1px solid rgba(241,231,205,.25);font-family:'Courier Prime',ui-monospace,monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--memo)}
+.dot{width:.6rem;height:.6rem;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(198,42,34,.7);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 .7rem rgba(198,42,34,0)}100%{box-shadow:0 0 0 0 rgba(198,42,34,0)}}
+.trace b{color:var(--paper);font-weight:700;min-width:3.2ch;display:inline-block;text-align:right}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+</style>
+</head>
+<body>
+<div class="search" id="search" aria-hidden="true"></div>
+<main>
+  <p class="label">Case file no. 0013 · Search in progress</p>
+  <h1><span>Whereabouts</span><span class="red">unknown.</span></h1>
+  <p class="note">A marketer is on the loose, making boring subjects impossible to ignore. Identity: <span class="redact">withheld pending</span>. The file will be opened when the evidence is in.</p>
+  <p class="trace" aria-live="off"><span class="dot"></span>Tracing signal <b id="pct">0%</b><span id="status">· Location unconfirmed</span></p>
+</main>
+<script>
+// the torch drifts slowly around the page
+const s = document.getElementById('search');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sweep(t) {
+  s.style.setProperty('--x', 50 + Math.sin(t / 5200) * 38 + '%');
+  s.style.setProperty('--y', 50 + Math.sin(t / 3700 + 1) * 30 + '%');
+  requestAnimationFrame(sweep);
+}
+if (!still) requestAnimationFrame(sweep);
+// the trace creeps up but never locks on
+const pct = document.getElementById('pct'), status = document.getElementById('status');
+const lines = ['· Location unconfirmed', '· Signal lost, retrying', '· Last seen: [redacted]', '· Narrowing search area'];
+let p = 0, n = 0;
+setInterval(() => {
+  p = p >= 97 ? 11 + Math.floor(Math.random() * 20) : Math.min(97, p + 1 + Math.floor(Math.random() * 4));
+  pct.textContent = p + '%';
+  if (p < 15 || Math.random() < .06) status.textContent = lines[n++ % lines.length];
+}, 700);
+</script>
+</body>
+</html>
