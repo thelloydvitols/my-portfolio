@@ -301,9 +301,7 @@ dialog p{max-width:60ch}
 .profile-facts{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;font-family:'Courier Prime',ui-monospace,monospace;font-size:.82rem;line-height:1.35}
 .profile-facts dt{font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.68rem;padding-top:.12rem;opacity:.7}
 .profile-facts dd{margin:0}
-/* distinguishing features: the label on its own line, then a bulleted list underneath */
-.profile-facts dt.features-label{grid-column:1 / -1}
-.profile-facts .features{grid-column:1 / -1;margin-top:-.1rem}
+/* distinguishing features: a bulleted list beside its label */
 .profile-facts .features span{display:block;position:relative;padding-left:1.1rem}
 .profile-facts .features span::before{content:"";position:absolute;left:.25rem;top:.55em;width:.32rem;height:.32rem;border-radius:50%;background:var(--accent)}
 .caution{margin-top:1rem;padding:.55rem .7rem;background:var(--accent-grad);color:var(--paper);font-family:'Courier Prime',ui-monospace,monospace;font-size:.72rem;font-weight:700;letter-spacing:.12em;line-height:1.5;text-transform:uppercase;text-align:center;text-wrap:balance}
@@ -523,7 +521,7 @@ dialog p{max-width:60ch}
         <dt>Alias</dt><dd>‘Bee’</dd>
         <dt>Occupation</dt><dd>Marketing Manager, FCSA</dd>
         <dt>Operates from</dt><dd>Loughborough, and remote</dd>
-        <dt class="features-label">Distinguishing features</dt><dd class="features"><span>An eye for great design</span><span>A brain for outside-the-box thinking</span><span>A hand-le on things</span></dd>
+        <dt>Distinguishing<br>features</dt><dd class="features"><span>An eye for great design</span><span>A brain for outside-the-box thinking</span><span>A hand-le on things</span></dd>
         <dt>Off duty</dt><dd>Tech, travel, reading, and writing Roman fiction</dd>
       </dl>
       <p class="caution">Caution: armed with <br>dangerously good ideas</p>
